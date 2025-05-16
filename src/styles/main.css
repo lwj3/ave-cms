@@ -1,0 +1,53 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  line-height: 1.15;
+  font-family: "Poppins-Regular", "Haas Grot Text R", "PingFangSC-Regular", "Helvetica Neue", "Microsoft YaHei", 微软雅黑, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+img {
+  display: inline-block;
+}
+
+/* html.dark {
+  background: #121212;
+} */
+
+#app {
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --van-primary-color: #3f80f7;
+}
+
+.popup-container.popup-container {
+  background-color: #fff;
+  padding: 15px;
+  width: 90%;
+  min-height: 50vh;
+}
+
+.popup-title {
+  font-size: 16px;
+  text-align: center;
+  margin-top: 5px;
+}
+
+.clickable {
+  cursor: pointer;
+}
+
+.clickable:active {
+  opacity: 0.5;
+}
+
+.color-\#6adff5 {
+  font-weight: 600;
+}
