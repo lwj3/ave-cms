@@ -64,8 +64,8 @@
               </div>
             </div>
           </template>
-        </van-count-down>
-      </div> -->
+</van-count-down>
+</div> -->
       <!-- <div class="t2 mt-45px text-28px font-800 mb-10px min-h-66px flex items-center justify-center" :class="{'important-text-18px': locale === 'en'}">
         <span class="mt-10px">{{ $t('swapRewards') }}</span>
       </div> -->
@@ -287,13 +287,15 @@
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
-            <div :class="['fw-800','text-18px' ,'lh-none','color-#E4FF1A', locale === 'zh-cn'?'mb-12px':'mb-20px']" v-html="$t('p2t1')">
+            <div
+              :class="['fw-800', 'text-18px', 'lh-none', 'color-#E4FF1A', locale === 'zh-cn' ? 'mb-12px' : 'mb-20px']"
+              v-html="$t('p2t1')">
             </div>
             <div class="lh-24px font-400 text-14px mb-35px">
               <div class="mb-30px">{{ $t('p2p1') }}</div>
               <div v-if="locale === 'zh-cn'" class="mb-30px">{{ $t('p2p2') }}</div>
               <div class="pl-20px">
-                <ul style="list-style: disc;" >
+                <ul style="list-style: disc;">
                   <li>{{ $t('p2li1') }}</li>
                   <li>{{ $t('p2li2') }}</li>
                   <li>{{ $t('p2li3') }}</li>
@@ -301,7 +303,7 @@
                 </ul>
               </div>
             </div>
-            <div :class="['fw-800','text-18px' ,'lh-none','color-#E4FF1A', 'mb-12px','pl-6px']">
+            <div :class="['fw-800', 'text-18px', 'lh-none', 'color-#E4FF1A', 'mb-12px', 'pl-6px']">
               {{ $t('p2t2') }}
             </div>
             <div class="lh-24px font-400 text-12px pl-6px mr--10px">
@@ -312,38 +314,139 @@
               <div class="font-400 color-#E4FF1A">{{ $t('p2p33') }}</div>
               <div class="font-400">{{ $t('p2p34') }}</div>
               <div class="font-400 color-#E4FF1A">{{ $t('p2p35') }}</div>
-              <div class="font-400 " v-html="$t('p2p351',{n:'@metyacom'})"></div>
-              <div class="font-400 ">{{ $t('p2p352') }}<a target="_blank" style='text-decoration:underline' href="https://t.me/metya_official">https://t.me/metya_official</a></div>
-              <div class="font-400 ">{{ $t('p2p353') }}<a style='text-decoration:underline' target="_blank" href="https://t.me/aveai_official">https://t.me/aveai_official</a></div> 
-              <div class="font-400 mb-30px">{{ $t('p2p354') }}<a target="_blank" style='text-decoration:underline' href="https://ave.ai/download">https://ave.ai/download</a></div>
+              <div class="font-400 " v-html="$t('p2p351', { n: '@metyacom' })"></div>
+              <div class="font-400 ">{{ $t('p2p352') }}<a target="_blank" style='text-decoration:underline'
+                  href="https://t.me/metya_official">https://t.me/metya_official</a></div>
+              <div class="font-400 ">{{ $t('p2p353') }}<a style='text-decoration:underline' target="_blank"
+                  href="https://t.me/aveai_official">https://t.me/aveai_official</a></div>
+              <div class="font-400 mb-30px">{{ $t('p2p354') }}<a target="_blank" style='text-decoration:underline'
+                  href="https://ave.ai/download">https://ave.ai/download</a></div>
               <div class="font-400 color-#E4FF1A">{{ $t('p2p36') }}</div>
             </div>
           </div>
-          </div>
+        </div>
       </div>
     </div>
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part4">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;"  src="../assets/images/v3/t4-cn.svg" alt=""
-            srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t4-cn.svg"
+            alt="" srcset="">
           <img v-else style="width: 59.72vw;height: auto;" src="../assets/images/v3/t4-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
-            <div :class="['fw-300','text-12px' ,'lh-30px', locale === 'zh-cn'?'':'mb--9px']" v-html="$t('p4p1')">
+            <div :class="['fw-300', 'text-12px', 'lh-30px', locale === 'zh-cn' ? '' : 'mb--9px']" v-html="$t('p4p1')">
             </div>
           </div>
-          </div>
+        </div>
       </div>
-  </div>
-  </div>
-  <div class="bg-#22DEAC text-center pt-50px pb-50px max-w-500px" style="margin: 0 auto;">
-    <img src="../assets/images/v2/logo.svg" alt="" srcset="">
-    <div class="text-12px font-400 mt-15px">
-      {{ $t('b3') }}
-      <br>
-      {{ $t('b4') }}
+    </div>
+    <div class="mt-42px pl-20px pr-20px">
+      <div class="p-10px w-part part5">
+        <div class="t lh-none">
+          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t5-cn.svg"
+            alt="" srcset="">
+          <img v-else style="width: 54.888vw;height: auto;" src="../assets/images/v3/t5-en.svg" alt="" srcset="">
+        </div>
+        <div class="flex item s-center justify-between lh-none">
+          <div class="color-#fff" style="">
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']" v-html="$t('p5t1')">
+            </div>
+            <div v-if="locale === 'zh-cn'" :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p1')"></div>
+            <ul v-else class="">
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p1')"></li>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p12')"></li>
+            </ul>
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A', 'mt-30px']" v-html="$t('p5t2')">
+            </div>
+            <ul>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p2')"></li>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p22')"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-42px pl-20px pr-20px">
+      <div class="p-10px w-part part6">
+        <div class="t lh-none">
+          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t6-cn.svg"
+            alt="" srcset="">
+          <img v-else style="width: 45.3467vw;height: auto;" src="../assets/images/v3/t6-en.svg" alt="" srcset="">
+        </div>
+        <div class="flex item s-center justify-between lh-none">
+          <div class="color-#fff" style="">
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']" v-html="$t('p6t1')">
+            </div>
+            <div :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p1')"></div>
+            <!-- <ul v-else>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p1')"></li>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p5p12')"></li>
+            </ul> -->
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A', 'mt-30px']" v-html="$t('p6t2')">
+            </div>
+            <!-- <div :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p2')"></div> -->
+            <ul>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p2')"></li>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p22')"></li>
+            </ul>
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A', 'mt-30px']" v-html="$t('p6t3')">
+            </div>
+            <!-- <div :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p2')"></div> -->
+            <ul>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p3')"></li>
+              <li :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p6p32')"></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-42px pl-20px pr-20px">
+      <div class="p-10px w-part part7">
+        <div class="t lh-none">
+          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t7-cn.svg"
+            alt="" srcset="">
+          <img v-else style="width: 50.8053vw;height: auto;" src="../assets/images/v3/t7-en.svg" alt="" srcset="">
+        </div>
+        <div class="flex item s-center justify-between lh-none">
+          <div class="color-#fff" style="">
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']" v-html="$t('p7t1')"></div>
+            <div :class="['fw-300', 'text-12px', 'lh-30px', 'mb-30px']" v-html="$t('p7p1')"></div>
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']" v-html="$t('p7t2')"></div>
+            <div :class="['fw-300', 'text-12px', 'lh-30px', 'mb-30px']" v-html="$t('p7p2')"></div>
+            <div :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p7p3')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-42px pl-20px pr-20px">
+      <div class="p-10px w-part part8">
+        <div class="t lh-none">
+          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t8-cn.svg"
+            alt="" srcset="">
+          <img v-else style="width: 39.264vw;height: auto;" src="../assets/images/v3/t8-en.svg" alt="" srcset="">
+        </div>
+        <div class="flex item s-center justify-between lh-none">
+          <div class="color-#fff flex gap-65px">
+            <div class='flex justify-center items-center flex-col gap-30px'>
+              <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']">AVE.ai:</div>
+              <div class='flex gap-24px items-center'>
+                <img src="../assets/images/v3/avex.svg" alt="" class="w-40px h-40px" onclick="window.open('https://x.com/aveai_info')">
+                <img src="../assets/images/v3/avetg.svg" alt="" class="w-40px h-40px" onclick="window.open('https://t.me/aveaicommunity100')">
+              </div>
+            </div>
+             <div class='flex justify-center items-center flex-col gap-30px'>
+              <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']">Metya:</div>
+              <div class='flex gap-24px items-center'>
+                <img src="../assets/images/v3/metyax.svg" alt="" class="w-40px h-40px"  onclick="window.open('https://x.com/metyacom')">
+                <img src="../assets/images/v3/metyatg.svg" alt="" class="w-40px h-40px" onclick="window.open('https://t.me/metya_official')">
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="color-#E4FF1A fw-400 text-12px lh-none mt-42px text-center">{{$t('p8')}}<span class="color-#fff">ethan@ave.ai</span></div>
+      </div>
     </div>
   </div>
   <template v-if="isShowJoinBtn">
@@ -357,113 +460,113 @@
 </template>
 
 <script setup lang='ts'>
-  import { useValidateStore } from '~/stores'
-  import { getRank } from '~/api'
-  import { formatDefaultIcon, formatNumber2} from '~/utils/utils'
-  import { useI18n } from 'vue-i18n'
-  import CallApp from 'callapp-lib'
-  let { locale } = useI18n()
+import { useValidateStore } from '~/stores'
+import { getRank2 } from '~/api'
+import { formatDefaultIcon, formatNumber2 } from '~/utils/utils'
+import { useI18n } from 'vue-i18n'
+import CallApp from 'callapp-lib'
+let { locale } = useI18n()
 
 
-  // 开始时间：2025-3-22 0:00（UTC+8）
+// 开始时间：2025-3-22 0:00（UTC+8）
 // 结束时间：2025-3-31 23:59（UTC+8)
 
-  let d0 = new Date('2025-03-22T00:00:00+08:00').getTime()
-  let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
-  let time = computed(() => {
-    let now = Date.now()
-    if (now <= d0) {
-      return d0 - now
-    } else if (now <= d1) {
-      return d1 - now
-    } else {
-      return 0
-    }
-  })
-
-  let isShowVolume = ref(true)
-
-  function countDownFinish() {
-    if (Date.now() < d1 + 1000) {
-      useValidateStore().routeKey++
-    }
+let d0 = new Date('2025-03-22T00:00:00+08:00').getTime()
+let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
+let time = computed(() => {
+  let now = Date.now()
+  if (now <= d0) {
+    return d0 - now
+  } else if (now <= d1) {
+    return d1 - now
+  } else {
+    return 0
   }
+})
 
+let isShowVolume = ref(true)
 
-  function formatIcon(logo: string, chain: string, symbol: string) {
-    if (logo) {
-      return 'https://www.iconaves.com/' + logo
-    }
-    return formatDefaultIcon(chain, symbol)
+function countDownFinish() {
+  if (Date.now() < d1 + 1000) {
+    useValidateStore().routeKey++
   }
+}
 
-  function handleWalletAddress(address: string) {
-    return address ? address?.slice(0, 6) + '...' + address?.slice(-4) : ''
+
+function formatIcon(logo: string, chain: string, symbol: string) {
+  if (logo) {
+    return 'https://www.iconaves.com/' + logo
   }
+  return formatDefaultIcon(chain, symbol)
+}
 
+function handleWalletAddress(address: string) {
+  return address ? address?.slice(0, 6) + '...' + address?.slice(-4) : ''
+}
+
+let userAgent = window.navigator.userAgent
+let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
+let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
+function _join() {
   let userAgent = window.navigator.userAgent
+  // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-  let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
-  function _join() {
-    let userAgent = window.navigator.userAgent
-    // 如果是 pc
-    let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-    if (!isMobile) {
-      window.open('https://ave.ai')
-      return
-    }
-    if (!(/Ave\.ai/i.test(userAgent))) {
-      openApp()
-      return
-    }
+  if (!isMobile) {
+    window.open('https://ave.ai')
+    return
   }
-
-  function openApp() {
-    // 如果是 ios
-    let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
-    if (isIos) {
-      window.open('https://m.ave.ai')
-    }
-    const option = {
-      scheme: {
-        protocol: 'ave'
-      },
-      appstore: 'https://apps.apple.com/us/app/memetracker/id6741381461',
-      yingyongbao: 'https://ossaveai.com/oss/app/ave.ai.apk',
-      fallback: new RegExp('iPhone|iPad|iPod', 'i').test(navigator.userAgent)
-        ? 'https://apps.apple.com/us/app/memetracker/id6741381461'
-        : 'https://ossaveai.com/oss/app/ave.ai.apk',
-      timeout: 2000
-    }
-    const lib = new CallApp(option)
-    lib.open({
-      path: 'openapp',
-      // param: { url: 'https://swap.ave.ai?uc=1' }
-    })
+  if (!(/Ave\.ai/i.test(userAgent))) {
+    openApp()
+    return
   }
+}
 
-
-  let rankList = ref({
-    start_time: '',
-    end_time: '',
-    results: []
-  } as Awaited<ReturnType<typeof getRank>>)
-
-
-  function _getRank() {
-    getRank().then(res => {
-      rankList.value = res
-      console.log(rankList.value)
-    })
+function openApp() {
+  // 如果是 ios
+  let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
+  if (isIos) {
+    window.open('https://m.ave.ai')
   }
-
-  function init() {
-    _getRank()
+  const option = {
+    scheme: {
+      protocol: 'ave'
+    },
+    appstore: 'https://apps.apple.com/us/app/memetracker/id6741381461',
+    yingyongbao: 'https://ossaveai.com/oss/app/ave.ai.apk',
+    fallback: new RegExp('iPhone|iPad|iPod', 'i').test(navigator.userAgent)
+      ? 'https://apps.apple.com/us/app/memetracker/id6741381461'
+      : 'https://ossaveai.com/oss/app/ave.ai.apk',
+    timeout: 2000
   }
-
-  onMounted(() => {
-    init()
+  const lib = new CallApp(option)
+  lib.open({
+    path: 'openapp',
+    // param: { url: 'https://swap.ave.ai?uc=1' }
   })
+}
+
+
+let rankList = ref({
+  start_time: '',
+  end_time: '',
+  results: []
+} as Awaited<ReturnType<typeof getRank2>>)
+
+
+function _getRank() {
+  getRank2().then(res => {
+    rankList.value = res
+    console.log(rankList.value)
+  })
+}
+
+function init() {
+  _getRank()
+}
+
+onMounted(() => {
+  init()
+})
 
 </script>
 <style>
@@ -472,29 +575,53 @@
 }
 </style>
 <style scoped lang="scss">
-.w-part{
+.w-part {
   position: relative;
   border-radius: 12px;
   border: 2px solid rgba(71, 76, 37, 1);
-  .t{
+
+  .t {
     position: absolute;
-    left:-1px;
+    left: -1px;
     top: -12px;
     z-index: 1;
   }
-  &.part1{
+
+  &.part1 {
     padding: 42.28px 0px 19.72px 32.87px;
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
   }
-  &.part2{
+
+  &.part2 {
     padding: 50px 24px 21px 16px;
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
   }
-  &.part4{
+
+  &.part4 {
     padding: 42px 20px 21px 20px;
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
   }
+
+  &.part5 {
+    padding: 42px 20px 21px 20px;
+    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
+  }
+
+  &.part6 {
+    padding: 42px 20px 21px 20px;
+    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
+  }
+
+  &.part7 {
+    padding: 42px 20px 21px 20px;
+    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
+  }
+  &.part8 {
+    padding: 78px 25px 50px 37px;
+    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
+  }
 }
+
 .home-container {
   position: relative;
   max-width: 500px;
@@ -505,6 +632,7 @@
   // background-repeat: no-repeat;
   // background-position: top center;
   min-height: 100vh;
+
   // padding: 30px 20px;
   .t0 {
     display: flex;
@@ -513,7 +641,8 @@
     // border: 8px solid #22DEAC;
     color: #000000;
     line-height: 1;
-    > div {
+
+    >div {
       background: #22DEAC;
       padding: 8px;
       border-radius: 10px;
@@ -524,12 +653,15 @@
 
     }
   }
+
   .rewards-container {
     transform: skew(-10deg) rotate(-3deg);
+
     img {
       transform: skew(10deg) rotate(3deg) translateY(-8px);
     }
   }
+
   .rewards-list {
     background: #22DEAC;
     font-size: 14px;
@@ -537,33 +669,40 @@
     color: #000515;
     padding: 3px 20px 3px 28px;
     line-height: 1.5;
+
     li {
       transform: skew(10deg);
     }
   }
+
   .t1 {
     // margin-top: calc(100% * 1.872 - 190px);
   }
+
   .box-border {
     border: 1px solid #22DEAC;
     position: relative;
     padding: 30px 12px 20px;
+
     img {
       &.t_l {
         position: absolute;
         top: 0;
         left: 0;
       }
+
       &.t_r {
         position: absolute;
         top: 0;
         right: 0;
       }
+
       &.b_l {
         position: absolute;
         bottom: 0;
         left: 0;
       }
+
       &.b_r {
         position: absolute;
         bottom: 0;
@@ -571,24 +710,30 @@
       }
     }
   }
+
   .count-down-box {
     border: 1px solid #22DEAC;
     position: relative;
     padding: 30px 12px 20px;
+
     img {
       position: absolute;
+
       &.t_l {
         top: 0;
         left: 0;
       }
+
       &.t_r {
         top: 0;
         right: 0;
       }
+
       &.b_l {
         bottom: 0;
         left: 0;
       }
+
       &.b_r {
         bottom: 0;
         right: 0;
@@ -615,6 +760,7 @@
     padding: 16px 0 9px;
     text-align: center;
   }
+
   .bg-rank-1 {
     margin-top: -20px;
     text-align: center;
@@ -625,21 +771,26 @@
     background-position: top center;
     padding: 55px 11px 10px;
   }
+
   .rank-list {
     border-collapse: collapse;
     font-weight: 400;
     border: none;
     border-color: #22DEAC;
-    th, td {
+
+    th,
+    td {
       padding: 5px 1px;
       margin: 0;
       border: none;
       text-align: center;
+
       &:last-child {
         text-align: right;
         padding-right: 8px;
       }
     }
+
     th {
       color: #fff;
       font-weight: 400;
@@ -647,12 +798,14 @@
       background-color: #22DEAC;
       height: 30px;
     }
+
     td {
       font-size: 14px;
       padding: 10px;
       min-height: 48px;
       color: #000515;
     }
+
     tbody {
       tr {
         .index {
@@ -665,17 +818,21 @@
           align-items: center;
           justify-content: center;
         }
+
         &:nth-child(2n) {
           td {
             background: #22DEAC;
+
             .index {
               background-color: #fff;
             }
           }
         }
+
         &:nth-child(2n - 1) {
           td {
             background: #fff;
+
             .index {
               background-color: #22DEAC;
             }
@@ -686,6 +843,7 @@
 
   }
 }
+
 .footer-box {
   margin: 0 auto;
   background: #000;
