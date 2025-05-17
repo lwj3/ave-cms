@@ -407,7 +407,8 @@
             <div :class="['fw-300', 'text-12px', 'lh-30px', 'mb-30px']" v-html="$t('p7p1')"></div>
             <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']" v-html="$t('p7t2')"></div>
             <div :class="['fw-300', 'text-12px', 'lh-30px', 'mb-30px']" v-html="$t('p7p2')"></div>
-            <div :class="['fw-300', 'text-12px', 'lh-30px']" v-html="$t('p7p3')"></div>
+            <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']" v-html="$t('p7t3')"></div>
+            <div :class="['fw-300', 'text-12px', 'lh-30px', 'mb-30px']" v-html="$t('p7p3')"></div>
           </div>
         </div>
       </div>
