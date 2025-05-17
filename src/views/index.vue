@@ -126,62 +126,7 @@
       <!-- <div class="t3 mt-45px text-28px font-800 mb-10px min-h-66px flex items-center justify-center" :class="{'important-text-18px': locale === 'en'}">
         <span class="mt-10px">{{ $t('swapRank') }}</span>
       </div> -->
-      <!-- <template v-if="rankList?.results?.length > 0">
-        <div class="mt-35px mb-15px">
-          <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v2/t12_cn.svg" alt="" srcset="">
-          <img v-else class="w-100%" src="../assets/images/v2/t12_en.svg" alt="" srcset="">
-        </div>
-        <div class="box-border flex flex-col items-center">
-          <img src="../assets/images/v2/t_l.svg" class="w-16px t_l" alt="" srcset="">
-          <img src="../assets/images/v2/t_r.svg" class="w-16px t_r" alt="" srcset="">
-          <img src="../assets/images/v2/b_l.svg" class="w-16px b_l" alt="" srcset="">
-          <img src="../assets/images/v2/b_r.svg" class="w-16px b_r" alt="" srcset="">
-          <div class="w-100% flex flex-col items-center">
-            <img class="w-17px mb--5px relative z-1" src="../assets/images/v2/no1.svg" alt="" srcset="">
-            <img class="w-56px h-56px rounded-50%" :src="formatIcon(rankList?.results?.[0]?.logo_url || '', rankList?.results?.[0]?.chain, rankList?.results?.[0]?.symbol)" alt="" srcset="">
-            <div class="text-14px font-700 color-#fff mt-16px">{{ handleWalletAddress(rankList?.results?.[0]?.creator_address) }}</div>
-          </div>
-          <img src="../assets/images/v2/b1.svg" alt="" srcset="">
-          <div class="bg-rank-1">
-            <div class="text-80px font-800 lh-none">1</div>
-            <div class="text-10px font-500">{{ $t('totalVolume') }}</div>
-            <div class="flex justify-center">
-              <div class="text-14px font-500 color-#FFFFFF bg-#000515 h-22px flex items-center justify-center rounded-20px mt-10px min-w-50px px-10px">
-                <span v-if="isShowVolume">{{ formatNumber2(rankList?.results?.[0]?.total_tx_volume || 0, 1) }}U</span>
-                <img v-else class="h-14px" src="../assets/images/v2/x-l.svg" alt="" srcset="">
-              </div>
-            </div>
-          </div>
-          <img src="../assets/images/v2/t4.svg" class="h-15px mt-15px mb-15px" style="align-self: flex-start;" alt="" srcset="">
-          <table v-if="(rankList?.results?.slice?.(1) || [])?.length > 0" class="rank-list w-100%">
-            <thead class="text-12px font-400" :class="{'important-text-10px': locale === 'en'}">
-              <tr>
-                <th>{{ $t('ranking') }}</th>
-                <th>{{ $t('walletAddress') }}</th>
-                <th>{{ $t('totalVolume') }}</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr v-for="(item, index) in (rankList?.results?.slice?.(1) || [])" :key="index">
-                <td>
-                  <div class="index">
-                    {{ index + 2 }}
-                  </div></td>
-                <td class="min-w-125px">
-                  <div class="flex items-center">
-                    <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-5px" :src="formatIcon(item?.logo_url || '', item?.chain, item?.symbol)" alt="" srcset="">
-                    <span>{{ handleWalletAddress(item?.creator_address || '') }}</span>
-                  </div>
-                </td>
-                <td class="font-500">
-                  <span v-if="isShowVolume">{{ formatNumber2(item?.total_tx_volume || 0, 1, 4, 1000) }}U</span>
-                  <img v-else class="h-14px" src="../assets/images/v2/x-d.svg" alt="" srcset="">
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </template> -->
+
 
       <!-- <div class="flex items-center justify-center mt-35px mb-25px">
         <div class="flex items-center text-20px font-700 bg-#22DEAC p-9px pl-15px pr-15px" :class="{'important-text-18px': locale === 'en'}">
@@ -292,7 +237,7 @@
               v-html="$t('p2t1')">
             </div>
             <div class="lh-24px font-400 text-14px mb-35px">
-              <div class="mb-30px">{{ $t('p2p1') }}</div>
+              <div class="mb-30px" v-html="$t('p2p1')"></div>
               <div v-if="locale === 'zh-cn'" class="mb-30px">{{ $t('p2p2') }}</div>
               <div class="pl-20px">
                 <ul style="list-style: disc;">
@@ -308,8 +253,7 @@
             </div>
             <div class="lh-24px font-400 text-12px pl-6px mr--10px">
               <div class="font-600 text-12px">
-                <span class="color-#E4FF1A">{{ $t('p2p31') }}</span>
-                <span>{{ $t('p2p32') }}</span>
+                <div class="color-#E4FF1A">{{ $t('p2p31') }}<span class="color-#fff">{{ $t('p2p32') }}</span></div>
               </div>
               <div class="font-400 color-#E4FF1A">{{ $t('p2p33') }}</div>
               <div class="font-400">{{ $t('p2p34') }}</div>
@@ -321,9 +265,57 @@
                   href="https://t.me/aveai_official">https://t.me/aveai_official</a></div>
               <div class="font-400 mb-30px">{{ $t('p2p354') }}<a target="_blank" style='text-decoration:underline'
                   href="https://ave.ai/download">https://ave.ai/download</a></div>
-              <div class="font-400 color-#E4FF1A">{{ $t('p2p36') }}</div>
+              <div class="font-400 color-#E4FF1A" v-html="$t('p2p36')"></div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-42px pl-20px pr-20px">
+      <div class="p-10px w-part part3">
+        <div class="t lh-none">
+          <img v-if="locale === 'zh-cn'" style="width: 38.3333vw;height: auto;" src="../assets/images/v3/t3-cn.svg"
+            alt="" srcset="">
+          <img v-else style="width: 55.1500vw;height: auto;" src="../assets/images/v3/t3-en.svg" alt="" srcset="">
+        </div>
+        <div class="flex item s-center justify-between lh-none">
+          <template v-if="rankList?.results?.length > 0">
+            <!-- <div class="mt-35px mb-15px">
+              <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v2/t12_cn.svg" alt="" srcset="">
+              <img v-else class="w-100%" src="../assets/images/v2/t12_en.svg" alt="" srcset="">
+            </div> -->
+            <div class="box-border flex flex-col items-center w-100%">
+              <table v-if="(rankList?.results?.slice?.(0) || [])?.length > 0" class="rank-list w-100%">
+                <thead class="text-12px font-400" :class="{ 'important-text-10px': locale === 'en' }">
+                  <tr>
+                    <th>{{ $t('ranking') }}</th>
+                    <th>{{ $t('walletAddress') }}</th>
+                    <th>{{ $t('totalVolume') }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index">
+                    <td>
+                      <div class="index">
+                        {{ index + 1 }}
+                      </div>
+                    </td>
+                    <td class="min-w-125px">
+                      <div class="flex items-center">
+                        <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-5px"
+                          :src="formatIcon(item?.logo_url || '', item?.chain, item?.symbol)" alt="" srcset="">
+                        <span>{{ handleWalletAddress(item?.creator_address || '') }}</span>
+                      </div>
+                    </td>
+                    <td class="font-500">
+                      <span v-if="isShowVolume">{{ formatNumber2(item?.total_tx_volume || 0, 1, 4, 1000) }}U</span>
+                      <img v-else class="h-18px" src="../assets/images/v3/x-d.svg" alt="" srcset="">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </template>
         </div>
       </div>
     </div>
@@ -432,26 +424,35 @@
             <div class='flex justify-center items-center flex-col gap-30px'>
               <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']">AVE.ai:</div>
               <div class='flex gap-24px items-center'>
-                <img src="../assets/images/v3/avex.svg" alt="" class="w-40px h-40px" onclick="window.open('https://x.com/aveai_info')">
-                <img src="../assets/images/v3/avetg.svg" alt="" class="w-40px h-40px" onclick="window.open('https://t.me/aveaicommunity100')">
+                <img src="../assets/images/v3/avex.svg" alt="" class="w-40px h-40px"
+                  onclick="window.open('https://x.com/aveai_info')">
+                <img src="../assets/images/v3/avetg.svg" alt="" class="w-40px h-40px"
+                  onclick="window.open('https://t.me/aveaicommunity100')">
               </div>
             </div>
-             <div class='flex justify-center items-center flex-col gap-30px'>
+            <div class='flex justify-center items-center flex-col gap-30px'>
               <div :class="['fw-700', 'text-18px', 'lh-30px', 'color-#E4FF1A']">Metya:</div>
               <div class='flex gap-24px items-center'>
-                <img src="../assets/images/v3/metyax.svg" alt="" class="w-40px h-40px"  onclick="window.open('https://x.com/metyacom')">
-                <img src="../assets/images/v3/metyatg.svg" alt="" class="w-40px h-40px" onclick="window.open('https://t.me/metya_official')">
+                <img src="../assets/images/v3/metyax.svg" alt="" class="w-40px h-40px"
+                  onclick="window.open('https://x.com/metyacom')">
+                <img src="../assets/images/v3/metyatg.svg" alt="" class="w-40px h-40px"
+                  onclick="window.open('https://t.me/metya_official')">
               </div>
             </div>
           </div>
         </div>
-        <div class="color-#E4FF1A fw-400 text-12px lh-none mt-42px text-center">{{$t('p8')}}<span class="color-#fff">ethan@ave.ai</span></div>
+        <div class="color-#E4FF1A fw-400 text-12px lh-none mt-42px text-center">{{ $t('p8') }}<span
+            class="color-#fff">ethan@ave.ai</span></div>
       </div>
+    </div>
+    <div class='mt-21px pb-40px flex  justify-center items-center'>
+      <img v-if="locale === 'zh-cn'" src="../assets/images/v3/footer-cn.png" alt="" class="w-269.18px h-31.38px">
+      <img v-else src="../assets/images/v3/footer-en.png" alt="" class="w-344.179px h-31.3754px">
     </div>
   </div>
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
-      <van-button @click.stop="_join" color="#22DEAC" block size="large"
+      <van-button @click.stop="_join" color="#E4FF1A" block size="large"
         style="color:#000515;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
     </div>
     <div class="h-86px"></div>
@@ -571,7 +572,7 @@ onMounted(() => {
 </script>
 <style>
 #app {
-  /* background: #000000; */
+  background: #121212;
 }
 </style>
 <style scoped lang="scss">
@@ -597,6 +598,11 @@ onMounted(() => {
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
   }
 
+  &.part3 {
+    padding: 46px 15px 51px 15px;
+    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
+  }
+
   &.part4 {
     padding: 42px 20px 21px 20px;
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
@@ -616,6 +622,7 @@ onMounted(() => {
     padding: 42px 20px 21px 20px;
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
   }
+
   &.part8 {
     padding: 78px 25px 50px 37px;
     background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
@@ -680,9 +687,9 @@ onMounted(() => {
   }
 
   .box-border {
-    border: 1px solid #22DEAC;
+    /* border: 1px solid #22DEAC; */
     position: relative;
-    padding: 30px 12px 20px;
+    /* padding: 30px 12px 20px; */
 
     img {
       &.t_l {
@@ -776,7 +783,7 @@ onMounted(() => {
     border-collapse: collapse;
     font-weight: 400;
     border: none;
-    border-color: #22DEAC;
+    /* border-color: #22DEAC; */
 
     th,
     td {
@@ -792,49 +799,51 @@ onMounted(() => {
     }
 
     th {
-      color: #fff;
+      color: #000000;
       font-weight: 400;
       font-size: 12px;
-      background-color: #22DEAC;
+      background-color: #E4FF1A;
       height: 30px;
     }
 
     td {
-      font-size: 14px;
+      font-size: 13px;
       padding: 10px;
       min-height: 48px;
-      color: #000515;
+      color: #fff;
     }
 
     tbody {
       tr {
         .index {
           display: inline-flex;
-          color: #000515;
+          color: #080803;
           font-size: 14px;
           border-radius: 50%;
           height: 18px;
           width: 18px;
           align-items: center;
           justify-content: center;
+          background-color: #E4FF1A;
         }
 
         &:nth-child(2n) {
           td {
-            background: #22DEAC;
+            background: #181818;
 
             .index {
-              background-color: #fff;
+              /* background-color: #fff; */
             }
           }
         }
 
         &:nth-child(2n - 1) {
           td {
-            background: #fff;
+            background: #000;
+
 
             .index {
-              background-color: #22DEAC;
+              /* background-color: #22DEAC; */
             }
           }
         }

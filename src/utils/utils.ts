@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = '“泷泽萝拉”之夜—— 交易之王争霸赛'
+      document.title = '520 Metya × Ave.ai 联名交易赛'
     } else {
-      document.title = '"Takizawa Rola Night" Trading King Competition'
+      document.title = '520 Metya × Ave Trading Competition'
     }
   }
 }
