@@ -23,9 +23,9 @@
     <div class="mt--33.5px pl-20px pr-20px">
       <div class="p-10px w-part part1">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t1-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 42.024vw;height: auto;" src="../assets/images/v3/t1-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t1-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 157.6px;height: auto;" src="../assets/images/v3/t1-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <!-- <span class="color-#22DEAC text-28px font-800" :class="{'important-text-18px': locale === 'en'}">{{ $t('t11') }}</span> -->
@@ -228,7 +228,7 @@
         <div class="t lh-none">
           <img v-if="locale === 'zh-cn'" style="width: 160px;height: auto;" src="../assets/images/v3/t2-cn.svg" alt=""
             srcset="">
-          <img v-else style="width: 57.58vw;height: auto;" src="../assets/images/v3/t2-en.svg" alt="" srcset="">
+          <img v-else style="width: 215.92px;height: auto;" src="../assets/images/v3/t2-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
@@ -274,9 +274,9 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part3">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 143px;height: auto;" src="../assets/images/v3/t3-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 55.1500vw;height: auto;" src="../assets/images/v3/t3-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 143px;height: auto;" src="../assets/images/v3/t3-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 206.81px;height: auto;" src="../assets/images/v3/t3-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <template v-if="rankList?.results?.length > 0">
@@ -322,9 +322,9 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part4">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t4-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 59.72vw;height: auto;" src="../assets/images/v3/t4-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t4-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 223.95px;height: auto;" src="../assets/images/v3/t4-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
@@ -337,9 +337,9 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part5">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t5-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 54.888vw;height: auto;" src="../assets/images/v3/t5-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t5-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 205.83px;height: auto;" src="../assets/images/v3/t5-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
@@ -363,9 +363,9 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part6">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t6-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 45.3467vw;height: auto;" src="../assets/images/v3/t6-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t6-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 170.053px;height: auto;" src="../assets/images/v3/t6-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
@@ -397,9 +397,9 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part7">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t7-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 50.8053vw;height: auto;" src="../assets/images/v3/t7-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t7-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 190.52px;height: auto;" src="../assets/images/v3/t7-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff" style="">
@@ -416,9 +416,9 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part8">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t8-cn.svg"
-            alt="" srcset="">
-          <img v-else style="width: 39.264vw;height: auto;" src="../assets/images/v3/t8-en.svg" alt="" srcset="">
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t8-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: 147.24px;height: auto;" src="../assets/images/v3/t8-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <div class="color-#fff flex gap-65px">
