@@ -23,7 +23,7 @@
     <div class="mt--33.5px pl-20px pr-20px">
       <div class="p-10px w-part part1">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t1-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t1-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 42.024vw;height: auto;" src="../assets/images/v3/t1-en.svg" alt="" srcset="">
         </div>
@@ -226,7 +226,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part2">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 43.21vw;height: auto;" src="../assets/images/v3/t2-cn.svg" alt=""
+          <img v-if="locale === 'zh-cn'" style="width: 160px;height: auto;" src="../assets/images/v3/t2-cn.svg" alt=""
             srcset="">
           <img v-else style="width: 57.58vw;height: auto;" src="../assets/images/v3/t2-en.svg" alt="" srcset="">
         </div>
@@ -274,7 +274,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part3">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 38.3333vw;height: auto;" src="../assets/images/v3/t3-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 143px;height: auto;" src="../assets/images/v3/t3-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 55.1500vw;height: auto;" src="../assets/images/v3/t3-en.svg" alt="" srcset="">
         </div>
@@ -322,7 +322,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part4">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t4-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t4-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 59.72vw;height: auto;" src="../assets/images/v3/t4-en.svg" alt="" srcset="">
         </div>
@@ -337,7 +337,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part5">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t5-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t5-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 54.888vw;height: auto;" src="../assets/images/v3/t5-en.svg" alt="" srcset="">
         </div>
@@ -363,7 +363,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part6">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t6-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t6-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 45.3467vw;height: auto;" src="../assets/images/v3/t6-en.svg" alt="" srcset="">
         </div>
@@ -397,7 +397,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part7">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t7-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t7-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 50.8053vw;height: auto;" src="../assets/images/v3/t7-en.svg" alt="" srcset="">
         </div>
@@ -416,7 +416,7 @@
     <div class="mt-42px pl-20px pr-20px">
       <div class="p-10px w-part part8">
         <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: 32.3307vw;height: auto;" src="../assets/images/v3/t8-cn.svg"
+          <img v-if="locale === 'zh-cn'" style="width: 120px;height: auto;" src="../assets/images/v3/t8-cn.svg"
             alt="" srcset="">
           <img v-else style="width: 39.264vw;height: auto;" src="../assets/images/v3/t8-en.svg" alt="" srcset="">
         </div>
