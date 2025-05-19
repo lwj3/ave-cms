@@ -514,7 +514,7 @@ function _join() {
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://ave.ai')
+    window.open('https://ave.ai/token/0xa5b000d453143b357dba63f4ee83f2f6fda832b8-bsc')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent))) {
@@ -527,7 +527,7 @@ function openApp() {
   // 如果是 ios
   let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
   if (isIos) {
-    window.open('https://m.ave.ai')
+    window.open('https://m.ave.ai/token/0xa5b000d453143b357dba63f4ee83f2f6fda832b8-bsc')
   }
   const option = {
     scheme: {
