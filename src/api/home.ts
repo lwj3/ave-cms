@@ -174,7 +174,7 @@ export function getRank2(): Promise<{
   // })
   return request({
     method: 'get',
-    url: '/campaign/v1/ranking/loving'
+    url: '/campaign/v1/ranking/navi'
   })
 }
 
