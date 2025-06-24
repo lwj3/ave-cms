@@ -212,19 +212,20 @@
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v4/t2-cn.svg" alt=""
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v4/t2-en.svg" alt="" srcset="">
-      <div class="absolute w-100%" style="bottom: 0px;font-weight: 400;
-font-size: 0.32rem;
-line-height: 0.64rem; opacity: .001;
-            transform: scale(2);overflow: hidden;"
-            :style="{ height: locale === 'zh-cn' ? 'calc(67% * 100 / 785)' : 'calc(35% * 100 / 785)' }"
+      <div class="absolute w-100%" style="left:0px; bottom: 0px;padding: 0 calc(24% / 375 * 100);"
+            :style="{ height: locale === 'zh-cn' ? 'calc(64% * 100 / 785)' : 'calc(45% * 100 / 1112)' }"
           >
         <template v-if="locale === 'zh-cn'">
-          <a class="color-#fff" target="_blank" href="mailto:amber@ave.ai" style="display: block; margin-left: calc(177% * 100 / 375); width: calc(93% * 100 / 375);">amber@ave.ai</a>
-          <a class="color-#fff" target="_blank" href="mailto:eva@ave.ai " style="display: block; margin-left: calc(25% * 100 / 375); padding: calc(14% * 100 / 375) 0;width: calc(93% * 100 / 375);">eva@ave.ai </a>
+          <div class="flex flex-col">
+            <a class="color-#fff" target="_blank" href="mailto:amber@ave.ai" style="display: block; margin-left: calc(200% * 100 / 375); width: calc(93% * 100 / 375);height:calc(20% * 100 / 64);padding-top: calc(25% * 100 / 375);  "></a>
+            <a class="color-#fff" target="_blank" href="mailto:eva@ave.ai " style="display: block; margin-left: calc(24% * 100 / 375); padding-top: calc(25% * 100 / 375);height:calc(20% * 100 / 64);width: calc(68% * 100 / 375);"></a>
+          </div>
         </template>
         <template v-else>
-           <a class="color-#fff" target="_blank" href="mailto:amber@ave.ai" style="display: inline-block; margin-left: calc(25% * 100 / 375);  width: calc(93% * 100 / 375);">amber@ave.ai</a>
-          <a class="color-#fff" target="_blank" href="mailto:eva@ave.ai " style="display: inline-block; padding: calc(14% * 100 / 375) 0;width: calc(93% * 100 / 375);">eva@ave.ai </a>
+          <div class="flex">
+            <a class="color-#fff" target="_blank" href="mailto:amber@ave.ai" style="display: inline-block; margin-left: calc(25% * 100 / 375);  width: calc(93% * 100 / 375); "></a>
+           <a class="color-#fff" target="_blank" href="mailto:eva@ave.ai " style="display: inline-block; padding: calc(14% * 100 / 375) 0;width: calc(93% * 100 / 375); "></a>
+          </div>
         </template>
       </div>
       <!-- <div class="p-10px w-part part2">
