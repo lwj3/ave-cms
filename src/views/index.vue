@@ -212,7 +212,7 @@
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v4/t2-cn.svg" alt=""
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v4/t2-en.svg" alt="" srcset="">
-      <div class="absolute w-100%" style="left:0px; bottom: 0px;padding: 0 calc(24% / 375 * 100);"
+      <!-- <div class="absolute w-100%" style="left:0px; bottom: 0px;padding: 0 calc(24% / 375 * 100);"
             :style="{ height: locale === 'zh-cn' ? 'calc(64% * 100 / 785)' : 'calc(45% * 100 / 1112)' }"
           >
         <template v-if="locale === 'zh-cn'">
@@ -227,7 +227,7 @@
            <a class="color-#fff" target="_blank" href="mailto:eva@ave.ai " style="display: inline-block; padding: calc(14% * 100 / 375) 0;width: calc(93% * 100 / 375); "></a>
           </div>
         </template>
-      </div>
+      </div> -->
       <!-- <div class="p-10px w-part part2">
         <div class="t lh-none">
           <img v-if="locale === 'zh-cn'" style="width: calc(100vw - 40px);height: auto;" src="../assets/images/v4/t2-cn.svg" alt=""
@@ -341,19 +341,25 @@
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v4/t5-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v4/t5-en.svg" alt="" srcset="">
-      <!-- <div class="p-10px w-part part4">
-        <div class="t lh-none">
-          <img v-if="locale === 'zh-cn'" style="width: calc(100vw - 40px);height: auto;" src="../assets/images/v4/t4-cn.svg" alt=""
-            srcset="">
-          <img v-else style="width: 223.95px;height: auto;" src="../assets/images/v4/t4-en.svg" alt="" srcset="">
-        </div>
-        <div class="flex item s-center justify-between lh-none">
-          <div class="color-#fff" style="">
-            <div :class="['fw-300', 'text-12px', 'lh-30px', locale === 'zh-cn' ? '' : 'mb--9px']" v-html="$t('p4p1')">
-            </div>
+    </div>
+     <div class="mt-42px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v4/t51-cn.svg" alt=""
+        srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v4/t51-en.svg" alt="" srcset="">
+      <div class="absolute w-100%" style="left:0px; bottom: 0px;padding: 0 calc(20% / 375 * 100);"
+            :style="{ height: locale === 'zh-cn' ? 'calc(70% * 100 / 217)' : 'calc(70% * 100 / 306)' }"
+          >
+        <template v-if="locale === 'zh-cn'">
+          <div class="flex flex-col">
+            <a class="color-#fff" target="_blank" href="https://twitter.com/aveai_info" style="display: block; margin-left: calc(20% * 100 / 375); width: calc(83% * 100 / 375);height:calc(20% * 100 / 64);padding-top: calc(25% * 100 / 375);  "></a>
           </div>
-        </div>
-      </div> -->
+        </template>
+        <template v-else>
+          <div class="flex">
+           <a class="color-#fff" target="_blank" href="https://twitter.com/aveai_info" style="display: block; margin-left: calc(266% * 100 / 375); width: calc(83% * 100 / 375);height:calc(20% * 100 / 64);padding-top: calc(25% * 100 / 375);  "></a>
+          </div>
+        </template>
+      </div>
     </div>
     <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v4/t6-cn.svg" alt=""
@@ -443,12 +449,12 @@
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v4/t8-en.svg" alt="" srcset="">
       <div style="position: absolute;width: 100%;height: calc(138% * 100 / 235);padding: 0 calc(51% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(65% * 100 / 273);" class="flex">
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div onclick="window.open('https://x.com/aveai_info')" class="flex-1" style=" height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
-          <div onclick="window.open('https://t.me/aveaicommunity100')"  class="flex-1" style=" height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div onclick="window.open('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div onclick="window.open('https://t.me/aveaicommunity100')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
         </div>
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div onclick="window.open('https://x.com/astros_ag')"  class="flex-1" style=" height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
-          <div onclick="window.open('https://t.me/navi_protocol')"  class="flex-1" style=" height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div onclick="window.open('https://x.com/astros_ag')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div onclick="window.open('https://t.me/navi_protocol')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
         </div>
       </div>
       <!-- <div class="p-10px w-part part8">
@@ -639,8 +645,8 @@ onMounted(() => {
 
   &.part3 {
     padding: 46px calc(15% * 100 / 335) 51px calc(15% * 100 / 335);
-    background:linear-gradient(180.17deg, #000000 0.15%, #00221D 67.2%);
-    border: 1px solid #FF782F33
+    background: linear-gradient(183.14deg, rgba(0, 0, 0, 0.8) 2.6%, rgba(255, 120, 47, 0.8) 138.63%);
+    border: 1px solid #FF782F66;
   }
 
   &.part4 {
@@ -885,8 +891,7 @@ onMounted(() => {
 
         &:nth-child(2n) {
           td {
-            background: #181818;
-
+            background: #FF782F0D;
             .index {
               /* background-color: #fff; */
             }
@@ -895,9 +900,7 @@ onMounted(() => {
 
         &:nth-child(2n - 1) {
           td {
-            background: #000;
-
-
+            background: #FF782F33;
             .index {
               /* background-color: #22DEAC; */
             }
