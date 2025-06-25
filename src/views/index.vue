@@ -554,24 +554,23 @@ let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBe
 let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 function _join() {
   let userAgent = window.navigator.userAgent
-  window.open('https://suivision.xyz/coin/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX')
   // 如果是 pc
-  // let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-  // if (!isMobile) {
-  //   window.open('https://ave.ai/token/0xa5b000d453143b357dba63f4ee83f2f6fda832b8-bsc')
-  //   return
-  // }
-  // if (!(/Ave\.ai/i.test(userAgent))) {
-  //   openApp()
-  //   return
-  // }
+  let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
+  if (!isMobile) {
+    window.open('https://ave.ai/token/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX?from=Token')
+    return
+  }
+  if (!(/Ave\.ai/i.test(userAgent))) {
+    openApp()
+    return
+  }
 }
 
 function openApp() {
   // 如果是 ios
   let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
   if (isIos) {
-    window.open('https://m.ave.ai/token/0xa5b000d453143b357dba63f4ee83f2f6fda832b8-bsc')
+    window.open('https://m.ave.ai/token/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX-sui')
   }
   const option = {
     scheme: {
