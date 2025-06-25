@@ -557,7 +557,7 @@ function _join() {
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://ave.ai/token/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX?from=Token')
+    window.open('https://ave.ai/token/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX-sui?from=Token')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent))) {
