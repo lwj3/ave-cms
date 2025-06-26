@@ -12,7 +12,7 @@
   function init() {
     let queryString = location.search
     let params = new URLSearchParams(queryString)
-    let lang = (params.get('lang') || params.get('language')) ||'en' as string
+    let lang = (params.get('lang') || params.get('language')) as string
     setLanguage(lang)
     let acc = (params.get('acc') || params.get('accessToken')) as string
     let ref = (params.get('ref') || params.get('refreshToken')) as string
