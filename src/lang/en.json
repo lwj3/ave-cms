@@ -153,5 +153,11 @@
   "p7p2": "Trading data is used solely for rankings and will not be disclosed to third parties.  ",
   "p7p3": "Ave.ai reserves all rights to interpret this event.  ",
   "p8": "Support: ",
-  "p7t3": "Interpretation:"
+  "p7t3": "Interpretation:",
+  "t311": "Total Trading Volume",
+  "t313": "Trading Volume Ranking:",
+  "t314": "Not Ranked",
+  "t315": "Refresh Trading Data",
+  "t316": "BOT wallet users: The system will automatically aggregate all your trading data.",
+  "t317": "Chain wallet users: The system only counts trading data under the currently connected wallet address."
 }
