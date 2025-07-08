@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = 'Ave × Astros 联名交易赛活动'
+      document.title = 'Ave × Four.Meme内盘交易冲榜赛'
     } else {
-      document.title = 'Ave × Astros Joint Trading Competition'
+      document.title = 'Ave × Four.Meme On-Chain Internal Trading Competition'
     }
   }
 }
