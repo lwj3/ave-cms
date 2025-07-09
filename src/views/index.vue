@@ -31,13 +31,18 @@
             <span>{{ $t('t313') }}</span><span>&nbsp;{{ data2||$t('t314') }}</span>
           </div>
         </div>
-        <div class="mt-12px h-40px w-[100%] flex items-center justify-center gap-4px bg-[#09FE02] text-[#141414] border-rd-6px text-15px" @click="()=>useBotStore().DeWallet.address?getMyRank():''" :class="!isMobile?'mt-16px! h-53.33px! text-20px! gap-5.333px!':''" :style="{'cursor':!useBotStore().DeWallet.address?'pointer':'not-allowed'}">
+        <!-- useBotStore().DeWallet.address?getMyRank():'' -->
+        <div class="mt-12px h-40px w-[100%] flex items-center justify-center gap-4px bg-[#09FE02] text-[#141414] border-rd-6px text-15px" @click="()=>getMyRank()" :class="!isMobile?'mt-16px! h-53.33px! text-20px! gap-5.333px!':''" :style="{'cursor':!useBotStore().DeWallet.address?'pointer':'not-allowed'}">
           <img src="../assets/images/v5/f5.svg" alt="" width="15px" :class="[loading?'loading':'',!isMobile?'w-20px':'' ]" />
           {{ $t('t315') }}
         </div>
         <ul class="font-400 text-12px lh-20px tracking-0% color-#C4D0C9 mt-12px" style="list-style-type: disc; padding-left: 15px;" :class="!isMobile?'text-16px! mt-16px! lh-26.67px! pl-20px':''">
           <li>{{ $t('t316') }}</li>
           <li>{{ $t('t317') }}</li>
+           <!-- bot_wallet:{{JSON.stringify(bot_wallet)}}
+           accessToken:{{JSON.stringify(useBotStore().accessToken)}}
+           refreshToken:{{JSON.stringify(useBotStore().refreshToken)}} -->
+           address:{{JSON.stringify(address)}}
         </ul>
       </div>
     </div>
@@ -113,12 +118,12 @@
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t8-en.svg" alt="" srcset="">
       <div style="position: absolute;width: 100%;height: calc(138% * 100 / 235);padding: 0 calc(51% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(65% * 100 / 273);" class="flex">
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div onclick="window.open('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375); " />
-          <div onclick="window.open('https://t.me/aveaicommunity100')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div @click="openBrowser('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375); " />
+          <div @click="openBrowser('https://t.me/aveaicommunity100')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
         </div>
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div onclick="window.open('https://x.com/four_meme_')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
-          <div onclick="window.open('https://t.me/four_meme')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div @click="openBrowser('https://x.com/four_meme_')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div @click="openBrowser('https://t.me/four_meme')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
         </div>
       </div>
     </div>
@@ -138,11 +143,24 @@
 </template>
 
 <script setup lang='ts'>
+
 import { useValidateStore ,useBotStore} from '~/stores'
-import { getRank2 } from '~/api'
-import { formatDefaultIcon, formatNumber2 } from '~/utils/utils'
+import { getRank2 ,bot_getWalletsAllChain} from '~/api'
+import { formatDefaultIcon, formatNumber2 ,openBrowser} from '~/utils/utils'
 import { useI18n } from 'vue-i18n'
 import CallApp from 'callapp-lib'
+
+type WebviewWindow = {
+  bot_wallet?: {
+    access_token?: string;
+    refresh_token?: string;
+    tgUid?: string;
+    walletName?: string;
+    wallet?: string;
+    chain?: string;
+    openHomeRankingPage?: () => void
+  }
+}
 let { locale } = useI18n()
 
 // 开始时间：2025-3-22 0:00（UTC+8）
@@ -150,9 +168,11 @@ let { locale } = useI18n()
 
 let d0 = new Date('2025-03-22T00:00:00+08:00').getTime()
 let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
-let data = ref(0 as string|number) 
-let data2 = ref(0 as string|number) 
+let data = ref(0 as any) 
+let data2 = ref(0 as any) 
 let loading = ref(false) 
+const bot_wallet=ref({} as any)
+const address=ref('' as any)
 let time = computed(() => {
   let now = Date.now()
   if (now <= d0) {
@@ -175,10 +195,7 @@ function countDownFinish() {
   }
 }
 function getMyRank() {
-  loading.value = true
-  setTimeout(() => {
-    loading.value = false
-  },3000)
+  _getRank2()
 }
 
 function formatIcon(logo: string, chain: string, symbol: string) {
@@ -239,10 +256,12 @@ function openApp() {
 let rankList = ref({
   start_time: '',
   end_time: '',
-  results: []
+  results: [],
+  self: null
 } as Awaited<ReturnType<typeof getRank2>>)
 
 let visible = ref(true)
+
 function _getRank() {
   if (timer !== null) {
     clearInterval(timer)
@@ -250,14 +269,49 @@ function _getRank() {
   }
   timer = setInterval(() => {
     if(!visible.value) return
-    getRank2().then(res => {
-      rankList.value = res
-      console.log(rankList.value)
-    })
-  },5000)
+    _getRank2()
+  },1000 * 60 * 15)
 }
 
+function _getRank2() {
+  let address:any=''
+  let tgUid:any=''
+  // bot_wallet.value=window.bot_wallet
+  // alert('bot_wallet:'+JSON.stringify(window.bot_wallet))
+  if ((window as WebviewWindow)?.bot_wallet?.wallet) {
+    address = (window as WebviewWindow)?.bot_wallet?.wallet
+  }
+  if ((window as WebviewWindow)?.bot_wallet?.tgUid) {
+    tgUid = (window as WebviewWindow)?.bot_wallet?.tgUid
+  }
+  let queryString = location.search
+  let params = new URLSearchParams(queryString)
+  address = (params.get('wallet') || params.get('address')) as string
+  loading.value = true
+  getRank2({user_address:address,guid:tgUid}).then(res => {
+    rankList.value = res
+    const selfAddress =  rankList.value?.self?.creator_address
+    data.value = formatNumber2(rankList.value?.self?.total_tx_volume || 0, 1, 4, 1000)
+    console.log(rankList.value)
+    const result = rankList.value.results.filter((item, index) => {
+      item.index = index+1
+      return item.creator_address === selfAddress
+    })[0]
+    if (result) {
+      data2.value = result.index
+    }
+    address.value = selfAddress || ''
+  }).finally(() => {
+    loading.value = false
+  })
+}
+
+
+
+
+
 function init() {
+  _getRank2()
   _getRank()
 }
 onUnmounted(() => {
@@ -280,6 +334,10 @@ function handleVisibilitychange(){
 onMounted(() => {
   document.addEventListener('visibilitychange', handleVisibilitychange);
   init()
+  // bot_getWalletsAllChain().then(res => {
+  //   bot_wallet.value = res||'123'
+  //   // useBotStore().setDeWallet(bot_wallet.value)
+  // })
   // console.log('init',useBotStore().DeWallet.value)
 })
 

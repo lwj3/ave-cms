@@ -94,13 +94,24 @@ export function getRank(): Promise<{
   })
 }
 
-export function getRank2(): Promise<{
+export function getRank2({user_address='',guid=''}): Promise<{
   start_time: string;
   end_time: string;
-  results: Array<{
+  self: {
     creator_address: string;
-    total_tx_volume: string;
+    total_tx_volume?: string;
     first_tx_time: string;
+    total_tx_count?: string;
+    logo_url: string;
+    chain: string;
+    symbol: string;
+  }|null;
+  results: Array<{
+    index?: number;
+    creator_address: string;
+    total_tx_volume?: string;
+    first_tx_time: string;
+    total_tx_count?: string;
     logo_url: string;
     chain: string;
     symbol: string;
@@ -174,7 +185,11 @@ export function getRank2(): Promise<{
   // })
   return request({
     method: 'get',
-    url: '/campaign/v1/ranking/fourmeme'
+    url: '/campaign/v1/ranking/fourmeme',
+    params: {
+      user_address,
+      guid
+    }
   })
 }
 
