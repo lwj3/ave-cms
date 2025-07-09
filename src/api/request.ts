@@ -33,10 +33,10 @@ service.interceptors.request.use(config => {
     config.headers.lang = o[lang] ?? 'en'
   }
   config.headers['X-Auth'] = localStorage.ave_token || ''
-  let bot = useBotStore()
-  if (bot.accessToken) {
-    config.headers.Authorization = `Bearer ${bot.accessToken}`
-  }
+  // let bot = useBotStore()
+  // if (bot.accessToken) {
+  //   config.headers.Authorization = `Bearer ${bot.accessToken}`
+  // }
   return config
 }, error => {
   return Promise.reject(error)

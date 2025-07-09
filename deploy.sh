@@ -5,7 +5,7 @@ set -e
 
 source ./env.sh
 
-PROJECT="ave-navi"
+PROJECT="ave-meme"
 DIR="jump_github"
 
 yarn
@@ -33,8 +33,7 @@ rm -rf $PROJECT;
 mv $PROJECT-dist $PROJECT;
 cd $PROJECT;
 git init;
-
-echo 'navi.ave.ai' > CNAME;
+echo 'fourmemecp.ave.ai' > CNAME;
 git add -A;
 git commit -m 'deploy';
 git push -f https://$GITHUB_ACCESS_TOKEN@github.com/navicompetition/navicompetition.github.io.git master:main;

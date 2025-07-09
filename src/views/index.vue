@@ -36,14 +36,21 @@
           <img src="../assets/images/v5/f5.svg" alt="" width="15px" :class="[loading?'loading':'',!isMobile?'w-20px':'' ]" />
           {{ $t('t315') }}
         </div>
-        <ul class="font-400 text-12px lh-20px tracking-0% color-#C4D0C9 mt-12px" style="list-style-type: disc; padding-left: 15px;" :class="!isMobile?'text-16px! mt-16px! lh-26.67px! pl-20px':''">
+        <!-- <ul class="font-400 text-12px lh-20px tracking-0% color-#C4D0C9 mt-12px" style="list-style-type: disc; padding-left: 15px;" :class="!isMobile?'text-16px! mt-16px! lh-26.67px! pl-20px':''">
           <li>{{ $t('t316') }}</li>
           <li>{{ $t('t317') }}</li>
-           <!-- bot_wallet:{{JSON.stringify(bot_wallet)}}
+           bot_wallet:{{JSON.stringify(bot_wallet)}}
            accessToken:{{JSON.stringify(useBotStore().accessToken)}}
-           refreshToken:{{JSON.stringify(useBotStore().refreshToken)}} -->
-           address:{{JSON.stringify(address)}}
-        </ul>
+           refreshToken:{{JSON.stringify(useBotStore().refreshToken)}}
+           myAddress:{{JSON.stringify(myAddress)}}
+           id:{{JSON.stringify(id)}}
+           <div>
+            user_address:{{JSON.stringify(user_address)}}
+           </div>
+           <div>
+            self:{{JSON.stringify(self)}}
+           </div>
+        </ul> -->
       </div>
     </div>
     <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
@@ -113,9 +120,9 @@
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t7-en.svg" alt="" srcset="">
     </div>
     <div class="mt-42px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t8-cn.svg" alt=""
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t8-cn.png" alt=""
             srcset=""/>
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t8-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t8-en.png" alt="" srcset="">
       <div style="position: absolute;width: 100%;height: calc(138% * 100 / 235);padding: 0 calc(51% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(65% * 100 / 273);" class="flex">
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
           <div @click="openBrowser('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375); " />
@@ -145,7 +152,7 @@
 <script setup lang='ts'>
 
 import { useValidateStore ,useBotStore} from '~/stores'
-import { getRank2 ,bot_getWalletsAllChain} from '~/api'
+import { getRank2 ,bot_getWalletsAllChain,getMyRankApi} from '~/api'
 import { formatDefaultIcon, formatNumber2 ,openBrowser} from '~/utils/utils'
 import { useI18n } from 'vue-i18n'
 import CallApp from 'callapp-lib'
@@ -171,8 +178,10 @@ let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
 let data = ref(0 as any) 
 let data2 = ref(0 as any) 
 let loading = ref(false) 
-const bot_wallet=ref({} as any)
-const address=ref('' as any)
+const id=ref('' as any)
+const self=ref('' as any)
+const myAddress=ref('' as any)
+const user_address=ref('' as any)
 let time = computed(() => {
   let now = Date.now()
   if (now <= d0) {
@@ -195,7 +204,41 @@ function countDownFinish() {
   }
 }
 function getMyRank() {
-  _getRank2()
+  let address:any=''
+  let tgUid:any=''
+  let queryString = location.search
+  let params = new URLSearchParams(queryString)
+  address = (params.get('wallet') || params.get('address')) as string
+  if ((window as WebviewWindow)?.bot_wallet?.wallet) {
+    address = (window as WebviewWindow)?.bot_wallet?.wallet
+  }
+  if ((window as WebviewWindow)?.bot_wallet?.tgUid) {
+    tgUid = (window as WebviewWindow)?.bot_wallet?.tgUid
+  }
+  id.value = tgUid
+  user_address.value = address
+  if(!(address || tgUid)) return 
+  loading.value = true
+  getMyRankApi({user_address:address||'',guid:tgUid||''}).then(res => {
+    const selfAddress = res?.self?.creator_address
+    // const selfAddress =  rankList.value?.self?.creator_address
+    data.value = formatNumber2(res?.self?.total_tx_volume || 0, 1, 4, 1000)
+    console.log('getMyRankApi',data.value,selfAddress)
+    // console.log(rankList.value)
+    const result = rankList.value.results.filter((item, index) => {
+      item.index = index+1
+      return item.creator_address === selfAddress
+    })[0]
+    if (result) {
+      data2.value = result.index
+    }
+    myAddress.value = selfAddress || ''
+    self.value = JSON.stringify(res?.self) || ''
+  }).catch(e => {
+    myAddress.value =  '接口请求失败-----'+e
+  }).finally(() => {
+    loading.value = false
+  })
 }
 
 function formatIcon(logo: string, chain: string, symbol: string) {
@@ -219,7 +262,7 @@ function _join() {
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://ave.ai/token/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX-sui?from=Token')
+    window.open('https://ave.ai/')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent))) {
@@ -232,7 +275,7 @@ function openApp() {
   // 如果是 ios
   let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
   if (isIos) {
-    window.open('https://m.ave.ai/token/0xa99b8952d4f7d947ea77fe0ecdcc9e5fc0bcab2841d6e2a5aa00c3044e5544b5::navx::NAVX-sui')
+    window.open('https://m.ave.ai/market/bsc')
   }
   const option = {
     scheme: {
@@ -262,7 +305,7 @@ let rankList = ref({
 
 let visible = ref(true)
 
-function _getRank() {
+function getRankLoop() {
   if (timer !== null) {
     clearInterval(timer)
     timer = null
@@ -270,49 +313,21 @@ function _getRank() {
   timer = setInterval(() => {
     if(!visible.value) return
     _getRank2()
-  },1000 * 60 * 15)
+  },10000 )
 }
-
 function _getRank2() {
-  let address:any=''
-  let tgUid:any=''
-  // bot_wallet.value=window.bot_wallet
-  // alert('bot_wallet:'+JSON.stringify(window.bot_wallet))
-  if ((window as WebviewWindow)?.bot_wallet?.wallet) {
-    address = (window as WebviewWindow)?.bot_wallet?.wallet
-  }
-  if ((window as WebviewWindow)?.bot_wallet?.tgUid) {
-    tgUid = (window as WebviewWindow)?.bot_wallet?.tgUid
-  }
-  let queryString = location.search
-  let params = new URLSearchParams(queryString)
-  address = (params.get('wallet') || params.get('address')) as string
-  loading.value = true
-  getRank2({user_address:address,guid:tgUid}).then(res => {
+  getRank2().then(res => {
     rankList.value = res
-    const selfAddress =  rankList.value?.self?.creator_address
-    data.value = formatNumber2(rankList.value?.self?.total_tx_volume || 0, 1, 4, 1000)
-    console.log(rankList.value)
-    const result = rankList.value.results.filter((item, index) => {
-      item.index = index+1
-      return item.creator_address === selfAddress
-    })[0]
-    if (result) {
-      data2.value = result.index
-    }
-    address.value = selfAddress || ''
+    getMyRank()
+  }).catch(e => {
+    myAddress.value =  '接口请求失败-----'+e
   }).finally(() => {
-    loading.value = false
   })
 }
 
-
-
-
-
 function init() {
+  getRankLoop()
   _getRank2()
-  _getRank()
 }
 onUnmounted(() => {
   if (timer !== null) {
@@ -333,7 +348,9 @@ function handleVisibilitychange(){
 
 onMounted(() => {
   document.addEventListener('visibilitychange', handleVisibilitychange);
-  init()
+  nextTick(()=>{
+    init()
+  })
   // bot_getWalletsAllChain().then(res => {
   //   bot_wallet.value = res||'123'
   //   // useBotStore().setDeWallet(bot_wallet.value)
