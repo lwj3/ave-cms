@@ -39,7 +39,6 @@
         <!-- <ul class="font-400 text-12px lh-20px tracking-0% color-#C4D0C9 mt-12px" style="list-style-type: disc; padding-left: 15px;" :class="!isMobile?'text-16px! mt-16px! lh-26.67px! pl-20px':''">
           <li>{{ $t('t316') }}</li>
           <li>{{ $t('t317') }}</li>
-           bot_wallet:{{JSON.stringify(bot_wallet)}}
            accessToken:{{JSON.stringify(useBotStore().accessToken)}}
            refreshToken:{{JSON.stringify(useBotStore().refreshToken)}}
            myAddress:{{JSON.stringify(myAddress)}}
@@ -209,6 +208,7 @@ function getMyRank() {
   let queryString = location.search
   let params = new URLSearchParams(queryString)
   address = (params.get('wallet') || params.get('address')) as string
+  tgUid= (params.get('tgUid')) as string
   if ((window as WebviewWindow)?.bot_wallet?.wallet) {
     address = (window as WebviewWindow)?.bot_wallet?.wallet
   }
