@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = 'Ave × Four.Meme内盘交易冲榜赛'
+      document.title = 'BSC交易狂欢：XPIN × Ave 联名交易赛'
     } else {
-      document.title = 'Ave × Four.Meme On-Chain Internal Trading Competition'
+      document.title = 'BSC Trading Frenzy: XPIN × Ave Co-Branded Trading Competition'
     }
   }
 }

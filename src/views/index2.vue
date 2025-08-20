@@ -44,9 +44,9 @@
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6pc/t8-cn.svg" alt=""
             srcset=""/>
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6pc/t8-en.svg" alt="" srcset="">
-      <div style="position: absolute;width: 100%;height: calc(63% * 100 / 134);padding: 0 calc(138% / 1200 * 100) 0 calc(132% / 1200 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 63);" class="flex flex-col" :style="{paddingRight:locale !== 'zh-cn'?'calc(164% / 1200 * 100)':'calc(138% / 1200 * 100)'}">
+      <div style="position: absolute;width: 100%;height: calc(63% * 100 / 134);padding: 0 calc(138% / 1200 * 100) 0 calc(132% / 1200 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 63);" class="flex flex-col" :style="{paddingRight:locale == 'zh-cn'?'calc(164% / 1200 * 100)':'calc(138% / 1200 * 100)'}">
         <div class='w-100%' style="height: calc(35% * 100 / 63)">
-          <template v-if="locale !== 'zh-cn'">
+          <template v-if="locale == 'zh-cn'">
             <span @click="openBrowser('https://x.com/aveai_info')" class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 904); margin-right: calc(16% * 100 / 904); border:1px solid white;" />
             <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 904); margin-right: calc(16% * 100 / 904);border:1px solid white;" />
             <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 904);margin-right: calc(78% * 100 / 904); border:1px solid white;" />
