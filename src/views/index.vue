@@ -1,147 +1,69 @@
 <template>
   <div class="home-container">
     <div class="relative">
-      <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v5/top-cn.png" alt="" srcset=""
+      <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v6/top-cn.png" alt="" srcset=""
         style="z-index: 998;">
-      <img v-else src="../assets/images/v5/top-en.png" alt="" srcset="" style="z-index: 998;">
-      <div class="pl-20px pr-20px absolute bottom-0 w-100%" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-        <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t1-cn.svg" alt=""
+      <img v-else src="../assets/images/v6/top-en.png" alt="" srcset="" style="z-index: 998;">
+      <div class="pl-20px pr-20px mt--33.5px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+        <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t1-cn.svg" alt=""
               srcset="">
-        <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t1-en.svg" alt="" srcset="">
+        <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t1-en.svg" alt="" srcset="">
       </div>
     </div>
-    <div class="mt-42px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t2-cn.svg" alt=""
+    <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.svg" alt=""
             srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t2-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.svg" alt="" srcset="">
     </div>
-    <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <div class="p-10px w-part part31" :class="!isMobile?'pt-64px! px-21.333px! pb-21.333px!':''">
-        <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(155% / 335 * 100);height: auto;" src="../assets/images/v5/t3.1-cn.svg" alt=""
+    <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t3-cn.svg" alt=""
             srcset="">
-          <img v-else style="width: calc(267% / 335 * 100);height: auto;" src="../assets/images/v5/t3.1-en.svg" alt="" srcset="">
-        </div>
-        <div class="flex t31 font-400 text-12px lh-20px tracking-0% color-#C4D0C9 h-92px px-12px py-12px flex-col justify-center items-start bg-#242424 border-rd-6px" :class="!isMobile?'text-16px! h-122.67px! px-16px! py-16px! lh-26.67px!':''">
-          <span>{{ $t('t311') }}</span>
-          <div>
-            <span class="font-700 font-Bold text-18px lh-20px tracking-0% color-#fff" :class="!isMobile?'text-24px! lh-26.67px!':''">{{ data }}&nbsp;</span><span>USDT</span>
-          </div>
-          <div>
-            <span>{{ $t('t313') }}</span><span>&nbsp;{{ data2||$t('t314') }}</span>
-          </div>
-        </div>
-        <!-- useBotStore().DeWallet.address?getMyRank():'' -->
-        <div class="mt-12px h-40px w-[100%] flex items-center justify-center gap-4px bg-[#09FE02] text-[#141414] border-rd-6px text-15px" @click="()=>getMyRank()" :class="!isMobile?'mt-16px! h-53.33px! text-20px! gap-5.333px!':''" :style="{'cursor':!useBotStore().DeWallet.address?'pointer':'not-allowed'}">
-          <img src="../assets/images/v5/f5.svg" alt="" width="15px" :class="[loading?'loading':'',!isMobile?'w-20px':'' ]" />
-          {{ $t('t315') }}
-        </div>
-        <!-- <ul class="font-400 text-12px lh-20px tracking-0% color-#C4D0C9 mt-12px" style="list-style-type: disc; padding-left: 15px;" :class="!isMobile?'text-16px! mt-16px! lh-26.67px! pl-20px':''">
-          <li>{{ $t('t316') }}</li>
-          <li>{{ $t('t317') }}</li>
-           accessToken:{{JSON.stringify(useBotStore().accessToken)}}
-           refreshToken:{{JSON.stringify(useBotStore().refreshToken)}}
-           myAddress:{{JSON.stringify(myAddress)}}
-           id:{{JSON.stringify(id)}}
-           <div>
-            user_address:{{JSON.stringify(user_address)}}
-           </div>
-           <div>
-            self:{{JSON.stringify(self)}}
-           </div>
-        </ul> -->
-      </div>
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t3-en.svg" alt="" srcset="">
     </div>
-    <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
-        <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v5/t3-cn.svg" alt=""
-            srcset="">
-          <img v-else style="width: calc(190% / 335 * 100);height: auto;" src="../assets/images/v5/t3-en.svg" alt="" srcset="">
-        </div>
-        <div class="flex item s-center justify-between lh-none">
-          <template v-if="rankList?.results?.length > 0">
-            <div class="box-border flex flex-col items-center w-100%">
-              <table v-if="(rankList?.results?.slice?.(0) || [])?.length > 0" class="rank-list w-100%">
-                <thead class="text-12px font-400" :class="{ 'important-text-10px': locale === 'en' ,'text-16px!':!isMobile}">
-                  <tr>
-                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('ranking') }}</th>
-                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('walletAddress') }}</th>
-                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('totalVolume') }}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index" :class="[!isMobile?'text-17.333px! h-64px!':'h-48px! text-13px!']">
-                    <td>
-                      <div class="index" :class="{'text-16px! h-24px! w-24px!':!isMobile}">
-                        {{ index + 1 }}
-                      </div>
-                    </td>
-                    <!-- class="min-w-125px" -->
-                    <td>
-                      <div class="flex items-center">
-                        <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-7px"
-                          :class="{'h-42.67px w-42.67px mr-9.333px':!isMobile}"
-                          :src="formatIcon(item?.logo_url || '', item?.chain, item?.symbol)" alt="" srcset="">
-                        <span>{{ handleWalletAddress(item?.creator_address || '') }}</span>
-                      </div>
-                    </td>
-                    <td class="font-500">
-                      <span v-if="isShowVolume">{{ formatNumber2(item?.total_tx_volume || 0, 1, 4, 1000) }}U</span>
-                      <img v-else class="h-18px" src="../assets/images/x-d.svg" alt="" srcset="">
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </template>
-        </div>
-      </div>
-    </div>
-    <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t4-cn.svg" alt=""
+    <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.svg" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t4-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.svg" alt="" srcset="">
      </div>
-     <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t5-cn.svg" alt=""
+     <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t5-cn.svg" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t5-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t5-en.svg" alt="" srcset="">
     </div>
-    <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t6-cn.svg" alt=""
+    <!-- <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t6-cn.svg" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t6-en.svg" alt="" srcset="">
-    </div>
-    <div class="mt-42px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t7-cn.svg" alt=""
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t6-en.svg" alt="" srcset="">
+    </div> -->
+    <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t7-cn.svg" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t7-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t7-en.svg" alt="" srcset="">
     </div>
-    <div class="mt-42px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v5/t8-cn.png" alt=""
+    <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t8-cn.png" alt=""
             srcset=""/>
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v5/t8-en.png" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t8-en.png" alt="" srcset="">
       <div style="position: absolute;width: 100%;height: calc(138% * 100 / 235);padding: 0 calc(51% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(65% * 100 / 273);" class="flex">
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div @click="openBrowser('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375); " />
-          <div @click="openBrowser('https://t.me/aveaicommunity100')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div @click="openBrowser('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375); border:1px solid;" />
+          <div @click="openBrowser('https://t.me/aveaicommunity100')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);border:1px solid;" />
         </div>
         <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div @click="openBrowser('https://x.com/four_meme_')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
-          <div @click="openBrowser('https://t.me/four_meme')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);" />
+          <div @click="openBrowser('https://x.com/four_meme_')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);border:1px solid;" />
+          <div @click="openBrowser('https://t.me/four_meme')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);border:1px solid;" />
         </div>
       </div>
     </div>
     <div class='mt-21px pb-40px  pl-20px pr-20px' style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" src="../assets/images/v5/footer-cn.svg" alt="" style="width: 100%;height: auto;">
-      <img v-else src="../assets/images/v5/footer-en.svg" alt="" style="width: 100%;height: auto;">
+      <img v-if="locale === 'zh-cn'" src="../assets/images/v6/footer-cn.svg" alt="" style="width: 100%;height: auto;">
+      <img v-else src="../assets/images/v6/footer-en.svg" alt="" style="width: 100%;height: auto;">
     </div>
   </div>
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
-      <van-button @click.stop="_join" color="#09FE02" block size="large"
-        style="color:#000515;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
+      <van-button @click.stop="_join" color="#1C0130" block size="large"
+        style="color:#FFF;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
     </div>
     <div class="h-86px"></div>
   </template>
@@ -347,10 +269,10 @@ function handleVisibilitychange(){
 }
 
 onMounted(() => {
-  document.addEventListener('visibilitychange', handleVisibilitychange);
-  nextTick(()=>{
-    init()
-  })
+  // document.addEventListener('visibilitychange', handleVisibilitychange);
+  // nextTick(()=>{
+  //   init()
+  // })
   // bot_getWalletsAllChain().then(res => {
   //   bot_wallet.value = res||'123'
   //   // useBotStore().setDeWallet(bot_wallet.value)
