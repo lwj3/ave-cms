@@ -44,14 +44,16 @@
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t8-cn.png" alt=""
             srcset=""/>
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t8-en.png" alt="" srcset="">
-      <div style="position: absolute;width: 100%;height: calc(138% * 100 / 235);padding: 0 calc(51% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(65% * 100 / 273);" class="flex">
-        <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div @click="openBrowser('https://x.com/aveai_info')" class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375); border:1px solid;" />
-          <div @click="openBrowser('https://t.me/aveaicommunity100')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);border:1px solid;" />
+      <div style="position: absolute;width: 100%;height: calc(198% * 100 / 299);padding: 0 calc(43% / 375 * 100) 0 calc(38% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 198);" class="flex flex-col">
+        <div class='w-100%' style="height: calc(35% * 100 / 198)">
+          <span @click="openBrowser('https://x.com/aveai_info')" class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294); border:1px solid white;" />
+          <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);border:1px solid white;" />
+          <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);border:1px solid white;" />
         </div>
-        <div class='flex w-100%' style="gap: calc(24% * 100 / 104);">
-          <div @click="openBrowser('https://x.com/four_meme_')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);border:1px solid;" />
-          <div @click="openBrowser('https://t.me/four_meme')"  class="flex-1" style="cursor: pointer; height: calc(40% * 100 / 138); width: calc(40% * 100 / 375);border:1px solid;" />
+        <div class='w-100%' style="height: calc(35% * 100 / 198);">
+          <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294);border:1px solid white;" />
+          <span @click="openBrowser('https://t.me/four_meme')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);border:1px solid white;" />
+          <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);border:1px solid white;" />
         </div>
       </div>
     </div>
