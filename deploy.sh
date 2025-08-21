@@ -5,7 +5,7 @@ set -e
 
 source ./env.sh
 
-PROJECT="ave-meme"
+PROJECT="ave-xpin"
 DIR="jump_github"
 
 yarn
@@ -33,10 +33,10 @@ rm -rf $PROJECT;
 mv $PROJECT-dist $PROJECT;
 cd $PROJECT;
 git init;
-echo 'fourmemecp.ave.ai' > CNAME;
+echo 'xpin.ave.ai' > CNAME;
 git add -A;
 git commit -m 'deploy';
-git push -f https://$GITHUB_ACCESS_TOKEN@github.com/fourmemeave/fourmemeave.github.io.git master:main;
+git push -f https://$GITHUB_ACCESS_TOKEN@github.com/xpinactave/xpinactave.github.io.git master:main;
 
 
 ENDSSH
