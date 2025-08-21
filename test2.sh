@@ -1,10 +1,4 @@
 #!/usr/bin/env sh
-###
- # @Date: 2025-05-17 17:07:47
- # @LastEditors: Lewis
- # @FilePath: /swap_competition_v2/test-2.sh
- # @Description: In User Settings Edit
-### 
 # 当发生错误时中止脚本
 set -e
 
