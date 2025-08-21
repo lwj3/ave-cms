@@ -47,27 +47,22 @@
       <div style="position: absolute;width: 100%;height: calc(63% * 100 / 134);padding: 0 calc(138% / 1200 * 100) 0 calc(132% / 1200 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 63);" class="flex flex-col" :style="{paddingRight:locale == 'zh-cn'?'calc(164% / 1200 * 100)':'calc(138% / 1200 * 100)'}">
         <div class='w-100%' style="height: calc(35% * 100 / 63)">
           <template v-if="locale == 'zh-cn'">
-            <span @click="openBrowser('https://x.com/aveai_info')" class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 904); margin-right: calc(16% * 100 / 904); border:1px solid white;" />
-            <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 904); margin-right: calc(16% * 100 / 904);border:1px solid white;" />
-            <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 904);margin-right: calc(78% * 100 / 904); border:1px solid white;" />
-            <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 904); margin-right: calc(16% * 100 / 904);border:1px solid white;" />
-            <span @click="openBrowser('https://t.me/four_meme')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 904); margin-right: calc(16% * 100 / 904);border:1px solid white;" />
-            <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 904);border:1px solid white;" />
+            <span class="inline-block h-100%" style="width: calc(35% * 100 / 904); margin-right: calc(16% * 100 / 904); " />
+            <span @click="openBrowser('https://x.com/XPINNetwork')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 904); margin-right: calc(16% * 100 / 904);" />
+            <span @click="openBrowser('https://t.me/xpinchannel')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 904);margin-right: calc(78% * 100 / 904); " />
+            <span class="inline-block h-100%" style="width: calc(35% * 100 / 904); margin-right: calc(16% * 100 / 904);" />
+            <span @click="openBrowser('https://x.com/aveai_info')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 904); margin-right: calc(16% * 100 / 904);" />
+            <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 904);" />
           </template>
           <template v-else>
-            <span @click="openBrowser('https://x.com/aveai_info')" class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 930); margin-right: calc(16% * 100 / 930); border:1px solid white;" />
-            <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 930); margin-right: calc(16% * 100 / 930);border:1px solid white;" />
-            <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 930);margin-right: calc(58% * 100 / 930); border:1px solid white;" />
-            <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 930); margin-right: calc(16% * 100 / 930);border:1px solid white;" />
-            <span @click="openBrowser('https://t.me/four_meme')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 930); margin-right: calc(16% * 100 / 930);border:1px solid white;" />
-            <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 930);border:1px solid white;" />
+            <span class="inline-block h-100%" style="width: calc(35% * 100 / 930); margin-right: calc(16% * 100 / 930); " />
+            <span @click="openBrowser('https://x.com/XPINNetwork')"   class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 930); margin-right: calc(16% * 100 / 930);" />
+            <span  @click="openBrowser('https://t.me/xpinchannel')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 930);margin-right: calc(58% * 100 / 930); " />
+            <span class="inline-block h-100%" style="width: calc(35% * 100 / 930); margin-right: calc(16% * 100 / 930);" />
+            <span @click="openBrowser('https://x.com/aveai_info')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 930); margin-right: calc(16% * 100 / 930);" />
+            <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 930);" />
           </template>
         </div>
-        <!-- <div class='w-100%' style="height: calc(35% * 100 / 63);">
-          <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 930); margin-right: calc(9% * 100 / 930);border:1px solid white;" />
-          <span @click="openBrowser('https://t.me/four_meme')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 930); margin-right: calc(9% * 100 / 930);border:1px solid white;" />
-          <span @click="openBrowser('https://x.com/four_meme_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 930);border:1px solid white;" />
-        </div> -->
       </div>
     </div>
     <div class='mt-21px pb-40px  pl-100px pr-100px' style="padding-left: calc(100% / 1200 * 100);padding-right: calc(100% / 1200 * 100);">
@@ -199,7 +194,7 @@ function _join() {
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://ave.ai/')
+    window.open('https://pro.ave.ai/')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent))) {
