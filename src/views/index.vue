@@ -179,8 +179,8 @@ function handleWalletAddress(address: string) {
 
 let userAgent = window.navigator.userAgent
 let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-let isShowJoinBtn = true
-// let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
+// let isShowJoinBtn = true
+let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 
 
 function _join() {
@@ -199,10 +199,10 @@ function _join() {
 
 function openApp() {
   const openMarketPage = window?.main?.openMarketPage || window?._tw_?.openMarketPage || window?.main?.openMarket || window?._tw_?.openMarket
-  if(openMarketPage){
-    openMarketPage('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6', 'bsc')
-    return
-  }
+  // if(openMarketPage){
+  //   openMarketPage('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6', 'bsc')
+  //   return
+  // }
   // 如果是 ios
   let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
   if (isIos) {
