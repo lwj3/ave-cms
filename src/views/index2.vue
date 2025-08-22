@@ -194,7 +194,7 @@ function _join() {
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://ave.ai/token/0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6-bsc?from=Home')
+    window.open('https://pro.ave.ai/token/0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6-bsc')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent))) {
