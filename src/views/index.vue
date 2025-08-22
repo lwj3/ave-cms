@@ -99,9 +99,9 @@ let { locale } = useI18n()
 
 let d0 = new Date('2025-03-22T00:00:00+08:00').getTime()
 let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
-let data = ref(0 as any) 
-let data2 = ref(0 as any) 
-let loading = ref(false) 
+let data = ref(0 as any)
+let data2 = ref(0 as any)
+let loading = ref(false)
 const id=ref('' as any)
 const self=ref('' as any)
 const myAddress=ref('' as any)
@@ -142,7 +142,7 @@ function getMyRank() {
   }
   id.value = tgUid
   user_address.value = address
-  if(!(address || tgUid)) return 
+  if(!(address || tgUid)) return
   loading.value = true
   getMyRankApi({user_address:address||'',guid:tgUid||''}).then(res => {
     const selfAddress = res?.self?.creator_address
@@ -198,6 +198,11 @@ function _join() {
 }
 
 function openApp() {
+  const openMarketPage = window?.main?.openMarketPage || window?._tw_?.openMarketPage || window?.main?.openMarket || window?._tw_?.openMarket
+  if(openMarketPage){
+    openMarketPage('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6', 'bsc')
+    return
+  }
   // 如果是 ios
   let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
   if (isIos) {
@@ -215,15 +220,10 @@ function openApp() {
     timeout: 2000
   }
   const lib = new CallApp(option)
-
-  if((window as WebviewWindow)?.main?.openMarket ){
-    (window as WebviewWindow)?.main?.openMarket?.('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6','bsc')
-  }else{
-    lib.open({
-      path: 'openapp',
-      // param: { url: 'https://swap.ave.ai?uc=1' }
-    })
-  }
+  lib.open({
+    path: 'openapp',
+    // param: { url: 'https://swap.ave.ai?uc=1' }
+  })
 }
 
 
@@ -627,6 +627,6 @@ img {
 .loading {
   transform-origin: center center;
     /* 以每秒 1 度的速度顺时针旋转 */
-  animation: rotateBox 1s linear infinite; 
+  animation: rotateBox 1s linear infinite;
 }
 </style>
