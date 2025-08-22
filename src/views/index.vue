@@ -89,7 +89,8 @@ type WebviewWindow = {
     wallet?: string;
     chain?: string;
     openHomeRankingPage?: () => void
-  }
+  },
+  openMarket?: (token?: string, chain?: string) => void
 }
 let { locale } = useI18n()
 
@@ -178,7 +179,8 @@ function handleWalletAddress(address: string) {
 
 let userAgent = window.navigator.userAgent
 let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
+let isShowJoinBtn = true
+// let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 
 
 function _join() {
@@ -213,10 +215,15 @@ function openApp() {
     timeout: 2000
   }
   const lib = new CallApp(option)
-  lib.open({
-    path: 'openapp',
-    // param: { url: 'https://swap.ave.ai?uc=1' }
-  })
+
+  if((window as WebviewWindow)?.openMarket ){
+    (window as WebviewWindow)?.openMarket?.('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6','bsc')
+  }else{
+    lib.open({
+      path: 'openapp',
+      // param: { url: 'https://swap.ave.ai?uc=1' }
+    })
+  }
 }
 
 
