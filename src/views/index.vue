@@ -90,7 +90,7 @@ type WebviewWindow = {
     chain?: string;
     openHomeRankingPage?: () => void
   },
-  openMarket?: (token?: string, chain?: string) => void
+  main?: any
 }
 let { locale } = useI18n()
 
@@ -216,8 +216,8 @@ function openApp() {
   }
   const lib = new CallApp(option)
 
-  if((window as WebviewWindow)?.openMarket ){
-    (window as WebviewWindow)?.openMarket?.('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6','bsc')
+  if((window as WebviewWindow)?.main?.openMarket ){
+    (window as WebviewWindow)?.main?.openMarket?.('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6','bsc')
   }else{
     lib.open({
       path: 'openapp',
