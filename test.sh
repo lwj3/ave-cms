@@ -19,15 +19,15 @@ cp index.html 404.html
 cd ..
 
 # 清除发布文件
-ssh root@18.166.11.27 << ENDSSH
+ssh test << ENDSSH
 cd /root/$DIR/;
 rm -rf $PROJECT;
 rm -rf $PROJECT-dist;
 ENDSSH
 
-scp -r dist root@18.166.11.27:/root/$DIR/$PROJECT-dist
+scp -r dist test:/root/$DIR/$PROJECT-dist
 
-ssh root@18.166.11.27 << ENDSSH
+ssh test << ENDSSH
 cd /root/$DIR/;
 rm -rf $PROJECT;
 mv $PROJECT-dist $PROJECT;
@@ -43,7 +43,7 @@ git push -f https://$GITHUB_ACCESS_TOKEN@github.com/testdeeplink/testdeeplink.gi
 ENDSSH
 
 # 清除发布文件
-ssh root@18.166.11.27 << ENDSSH
+ssh test << ENDSSH
 cd /root/$DIR/;
 rm -rf $PROJECT;
 rm -rf $PROJECT-dist;
