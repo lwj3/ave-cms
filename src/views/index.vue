@@ -224,7 +224,7 @@ function openApp() {
   }
   const lib = new CallApp(option)
   lib.open({
-    path: 'openapp',
+    path: 'link.ave.ai/app',
     // param: { url: 'https://swap.ave.ai?uc=1' }
   })
 }
