@@ -10,49 +10,55 @@
         <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t1-en.svg" alt="" srcset="">
       </div>
     </div>
+    <!-- 奖励分配 -->
     <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.svg" alt=""
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.svg" alt="" srcset="">
     </div>
-    <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
+    <!-- 参赛方式 -->
+    <!-- <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t3-cn.svg" alt=""
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t3-en.svg" alt="" srcset="">
-    </div>
+    </div> -->
+    <!-- 参赛规则 -->
     <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.svg" alt="" srcset="">
-     </div>
-     <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    </div>
+    <!-- 排名规则 -->
+    <!-- <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t5-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t5-en.svg" alt="" srcset="">
-    </div>
+    </div> -->
     <!-- <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t6-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t6-en.svg" alt="" srcset="">
     </div> -->
+    <!-- 注意事项 -->
     <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t7-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t7-en.svg" alt="" srcset="">
     </div>
+    <!-- 联系我们 -->
     <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t8-cn.png" alt=""
             srcset=""/>
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t8-en.png" alt="" srcset="">
-      <div style="position: absolute;width: 100%;height: calc(198% * 100 / 299);padding: 0 calc(43% / 375 * 100) 0 calc(38% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 198);" class="flex flex-col">
-        <div class='w-100%' style="height: calc(35% * 100 / 198)">
+      <div style="position: absolute;width: 100%;height: calc(90.15% * 100 / 149.75);padding: 0 calc(41% / 375 * 100) 0 calc(41% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 198);" class="flex flex-col">
+        <!-- <div class='w-100%' style="height: calc(35% * 100 / 198)">
           <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294); " />
           <span @click="openBrowser('https://x.com/XPINNetwork')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);" />
           <span @click="openBrowser('https://t.me/xpinchannel')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
-        </div>
-        <div class='w-100%' style="height: calc(35% * 100 / 198);">
-          <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294);" />
-          <span @click="openBrowser('https://x.com/aveai_info')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);" />
+        </div> -->
+        <div class='w-100%' style="height: calc(28% * 100 / 90.15);">
+          <!-- <span class="inline-block h-100%" style="cursor: pointer;  width: calc(21% * 100 / 335);" /> -->
+          <span @click="openBrowser('https://x.com/aveai_info')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(142% * 100 / 294); margin-right: calc(10% * 100 / 335);" />
           <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
         </div>
       </div>
@@ -64,12 +70,11 @@
   </div>
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
-      <van-button @click.stop="_join" color="#1C0130" block size="large"
+      <van-button @click.stop="_join" color="linear-gradient(89.6deg, #413EFE 0.34%, #9F38E5 99.66%)" block size="large"
         style="color:#FFF;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
     </div>
     <div class="h-86px"></div>
   </template>
-
 </template>
 
 <script setup lang='ts'>

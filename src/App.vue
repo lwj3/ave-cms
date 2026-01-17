@@ -1,7 +1,7 @@
 <template>
   <main style="min-height: 100vh" :key="validateStore.routeKey">
-    <!-- <IndexCom></IndexCom> -->
-    <Component :is="!isMobile?IndexCom2:IndexCom" />
+    <IndexCom></IndexCom>
+    <!-- <Component :is="!isMobile?IndexCom2:IndexCom" /> -->
   </main>
 </template>
 <script lang="ts" setup>
