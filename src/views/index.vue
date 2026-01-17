@@ -12,9 +12,9 @@
     </div>
     <!-- 奖励分配 -->
     <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.svg" alt=""
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.png" alt=""
             srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.png" alt="" srcset="">
     </div>
     <!-- 参赛方式 -->
     <!-- <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
@@ -24,9 +24,9 @@
     </div> -->
     <!-- 参赛规则 -->
     <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.svg" alt=""
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.png" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.png" alt="" srcset="">
     </div>
     <!-- 排名规则 -->
     <!-- <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
