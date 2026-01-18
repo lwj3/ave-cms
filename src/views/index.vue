@@ -355,7 +355,7 @@ function getRankLoop() {
 function _getRank2() {
   getRank2().then(res => {
     rankList.value = res
-    getMyRank()
+    // getMyRank()
   }).catch(e => {
     myAddress.value =  '接口请求失败-----'+e
   }).finally(() => {
@@ -384,17 +384,21 @@ function handleVisibilitychange(){
 }
 
 onMounted(() => {
-  // document.addEventListener('visibilitychange', handleVisibilitychange);
-  // nextTick(()=>{
-  //   init()
-  // })
+  document.addEventListener('visibilitychange', handleVisibilitychange);
+  nextTick(()=>{
+    init()
+    const rect = useRect(root);
+    console.log('rect',rect)
+    offset.value={
+      y:rect.height-120,
+    }
+  })
   // bot_getWalletsAllChain().then(res => {
   //   bot_wallet.value = res||'123'
   //   // useBotStore().setDeWallet(bot_wallet.value)
   // })
   // console.log('init',useBotStore().DeWallet.value)
 })
-
 </script>
 <style>
 #app {
