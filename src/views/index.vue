@@ -11,18 +11,18 @@
       </div>
     </div>
     <!-- 奖励分配 -->
-    <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
+    <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.png" alt=""
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.png" alt="" srcset="">
     </div>
     
-    <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-40px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
         <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v6/t3-cn.svg" alt=""
+          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v6/t3-cn.png" alt=""
             srcset="">
-          <img v-else style="width: calc(190% / 335 * 100);height: auto;" src="../assets/images/v6/t3-en.svg" alt="" srcset="">
+          <img v-else style="width: calc(190% / 335 * 100);height: auto;" src="../assets/images/v6/t3-en.png" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <template v-if="rankList?.results?.length > 0">
@@ -64,36 +64,36 @@
       </div>
     </div>
     <!-- 参赛方式 -->
-    <!-- <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
+    <!-- <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t3-cn.svg" alt=""
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t3-en.svg" alt="" srcset="">
     </div> -->
     <!-- 参赛规则 -->
-    <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.png" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.png" alt="" srcset="">
     </div>
     <!-- 排名规则 -->
-    <!-- <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <!-- <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t5-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t5-en.svg" alt="" srcset="">
     </div> -->
-    <!-- <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <!-- <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t6-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t6-en.svg" alt="" srcset="">
     </div> -->
     <!-- 注意事项 -->
-    <div class="mt-11px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t7-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t7-en.svg" alt="" srcset="">
     </div>
     <!-- 联系我们 -->
-    <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t8-cn.png" alt=""
             srcset=""/>
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t8-en.png" alt="" srcset="">
@@ -240,7 +240,13 @@ function getMyRank() {
     loading.value = false
   })
 }
-
+function getFontSize(isMobile: any,index: number) {
+  if(isMobile) {
+    return (index >= 100 ? 10/37.5 : 12/37.5)+'rem'
+  }else{
+    return (index >= 100 ? 14/37.5 : 16/37.5)+'rem'
+  }
+}
 function shareMsg() {
   const text=locale.value === 'zh-cn'?`
 [ 活动名称 ]
@@ -387,11 +393,11 @@ onMounted(() => {
   document.addEventListener('visibilitychange', handleVisibilitychange);
   nextTick(()=>{
     init()
-    const rect = useRect(root);
-    console.log('rect',rect)
-    offset.value={
-      y:rect.height-120,
-    }
+    // const rect = useRect(root);
+    // console.log('rect',rect)
+    // offset.value={
+    //   y:rect.height-120,
+    // }
   })
   // bot_getWalletsAllChain().then(res => {
   //   bot_wallet.value = res||'123'
@@ -429,7 +435,7 @@ onMounted(() => {
   }
 
   &.part3 {
-    padding: 46px calc(15% * 100 / 335) 51px calc(15% * 100 / 335);
+    padding: 46px calc(15% * 100 / 335) 24px calc(15% * 100 / 335);
     background: #141414;
     border-radius: 12px;
     border:0 none;
@@ -509,7 +515,7 @@ onMounted(() => {
   }
 
   .rewards-list {
-    background: #22DEAC;
+    background: #1d1d1d;
     font-size: 14px;
     font-weight: 400;
     color: #000515;
@@ -643,10 +649,10 @@ onMounted(() => {
     }
 
     th {
-      color: #000000;
+      color: #FFFFFF;
       font-weight: 400;
       font-size: 12px;
-      background-color: #09FE02;
+      background-color: #1d1d1d;
       height: 30px;
     }
 
@@ -671,30 +677,32 @@ onMounted(() => {
       tr {
         .index {
           display: inline-flex;
-          color: #080803;
+          color: #8E84EB12;
           font-size: 12px;
           border-radius: 50%;
           height: 18px;
           width: 18px;
           align-items: center;
           justify-content: center;
-          background-color: #09FE02;
+          background-color: #1d1d1d;
         }
 
         &:nth-child(2n) {
           td {
             background: #09FE0200;
             .index {
-              /* background-color: #fff; */
+              background-color: #1FDBDD;
+              color:#000;
             }
           }
         }
 
         &:nth-child(2n - 1) {
           td {
-            background: #09FE020F;
+            background: #8E84EB12;
             .index {
-              /* background-color: #22DEAC; */
+              background-color: #1FDBDD; 
+              color:#000;
             }
           }
         }
