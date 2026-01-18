@@ -71,8 +71,9 @@
 
   <div class="footer-box2">
     <div class="flex justify-end px-20px">
-      <div class="w-40px h-40px flex items-center justify-center bg-#FFC916 rounded-50% cursor-pointer" @click="show=true" >
-        <van-icon name="share-o" class="inline-block"></van-icon>
+      <div class="w-40px h-40px flex items-center justify-center rounded-50% cursor-pointer" @click="show=true" >
+        <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
+        <img src="../assets/images/v6/share.png" alt="" class="inline-block">
       </div>
     </div>
     <div class="h-100px"></div>
@@ -80,18 +81,20 @@
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
       <van-button @click.stop="_join" color="linear-gradient(89.6deg, #413EFE 0.34%, #9F38E5 99.66%)"  block size="large"
-        style="color:#000515;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
+        style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
     </div>
     <div class="h-86px"></div>
   </template>
-  <van-popup v-model:show="show" position="bottom" class="!bg-transparent">
-    <div class="bg-#000! px-25px pt-48px pb-57px max-w-500px mx-auto">
-      <img v-if="locale === 'zh-cn'" src="../assets/images/v6/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
-      <img v-else src="../assets/images/v6/share-en.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
-         <van-button @click.stop="shareMsg" color="#FFC916" block size="normal" class="mb-10px"
-        style="color:#000515;font-weight: 600;max-width: 500px;">{{ $t('shareMsg') }}</van-button>
-        <van-button @click.stop="show=false" color="#000000" block size="normal"
-        style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('cancel') }}</van-button>
+  <van-popup v-model:show="show" position="bottom" class="!bg-transparent" round>
+    <div class="bg-#FCFEFF! px-25px pt-44px pb-40px max-w-500px mx-auto">
+      <div class="font-semibold text-16px leading-[100%] color-#2A2A2A mb-20px text-center">{{ $t('shareMsg') }}</div>
+      <!-- <img v-if="locale === 'zh-cn'" src="../assets/images/v6/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
+      <img v-else src="../assets/images/v6/share-en.webp" alt="" style="width: 100%;height: auto;" class="mb-24px"> -->
+      <van-button @click.stop="shareMsg" color="linear-gradient(89.6deg, #413EFE 0.34%, #9F38E5 99.66%)
+" block size="normal" class="mb-16px!"
+    style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('CopyLink') }}</van-button>
+    <van-button @click.stop="show=false" color="#F6F6F8" block size="normal"
+    style="color:#353535;font-weight: 600;max-width: 500px;">{{ $t('cancel') }}</van-button>
     </div>
   </van-popup>
 </template>
