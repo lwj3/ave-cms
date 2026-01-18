@@ -89,9 +89,10 @@
 
 <script setup lang='ts'>
 
+import { showToast } from 'vant'
 import { useValidateStore ,useBotStore} from '~/stores'
 import { getRank2 ,bot_getWalletsAllChain,getMyRankApi} from '~/api'
-import { formatDefaultIcon, formatNumber2 ,openBrowser} from '~/utils/utils'
+import { formatDefaultIcon, formatNumber2 ,openBrowser,clipboardWrite} from '~/utils/utils'
 import { useI18n } from 'vue-i18n'
 import CallApp from 'callapp-lib'
 
@@ -180,8 +181,6 @@ function getMyRank() {
     loading.value = false
   })
 }
-
-
 
 function shareMsg() {
   const text=locale.value === 'zh-cn'?`
