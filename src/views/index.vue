@@ -75,6 +75,16 @@
     </div>
     <div class="h-86px"></div>
   </template>
+  <van-popup v-model:show="show" position="bottom" class="!bg-transparent">
+    <div class="bg-#000! px-25px pt-48px pb-57px max-w-500px mx-auto">
+      <img v-if="locale === 'zh-cn'" src="../assets/images/v6/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
+      <img v-else src="../assets/images/v6/share-en.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
+         <van-button @click.stop="shareMsg" color="#FFC916" block size="normal" class="mb-10px"
+        style="color:#000515;font-weight: 600;max-width: 500px;">{{ $t('shareMsg') }}</van-button>
+        <van-button @click.stop="show=false" color="#000000" block size="normal"
+        style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('cancel') }}</van-button>
+    </div>
+  </van-popup>
 </template>
 
 <script setup lang='ts'>
@@ -97,11 +107,11 @@ type WebviewWindow = {
   },
   main?: any
 }
-let { locale } = useI18n()
+let { locale,t } = useI18n()
 
 // 开始时间：2025-3-22 0:00（UTC+8）
 // 结束时间：2025-3-31 23:59（UTC+8)
-
+const show = ref(false)
 let d0 = new Date('2025-03-22T00:00:00+08:00').getTime()
 let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
 let data = ref(0 as any)
@@ -168,6 +178,41 @@ function getMyRank() {
     myAddress.value =  '接口请求失败-----'+e
   }).finally(() => {
     loading.value = false
+  })
+}
+
+
+
+function shareMsg() {
+  const text=locale.value === 'zh-cn'?`
+[ 活动名称 ]
+BNB Chain链上狂欢 - AVE秋季A9交易PK大赛
+
+[ 活动时间 ]
+2025年10月10日 22:00 - 10月24日 24:00（UTC+8）
+
+[ 活动内容 ]
+完成任意≥0.1 BNB交易，即可瓜分空投奖励，
+总奖池180,000 USDT！更有排名奖励最高20,000 USDT！
+
+活动链接：https://bnbcarnival.ave.ai/?lang=cn
+  `:`
+Event Name
+    BNB Chain CARNIVAL - AVE Autumn A9 Trading PK Competition
+Event Period
+    October 10, 2025, 22:00 – October 24, 2025, 24:00 (UTC+8)
+Event Details
+    Complete any on-chain trade worth ≥0.1 BNB to earn a share of the 180,000 USDT airdrop pool!
+Top traders will also receive ranking rewards up to 20,000 USDT!
+
+Event Link
+👉 https://bnbcarnival.ave.ai/?lang=en
+  `
+  clipboardWrite(text).then(() => {
+    showToast({
+      message: t('copySuccess'),
+    });
+    show.value=false
   })
 }
 
