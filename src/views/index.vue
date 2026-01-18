@@ -653,6 +653,22 @@ onMounted(() => {
   --van-button-default-font-size: 24px;
   --van-button-large-height: 46px;
 }
+
+.footer-box2 {
+  /* margin: 0 auto;
+  background: #000; */
+  position: fixed;
+  z-index: 1;
+  /* padding: 20px 20px; */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 500px;
+  --van-button-default-font-size: 24px;
+  --van-button-large-height: 46px;
+}
 img {
   /* Safari和Chrome */
   -webkit-user-drag: none;
@@ -662,6 +678,23 @@ img {
   -webkit-user-select: none;
   -ms-user-select: none;
 }
+
+@keyframes rotateBox {
+  from {
+      transform: rotate(0deg);
+  }
+
+  to {
+      transform: rotate(360deg);
+  }
+}
+
+.loading {
+  transform-origin: center center;
+    /* 以每秒 1 度的速度顺时针旋转 */
+  animation: rotateBox 1s linear infinite; 
+}
+
 @keyframes rotateBox {
   from {
       transform: rotate(0deg);
