@@ -16,6 +16,53 @@
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.png" alt="" srcset="">
     </div>
+    
+    <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
+        <div class="t lh-none w-100%">
+          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v6/t3-cn.svg" alt=""
+            srcset="">
+          <img v-else style="width: calc(190% / 335 * 100);height: auto;" src="../assets/images/v6/t3-en.svg" alt="" srcset="">
+        </div>
+        <div class="flex item s-center justify-between lh-none">
+          <template v-if="rankList?.results?.length > 0">
+            <div class="box-border flex flex-col items-center w-100%">
+              <table v-if="(rankList?.results?.slice?.(0) || [])?.length > 0" class="rank-list w-100%">
+                <thead class="text-12px font-400" :class="{ 'important-text-10px': locale === 'en' ,'text-16px!':!isMobile}">
+                  <tr>
+                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('ranking') }}</th>
+                    <th :class="{'text-16px! h-40px!':!isMobile}" style="text-align: right;">{{ $t('walletAddress') }}</th>
+                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('totalVolume') }}</th>
+                  </tr>
+                </thead>
+                <tbody :class="[!isMobile?'max-h-640px!':'max-h-480px!']">
+                  <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index" :class="[!isMobile?'text-17.333px! h-64px!':'h-48px! text-13px!']">
+                    <td>
+                      <div class="index" :class="{'h-24px! w-24px!':!isMobile}" :style="{fontSize:getFontSize(isMobile,index + 1)}">
+                        {{ index + 1 }}
+                      </div>
+                    </td>
+                    <!-- class="min-w-125px" -->
+                    <td>
+                      <div class="flex items-center" style="text-align: right;">
+                        <!-- <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-7px"
+                          :class="{'h-42.67px w-42.67px mr-9.333px':!isMobile}"
+                          :src="formatIcon(item?.logo_url || '', item?.chain, item?.symbol)" alt="" srcset=""> -->
+                        <span class="inline-block w-100%">{{ handleWalletAddress(item?.creator_address || '') }}</span>
+                      </div>
+                    </td>
+                    <td class="font-500">
+                      <span v-if="isShowVolume">{{ formatNumber2(item?.total_tx_volume || 0, 1, 4, 1000) }}U</span>
+                      <img v-else class="h-18px" src="../assets/images/x-d.svg" alt="" srcset="">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </template>
+        </div>
+      </div>
+    </div>
     <!-- 参赛方式 -->
     <!-- <div class="mt-11px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t3-cn.svg" alt=""
