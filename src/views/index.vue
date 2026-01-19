@@ -3,7 +3,7 @@
     <div class="relative">
       <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v6/top-cn.png" alt="" srcset=""
         style="z-index: 998;">
-      <img v-else src="../assets/images/v6/top-en.png" alt="" srcset="" style="z-index: 998;">
+      <img v-else class="w-100%" src="../assets/images/v6/top-en.png" alt="" srcset="" style="z-index: 998;">
       <div class="pl-20px pr-20px mt--33.5px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
         <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t1-cn.svg" alt=""
               srcset="">
@@ -247,27 +247,30 @@ function getFontSize(isMobile: any,index: number) {
     return (index >= 100 ? 14/37.5 : 16/37.5)+'rem'
   }
 }
+
 function shareMsg() {
   const text=locale.value === 'zh-cn'?`
 [ 活动名称 ]
-BNB Chain链上狂欢 - AVE秋季A9交易PK大赛
+BNB Chain链上狂欢 - AVE新年PK大赛
 
 [ 活动时间 ]
-2025年10月10日 22:00 - 10月24日 24:00（UTC+8）
+2026年1月19日 22:00 - 1月26日 24:00（UTC+8）
 
 [ 活动内容 ]
-完成任意≥0.1 BNB交易，即可瓜分空投奖励，
-总奖池180,000 USDT！更有排名奖励最高20,000 USDT！
+阳光普照奖：在链上累计完成1笔交易（≥200 U）即可获得20,000 U 空投瓜分资格
+阶梯交易赛：完成BNB Chain链上交易，累计达到对应的交易量门槛可获得15,000 U 空投瓜分资格
+交易排行榜：交易量前200名的用户可获得交易阶梯奖励，按照累计交易量实时排名，可获得65,000 U 空投瓜分资格
 
 活动链接：https://bnbcarnival.ave.ai/?lang=cn
   `:`
 Event Name
-    BNB Chain CARNIVAL - AVE Autumn A9 Trading PK Competition
+    BNB Chain On-Chain Carnival – AVE New Year PK Trading Competition
 Event Period
-    October 10, 2025, 22:00 – October 24, 2025, 24:00 (UTC+8)
+    January 19, 2026, 22:00 – January 26, 2026, 24:00 (UTC+8)
 Event Details
-    Complete any on-chain trade worth ≥0.1 BNB to earn a share of the 180,000 USDT airdrop pool!
-Top traders will also receive ranking rewards up to 20,000 USDT!
+    Participation Reward:Users who complete at least one on-chain trade (≥ 100 USDT) during the event period will be eligible to share a 20,000 USDT airdrop pool.
+    Tered Trading Challenge:Trade tokens on BNB Chain and reach the corresponding cumulative trading volume thresholds to qualify for a share of the 15,000 USDT airdrop pool.
+    Trading Leaderboard:The Top 200 users by cumulative trading volume will be ranked in real time and qualify to share a 65,000 USDT airdrop pool.
 
 Event Link
 👉 https://bnbcarnival.ave.ai/?lang=en
