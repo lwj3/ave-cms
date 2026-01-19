@@ -1,9 +1,9 @@
 <template>
   <div class="home-container">
     <div class="relative">
-      <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v6/top-cn.png" alt="" srcset=""
+      <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v6/top-cn.webp" alt="" srcset=""
         style="z-index: 998;">
-      <img v-else class="w-100%" src="../assets/images/v6/top-en.png" alt="" srcset="" style="z-index: 998;">
+      <img v-else class="w-100%" src="../assets/images/v6/top-en.webp" alt="" srcset="" style="z-index: 998;">
       <div class="pl-20px pr-20px mt--33.5px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
         <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t1-cn.svg" alt=""
               srcset="">
@@ -105,8 +105,8 @@
         </div> -->
         <div class='w-100%' style="height: calc(28% * 100 / 90.15);">
           <!-- <span class="inline-block h-100%" style="cursor: pointer;  width: calc(21% * 100 / 335);" /> -->
-          <span @click="openBrowser('https://x.com/aveai_info')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(142% * 100 / 294); margin-right: calc(10% * 100 / 335);" />
-          <span @click="openBrowser('https://t.me/aveaicommunity100')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
+          <span @click="openBrowser(locale === 'zh-cn'?'https://x.com/aveai_info':'https://x.com/AveaiGlobal?s=20')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(142% * 100 / 294); margin-right: calc(10% * 100 / 335);" />
+          <span @click="openBrowser(locale === 'zh-cn'?'https://t.me/aveaicommunity100':'https://t.me/+sRUeT37k330zN2U1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
         </div>
       </div>
     </div>
@@ -261,7 +261,7 @@ BNB Chain链上狂欢 - Ave新年P元帅争霸赛
 阶梯交易赛：完成BNB Chain链上交易，累计达到对应的交易量门槛可获得15,000 U 空投瓜分资格
 交易排行榜：交易量前200名的用户可获得交易阶梯奖励，按照累计交易量实时排名，可获得65,000 U 空投瓜分资格
 
-活动链接：https://bnbcarnival.ave.ai/?lang=cn
+活动链接：https://newyear.aveai.trade/?lang=cn
   `:`
 Event Name
     BNB Chain On-Chain Carnival – Ave Super Degen Championship
@@ -273,7 +273,7 @@ Event Details
     Trading Leaderboard:The Top 200 users by cumulative trading volume will be ranked in real time and qualify to share a 65,000 USDT airdrop pool.
 
 Event Link
-👉 https://bnbcarnival.ave.ai/?lang=en
+👉 https://newyear.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
     showToast({
