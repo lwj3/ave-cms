@@ -117,13 +117,13 @@ export function getApiDomainAndSave() {
 
 export function getBestApiDomain () {
   // return 'https://0ftrfsdb.xyz'
-  // if (import.meta.env.VITE_APP_BASE_API === 'https://0ftrfsdb.xyz') {
-  //   return 'https://0ftrfsdb.xyz'
-  // }
-  // let apiDomain = localStorage.getItem('apiDomain')
-  // if (apiDomain && isJSON(apiDomain)) {
-  //   return JSON.parse(apiDomain)?.domain
-  // }
+  if (import.meta.env.VITE_APP_BASE_API === 'https://0ftrfsdb.xyz') {
+    return 'https://0ftrfsdb.xyz'
+  }
+  let apiDomain = localStorage.getItem('apiDomain')
+  if (apiDomain && isJSON(apiDomain)) {
+    return JSON.parse(apiDomain)?.domain
+  }
   return import.meta.env.VITE_APP_BASE_API
 }
 
