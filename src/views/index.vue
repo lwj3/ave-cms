@@ -296,8 +296,8 @@ function handleWalletAddress(address: string) {
 
 let userAgent = window.navigator.userAgent
 let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-let isShowJoinBtn = true
-// let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
+// let isShowJoinBtn = true
+let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 
 // function _join() {
 //   // if(window?.main?.openMarket){
