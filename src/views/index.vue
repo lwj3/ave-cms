@@ -268,7 +268,7 @@ Event Name
 Event Period
     January 19, 2026, 22:00 – January 26, 2026, 24:00 (UTC+8)
 Event Details
-    Participation Reward:Users who complete at least one on-chain trade (≥ 200 USDT) during the event period will be eligible to share a 20,000 USDT airdrop pool.
+    Participation Reward:Users who complete on-chain trade (≥ 200 USDT) during the event period will be eligible to share a 20,000 USDT airdrop pool.
     Tered Trading Challenge:Trade tokens on BNB Chain and reach the corresponding cumulative trading volume thresholds to qualify for a share of the 15,000 USDT airdrop pool.
     Trading Leaderboard:The Top 200 users by cumulative trading volume will be ranked in real time and qualify to share a 65,000 USDT airdrop pool.
 
