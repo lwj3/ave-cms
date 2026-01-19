@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = 'BNB Chain链上狂欢 - AVE新年PK大赛'
+      document.title = 'BNB Chain链上狂欢 - Ave新年P元帅争霸赛'
     } else {
-      document.title = 'BNB Chain On-Chain Carnival – AVE New Year PK Trading Competition'
+      document.title = 'BNB Chain On-Chain Carnival – Ave Super Degen Championship'
     }
   }
 }

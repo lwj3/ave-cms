@@ -251,7 +251,7 @@ function getFontSize(isMobile: any,index: number) {
 function shareMsg() {
   const text=locale.value === 'zh-cn'?`
 [ 活动名称 ]
-BNB Chain链上狂欢 - AVE新年PK大赛
+BNB Chain链上狂欢 - Ave新年P元帅争霸赛
 
 [ 活动时间 ]
 2026年1月19日 22:00 - 1月26日 24:00（UTC+8）
@@ -264,11 +264,11 @@ BNB Chain链上狂欢 - AVE新年PK大赛
 活动链接：https://bnbcarnival.ave.ai/?lang=cn
   `:`
 Event Name
-    BNB Chain On-Chain Carnival – AVE New Year PK Trading Competition
+    BNB Chain On-Chain Carnival – Ave Super Degen Championship
 Event Period
     January 19, 2026, 22:00 – January 26, 2026, 24:00 (UTC+8)
 Event Details
-    Participation Reward:Users who complete at least one on-chain trade (≥ 100 USDT) during the event period will be eligible to share a 20,000 USDT airdrop pool.
+    Participation Reward:Users who complete at least one on-chain trade (≥ 200 USDT) during the event period will be eligible to share a 20,000 USDT airdrop pool.
     Tered Trading Challenge:Trade tokens on BNB Chain and reach the corresponding cumulative trading volume thresholds to qualify for a share of the 15,000 USDT airdrop pool.
     Trading Leaderboard:The Top 200 users by cumulative trading volume will be ranked in real time and qualify to share a 65,000 USDT airdrop pool.
 
