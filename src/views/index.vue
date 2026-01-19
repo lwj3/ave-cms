@@ -299,7 +299,53 @@ let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBe
 let isShowJoinBtn = true
 // let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 
+// function _join() {
+//   // if(window?.main?.openMarket){
+//   //   window?.main?.openMarket('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6', 'bsc')
+//   //   return
+//   // }
+//   let userAgent = window.navigator.userAgent
+//   // 如果是 pc
+//   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
+//   if (!isMobile) {
+//     window.open('https://pro.ave.ai')
+//     return
+//   }
+//   if (!(/Ave\.ai/i.test(userAgent))) {
+//     openApp()
+//     return
+//   }
+// }
+
+// function openApp() {
+//   // 如果是 ios
+//   let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
+//   if (isIos) {
+//     window.open('https://m.ave.ai/market/bsc')
+//   }
+//   const option = {
+//     scheme: {
+//       protocol: 'ave'
+//     },
+//     appstore: 'https://apps.apple.com/us/app/memetracker/id6741381461',
+//     yingyongbao: 'https://ossaveai.com/oss/app/ave.ai.apk',
+//     fallback: new RegExp('iPhone|iPad|iPod', 'i').test(navigator.userAgent)
+//       ? 'https://apps.apple.com/us/app/memetracker/id6741381461'
+//       : 'https://ossaveai.com/oss/app/ave.ai.apk',
+//     timeout: 2000
+//   }
+//   const lib = new CallApp(option)
+//   lib.open({
+//     path: 'link.ave.ai/app',
+//     // param: { url: 'https://swap.ave.ai?uc=1' }
+//   })
+// }
+
 function _join() {
+  if(window?.main?.openHomeRankingPage){
+    window?.main?.openHomeRankingPage()
+    return
+  }
   // if(window?.main?.openMarket){
   //   window?.main?.openMarket('0xd955c9ba56fb1ab30e34766e252a97ccce3d31a6', 'bsc')
   //   return
@@ -340,6 +386,7 @@ function openApp() {
     // param: { url: 'https://swap.ave.ai?uc=1' }
   })
 }
+
 
 
 let rankList = ref({
