@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = 'BNB Chain链上狂欢 - Ave新年P元帅争霸赛'
+      document.title = '「我踏马来了」AVE新春中文MEMECOIN交易赛'
     } else {
-      document.title = 'BNB Chain On-Chain Carnival – Ave Super Degen Championship'
+      document.title = '“Happy Year of the Horse!” AVE Chinese MEMECOIN Spring Festival Trading Competition'
     }
   }
 }

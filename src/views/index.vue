@@ -256,7 +256,7 @@ function getFontSize(isMobile: any,index: number) {
 function shareMsg() {
   const text=locale.value === 'zh-cn'?`
 [ 活动名称 ]
-BNB Chain链上狂欢 - Ave新年P元帅争霸赛
+「我踏马来了」AVE新春中文MEMECOIN交易赛
 
 [ 活动时间 ]
 2026年1月19日 22:00 - 1月26日 24:00（UTC+8）
@@ -269,7 +269,7 @@ BNB Chain链上狂欢 - Ave新年P元帅争霸赛
 活动链接：https://newyear.aveai.trade/?lang=cn
   `:`
 Event Name
-    BNB Chain On-Chain Carnival – Ave Super Degen Championship
+    “Happy Year of the Horse!” AVE Chinese MEMECOIN Spring Festival Trading Competition
 Event Period
     January 19, 2026, 22:00 – January 26, 2026, 24:00 (UTC+8)
 Event Details
