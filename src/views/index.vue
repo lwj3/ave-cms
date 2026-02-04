@@ -12,17 +12,17 @@
     </div>
     <!-- 奖励分配 -->
     <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.png" alt=""
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t2-cn.webp" alt=""
             srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.png" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t2-en.webp" alt="" srcset="">
     </div>
     
     <div class="mt-40px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
         <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v6/t3-cn.png" alt=""
+          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 282 * 100);height: auto;" src="../assets/images/v6/t3-cn.png" alt=""
             srcset="">
-          <img v-else style="width: calc(190% / 335 * 100);height: auto;" src="../assets/images/v6/t3-en.png" alt="" srcset="">
+          <img v-else style="width: calc(190% / 282 * 100);height: auto;" src="../assets/images/v6/t3-en.png" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <template v-if="rankList?.results?.length > 0">
@@ -71,9 +71,9 @@
     </div> -->
     <!-- 参赛规则 -->
     <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.png" alt=""
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t4-cn.webp" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.png" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t4-en.webp" alt="" srcset="">
     </div>
     <!-- 排名规则 -->
     <!-- <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
@@ -88,29 +88,34 @@
     </div> -->
     <!-- 注意事项 -->
     <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t7-cn.svg" alt=""
+      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t7-cn.webp" alt=""
         srcset="">
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t7-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t7-en.webp" alt="" srcset="">
     </div>
     <!-- 联系我们 -->
     <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v6/t8-cn.png" alt=""
             srcset=""/>
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v6/t8-en.png" alt="" srcset="">
-      <div style="position: absolute;width: 100%;height: calc(90.15% * 100 / 149.75);padding: 0 calc(41% / 375 * 100) 0 calc(41% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(35% * 100 / 198);" class="flex flex-col">
+      <div style="position: absolute;width: 100%;height: calc(145.5% * 100 / 194.5);padding: 0 calc(53% / 375 * 100) 0 calc(41% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(14.5% * 100 / 145.5);" class="flex flex-col">
         <!-- <div class='w-100%' style="height: calc(35% * 100 / 198)">
           <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294); " />
           <span @click="openBrowser('https://x.com/XPINNetwork')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);" />
           <span @click="openBrowser('https://t.me/xpinchannel')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
         </div> -->
-        <div class='w-100%' style="height: calc(28% * 100 / 90.15);">
-          <!-- <span class="inline-block h-100%" style="cursor: pointer;  width: calc(21% * 100 / 335);" /> -->
-          <span @click="openBrowser(locale === 'zh-cn'?'https://x.com/aveai_info':'https://x.com/AveaiGlobal?s=20')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(142% * 100 / 294); margin-right: calc(10% * 100 / 335);" />
-          <span @click="openBrowser(locale === 'zh-cn'?'https://t.me/aveaicommunity100':'https://t.me/+sRUeT37k330zN2U1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
+        <div class='w-100%' style="height: calc(35% * 100 / 145.5);">
+          <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 282); margin-right: calc(19% * 100 / 282);" />
+          <span @click="openBrowser(locale === 'zh-cn'?'https://x.com/aveai_info':'https://x.com/AveaiGlobal?s=20')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 282); margin-right: calc(20% * 100 / 282);" />
+          <span @click="openBrowser(locale === 'zh-cn'?'https://t.me/aveaicommunity100':'https://t.me/+sRUeT37k330zN2U1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(109% * 100 / 282);" />
+        </div>
+        <div class='w-100%' style="height: calc(35% * 100 / 145.5);">
+          <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 282); margin-right: calc(19% * 100 / 282);" />
+          <span @click="openBrowser(locale === 'zh-cn'?'https://x.com/aveai_info':'https://x.com/AveaiGlobal?s=20')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 282); margin-right: calc(20% * 100 / 282);" />
+          <span @click="openBrowser(locale === 'zh-cn'?'https://t.me/aveaicommunity100':'https://t.me/+sRUeT37k330zN2U1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(110% * 100 / 282);" />
         </div>
       </div>
     </div>
-    <div class='mt-21px pb-40px  pl-20px pr-20px' style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class='mt-21px  pt-22px pb-22px  pl-20px pr-20px' style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);background-color: #fff;">
       <img v-if="locale === 'zh-cn'" src="../assets/images/v6/footer-cn.svg" alt="" style="width: 100%;height: auto;">
       <img v-else src="../assets/images/v6/footer-en.svg" alt="" style="width: 100%;height: auto;">
     </div>
@@ -127,7 +132,7 @@
   </div>
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
-      <van-button @click.stop="_join" color="linear-gradient(89.6deg, #413EFE 0.34%, #9F38E5 99.66%)"  block size="large"
+      <van-button @click.stop="_join" color="linear-gradient(90deg, #FF4531 -2.42%, #EA2525 95.38%)"  block size="large"
         style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
     </div>
     <div class="h-86px"></div>
@@ -137,7 +142,7 @@
       <div class="font-semibold text-16px leading-[100%] color-#2A2A2A mb-20px text-center">{{ $t('shareMsg') }}</div>
       <!-- <img v-if="locale === 'zh-cn'" src="../assets/images/v6/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
       <img v-else src="../assets/images/v6/share-en.webp" alt="" style="width: 100%;height: auto;" class="mb-24px"> -->
-      <van-button @click.stop="shareMsg" color="linear-gradient(89.6deg, #413EFE 0.34%, #9F38E5 99.66%)
+      <van-button @click.stop="shareMsg" color="linear-gradient(90deg, #FF4531 -2.42%, #EA2525 95.38%)
 " block size="normal" class="mb-16px!"
     style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('CopyLink') }}</van-button>
     <van-button @click.stop="show=false" color="#F6F6F8" block size="normal"
@@ -414,7 +419,7 @@ onMounted(() => {
 </script>
 <style>
 #app {
-  background: #121212;
+  background: #fff5e7;
 }
 </style>
 <style scoped lang="scss">
@@ -441,13 +446,13 @@ onMounted(() => {
   }
 
   &.part3 {
-    padding: 46px calc(15% * 100 / 335) 24px calc(15% * 100 / 335);
-    background: #141414;
+    padding: 46px calc(15% * 100 / 282) 24px calc(15% * 100 / 282);
+    background: linear-gradient(180deg, #EA2525 0%, #FE4C35 100%);
     border-radius: 12px;
     border:0 none;
   }
   &.part31 {
-    padding: 48px calc(15% * 100 / 335) 16px calc(15% * 100 / 335);
+    padding: 48px calc(15% * 100 / 282) 16px calc(15% * 100 / 282);
     background: #141414;
     border-radius: 12px;
     border:0 none;
@@ -484,7 +489,7 @@ onMounted(() => {
   position: relative;
   max-width: 500px;
   margin: 0 auto;
-  background: #000000;
+  background: #fff5e7;
   // background-image: url('../assets/images/v2/bg.png');
   // background-size: 100% auto;
   // background-repeat: no-repeat;
@@ -497,7 +502,7 @@ onMounted(() => {
     justify-items: center;
     justify-content: center;
     // border: 8px solid #22DEAC;
-    color: #000000;
+    color: #fff5e7;
     line-height: 1;
 
     >div {
@@ -521,7 +526,7 @@ onMounted(() => {
   }
 
   .rewards-list {
-    background: #1d1d1d;
+    background: transparent;
     font-size: 14px;
     font-weight: 400;
     color: #000515;
@@ -655,10 +660,10 @@ onMounted(() => {
     }
 
     th {
-      color: #FFFFFF;
+      color: #FFEFC8;
       font-weight: 400;
       font-size: 12px;
-      background-color: #1d1d1d;
+      background-color: transparent;
       height: 30px;
     }
 
@@ -669,7 +674,7 @@ onMounted(() => {
       padding-left: 0;
       padding-right: calc(8% / 305 * 100);
       min-height: 48px;
-      color: #fff;
+      color: #FFEFC8;
     }
     tr{
       display: table;
@@ -690,25 +695,25 @@ onMounted(() => {
           width: 18px;
           align-items: center;
           justify-content: center;
-          background-color: #1d1d1d;
+          background-color: transparent;
         }
 
         &:nth-child(2n) {
           td {
             background: #09FE0200;
             .index {
-              background-color: #1FDBDD;
-              color:#000;
+              background-color: #FCC95A;
+              color:#EC2927;
             }
           }
         }
 
         &:nth-child(2n - 1) {
           td {
-            background: #8E84EB12;
+            background: #FCC95A1A;
             .index {
-              background-color: #1FDBDD; 
-              color:#000;
+              background-color: #FCC95A; 
+              color:#EC2927;
             }
           }
         }
@@ -720,7 +725,7 @@ onMounted(() => {
 
 .footer-box {
   margin: 0 auto;
-  background: #000;
+  background: #FFEFC8;
   position: fixed;
   z-index: 2;
   padding: 20px 20px;
