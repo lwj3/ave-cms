@@ -20,9 +20,9 @@
     <div class="mt-40px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
         <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 282 * 100);height: auto;" src="../assets/images/v6/t3-cn.png" alt=""
+          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v6/t3-cn.png" alt=""
             srcset="">
-          <img v-else style="width: calc(190% / 282 * 100);height: auto;" src="../assets/images/v6/t3-en.png" alt="" srcset="">
+          <img v-else style="width: calc(179% / 335 * 100);height: auto;" src="../assets/images/v6/t3-en.png" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <template v-if="rankList?.results?.length > 0">
@@ -311,7 +311,7 @@ function _join() {
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://pro.ave.ai')
+    window.open('https://pro.ave.ai/markets')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent))) {
