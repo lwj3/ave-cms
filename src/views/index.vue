@@ -305,6 +305,10 @@ let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 
 
 function _join() {
+  if(window?.main?.back){
+    window?.main?.back()
+    return
+  }
   let userAgent = window.navigator.userAgent
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
