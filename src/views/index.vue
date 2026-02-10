@@ -110,8 +110,8 @@
         </div>
         <div class='w-100%' style="height: calc(35% * 100 / 145.5);">
           <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 282); margin-right: calc(19% * 100 / 282);" />
-          <span @click="openBrowser(locale === 'zh-cn'?'https://x.com/aveai_info':'https://x.com/AveaiGlobal?s=20')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 282); margin-right: calc(20% * 100 / 282);" />
-          <span @click="openBrowser(locale === 'zh-cn'?'https://t.me/aveaicommunity100':'https://t.me/+sRUeT37k330zN2U1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(110% * 100 / 282);" />
+          <span @click="openBrowser('https://x.com/four_form_?s=21')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 282); margin-right: calc(20% * 100 / 282);" />
+          <span @click="openBrowser('https://t.me/four_meme')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(109% * 100 / 282);" />
         </div>
       </div>
     </div>
