@@ -5,7 +5,7 @@ set -e
 
 source ./env.sh
 
-PROJECT="ave-xpin"
+PROJECT="ave-cynmeme"
 DIR="jump_github"
 
 yarn
@@ -33,10 +33,10 @@ rm -rf $PROJECT;
 mv $PROJECT-dist $PROJECT;
 cd $PROJECT;
 git init;
-echo 'newyear.aveai.trade' > CNAME;
+echo 'cynmeme.aveai.trade' > CNAME;
 git add -A;
 git commit -m 'deploy';
-git push -f https://$GITHUB_ACCESS_TOKEN2@github.com/newyearave/newyearave.github.io.git master:main;
+git push -f https://$GITHUB_ACCESS_TOKEN2@github.com/cynmeme/cynmeme.github.io.git master:main;
 
 
 ENDSSH
