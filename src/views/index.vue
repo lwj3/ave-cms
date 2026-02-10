@@ -265,7 +265,7 @@ function shareMsg() {
 阶梯交易赛：在BSC链上交易中文MEMECOIN，累计达到对应的交易量门槛可获得9,000 USDT 空投瓜分资格
 交易排行榜：在BSC链上交易中文MEMECOIN，交易量前200名的用户可获得交易阶梯奖励，按照累计交易量实时排名，可获得21,000 USDT 空投瓜分资格
 
-活动链接：https://newyear.aveai.trade/?lang=cn
+活动链接：https://cynmeme.aveai.trade/?lang=cn
   `:`
 Event Name
     “Happy Year of the Horse!” AVE Chinese MEMECOIN Spring Festival Trading Competition
@@ -276,7 +276,7 @@ Event Details
     Trading Leaderboard Rewards:Trade Chinese MEMECOINs on BSC.The Top 200 users by trading volume will qualify for leaderboard rewards, sharing a total of 21,000 USDT in airdrops.
 
 Event Link
-👉 https://newyear.aveai.trade/?lang=en
+👉 https://cynmeme.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
     showToast({
@@ -301,8 +301,8 @@ function handleWalletAddress(address: string) {
 let userAgent = window.navigator.userAgent
 let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
 // let isShowJoinBtn = true
-let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
-
+// let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
+let isShowJoinBtn = !(/iPhone|iPad|iPod|iOS/i.test(userAgent) && (/Ave\.ai/i.test(userAgent)) )
 
 function _join() {
   if(window?.main?.back){
