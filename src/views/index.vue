@@ -259,23 +259,21 @@ function shareMsg() {
 「我踏马来了」AVE新春中文MEMECOIN交易赛
 
 [ 活动时间 ]
-2026年1月19日 22:00 - 1月26日 24:00（UTC+8）
+2026年2月12日 18:00 - 2月26日 23:59（UTC+8）
 
 [ 活动内容 ]
-阳光普照奖：在链上累计完成交易（≥200 U）即可获得20,000 U 空投瓜分资格
-阶梯交易赛：完成BNB Chain链上交易，累计达到对应的交易量门槛可获得15,000 U 空投瓜分资格
-交易排行榜：交易量前200名的用户可获得交易阶梯奖励，按照累计交易量实时排名，可获得65,000 U 空投瓜分资格
+阶梯交易赛：在BSC链上交易中文MEMECOIN，累计达到对应的交易量门槛可获得9,000 USDT 空投瓜分资格
+交易排行榜：在BSC链上交易中文MEMECOIN，交易量前200名的用户可获得交易阶梯奖励，按照累计交易量实时排名，可获得21,000 USDT 空投瓜分资格
 
 活动链接：https://newyear.aveai.trade/?lang=cn
   `:`
 Event Name
     “Happy Year of the Horse!” AVE Chinese MEMECOIN Spring Festival Trading Competition
 Event Period
-    January 19, 2026, 22:00 – January 26, 2026, 24:00 (UTC+8)
+    Feb 12, 2026, 18:00 – Feb 26, 2026, 23:59 (UTC+8)
 Event Details
-    Participation Reward:Users who complete on-chain trade (≥ 200 USDT) during the event period will be eligible to share a 20,000 USDT airdrop pool.
-    Tered Trading Challenge:Trade tokens on BNB Chain and reach the corresponding cumulative trading volume thresholds to qualify for a share of the 15,000 USDT airdrop pool.
-    Trading Leaderboard:The Top 200 users by cumulative trading volume will be ranked in real time and qualify to share a 65,000 USDT airdrop pool.
+    Tiered Trading Rewards:Trade Chinese MEMECOINs on BSC and reach the corresponding cumulative trading volume to qualify for a share of the 9,000 USDT airdrop pool.
+    Trading Leaderboard Rewards:Trade Chinese MEMECOINs on BSC.The Top 200 users by trading volume will qualify for leaderboard rewards, sharing a total of 21,000 USDT in airdrops.
 
 Event Link
 👉 https://newyear.aveai.trade/?lang=en
