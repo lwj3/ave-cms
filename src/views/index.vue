@@ -300,15 +300,36 @@ function handleWalletAddress(address: string) {
 
 let userAgent = window.navigator.userAgent
 let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-// let isShowJoinBtn = true
+let isShowJoinBtn = true
 // let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
-let isShowJoinBtn = !(/iPhone|iPad|iPod|iOS/i.test(userAgent) && (/Ave\.ai/i.test(userAgent)) )
+// let isShowJoinBtn = !(/iPhone|iPad|iPod|iOS/i.test(userAgent) && (/Ave\.ai/i.test(userAgent)) )
+
+function callAppJumpPop() {
+      // 确保 webkit.messageHandlers 存在
+  try {
+    if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.iosJSAPI) {
+        window.webkit.messageHandlers.iosJSAPI.postMessage({
+          method: 'appJumpPop',
+          data: []
+        })
+    } else {
+      showToast({
+        message: 'iOS message handler is not available.',
+      });
+      return
+    }
+  }catch{
+    return 
+  }
+}
+
 
 function _join() {
   if(window?.main?.back){
     window?.main?.back()
     return
   }
+  callAppJumpPop()
   let userAgent = window.navigator.userAgent
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
