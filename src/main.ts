@@ -20,13 +20,13 @@ import 'vant/es/notify/style'
 
 import './styles/main.scss'
 import { Lazyload } from 'vant'
-import {resetHtmlFontSize } from '~/utils/utils'
+import {resetHtmlFontSize,initBridge } from '~/utils/utils'
 import directive from '~/directive'
 
 const pinia = createPinia()
 
 const app = createApp(App)
-
+initBridge()
 resetHtmlFontSize()
 
 directive(app)
