@@ -5,7 +5,7 @@ set -e
 
 source ./env.sh
 
-PROJECT="ave-cynmeme"
+PROJECT="ave-webkey"
 DIR="jump_github"
 
 yarn
@@ -33,10 +33,10 @@ rm -rf $PROJECT;
 mv $PROJECT-dist $PROJECT;
 cd $PROJECT;
 git init;
-echo 'cynmeme.aveai.trade' > CNAME;
+echo 'webkey.aveai.trade' > CNAME;
 git add -A;
 git commit -m 'deploy';
-git push -f https://$GITHUB_ACCESS_TOKEN2@github.com/cynmeme/cynmeme.github.io.git master:main;
+git push -f https://$GITHUB_ACCESS_TOKEN2@github.com/webkeyave/webkeyave.github.io.git master:main;
 
 
 ENDSSH
@@ -49,4 +49,3 @@ rm -rf $PROJECT-dist;
 ENDSSH
 
 cd -
-
