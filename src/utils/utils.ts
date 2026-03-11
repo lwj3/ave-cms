@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = '「我踏马来了」AVE新春中文MEMECOIN交易赛'
+      document.title = 'Webkey手机空投交易赛'
     } else {
-      document.title = '“Happy Year of the Horse!” AVE Chinese MEMECOIN Spring Festival Trading Competition'
+      document.title = 'AVE x Webkey Mobile Airdrop Competition - $59,999 USDT Airdrop Await!'
     }
   }
 }
