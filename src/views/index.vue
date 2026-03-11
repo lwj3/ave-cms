@@ -307,7 +307,7 @@ function _join() {
     window?.main?.openHomeRankingPage()
     return
   }
-  callIos('openHomeRankingPage')
+  callIos('routeTo','native://m.ave.ai/market/index')
   let userAgent = window.navigator.userAgent
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
