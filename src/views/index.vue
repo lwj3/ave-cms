@@ -110,7 +110,7 @@
         </div>
         <div class='w-100%' style="height: calc(35% * 100 / 145.5);">
           <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 282); margin-right: calc(9% * 100 / 282);" />
-          <span @click="openBrowser('https://x.com/WebKey_')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 282); margin-right: calc(9% * 100 / 282);" />
+          <span @click="openBrowser('https://x.com/Webkey_1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 282); margin-right: calc(9% * 100 / 282);" />
           <span @click="openBrowser('https://t.me/webkey_house')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(130% * 100 / 282);" />
         </div>
       </div>
