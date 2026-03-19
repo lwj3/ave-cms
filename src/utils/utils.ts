@@ -236,9 +236,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn') {
-      document.title = 'Webkey手机空投交易赛'
+      document.title = 'Ave 2026 Q1 合约之王争霸赛'
     } else {
-      document.title = 'AVE x Webkey Mobile Airdrop Competition - $59,999 USDT Airdrop Await!'
+      document.title = 'Ave 2026 Q1 Perps Trading Championship'
     }
   }
 }

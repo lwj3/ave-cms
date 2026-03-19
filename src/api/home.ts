@@ -119,7 +119,7 @@ export function getRank2(): Promise<{
 }> {
   return request({
     method: 'get',
-    url: '/campaign/v1/ranking/bsc_v2',
+    url: '/campaign/v1/ranking/contract_trade',
   })
 }
 export function getMyRankApi({user_address='',guid=''}): Promise<{
