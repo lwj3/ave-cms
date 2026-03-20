@@ -16,7 +16,7 @@
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-en.svg" alt="" srcset="">
     </div>
-    
+
     <div class="mt-40px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
         <div class="t lh-none w-100%">
@@ -715,7 +715,7 @@ onMounted(() => {
           td {
             background: #F3F8FA;
             .index {
-              background-color: #0A61FF; 
+              background-color: #0A61FF;
               color:#fff;
             }
           }
@@ -724,7 +724,7 @@ onMounted(() => {
           &:nth-child(1) {
           td {
             .index {
-              background-color: #EACD71; 
+              background-color: #EACD71;
               color:#fff;
             }
           }
@@ -733,7 +733,7 @@ onMounted(() => {
           &:nth-child(2) {
           td {
             .index {
-              background-color: #959CA7; 
+              background-color: #959CA7;
               color:#fff;
             }
           }
@@ -742,7 +742,7 @@ onMounted(() => {
           &:nth-child(3) {
           td {
             .index {
-              background-color: #DF6418; 
+              background-color: #DF6418;
               color:#fff;
             }
           }
@@ -804,7 +804,7 @@ img {
 .loading {
   transform-origin: center center;
     /* 以每秒 1 度的速度顺时针旋转 */
-  animation: rotateBox 1s linear infinite; 
+  animation: rotateBox 1s linear infinite;
 }
 
 @keyframes rotateBox {
