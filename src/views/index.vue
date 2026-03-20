@@ -52,7 +52,7 @@
                       </div>
                     </td>
                     <td class="font-500">
-                      <span v-if="isShowVolume">{{ formatNumber2(item?.total_tx_volume || 0, 1, 4, 1000) }}U</span>
+                      <span v-if="isShowVolume">{{ formatNumber2(item?.total_tx_volume || 0, 0, 4, 1000) }}U</span>
                       <img v-else class="h-18px" src="../assets/images/x-d.svg" alt="" srcset="">
                     </td>
                   </tr>
