@@ -16,7 +16,7 @@
             srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-en.svg" alt="" srcset="">
     </div>
-    
+
     <div class="mt-40px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
         <div class="t lh-none w-100%">
@@ -265,7 +265,7 @@ Ave 2026 Q1 合约之王争霸赛
 1.用户在 Ave.ai平台上进行合约交易，按照累计交易量实时排名，前50名可获得3,000 U 空投瓜分资格，前5名可获得AVE定制行李拉杆箱*1。
 2.通过Ave.ai平台合约交易股票、贵金属、原油将享受加成，排行榜统计该部分交易量为实际交易量的1.1倍。
 
-活动链接：https://webkey.aveai.trade/?lang=cn
+活动链接：https://perp.aveai.trade/?lang=cn
   `:`
 Event Name
     Ave 2026 Q1 Perps Trading Championship
@@ -276,7 +276,7 @@ Event Details
     2. Trading stocks, precious metals, and crude oil via AVE perpetual contracts will receive a bonus multiplier, with these volumes counted as 1.1x toward the leaderboard.
 
 Event Link
-👉 https://webkey.aveai.trade/?lang=en
+👉 https://perp.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
     showToast({
@@ -715,7 +715,7 @@ onMounted(() => {
           td {
             background: #F3F8FA;
             .index {
-              background-color: #0A61FF; 
+              background-color: #0A61FF;
               color:#fff;
             }
           }
@@ -724,7 +724,7 @@ onMounted(() => {
           &:nth-child(1) {
           td {
             .index {
-              background-color: #EACD71; 
+              background-color: #EACD71;
               color:#fff;
             }
           }
@@ -733,7 +733,7 @@ onMounted(() => {
           &:nth-child(2) {
           td {
             .index {
-              background-color: #959CA7; 
+              background-color: #959CA7;
               color:#fff;
             }
           }
@@ -742,7 +742,7 @@ onMounted(() => {
           &:nth-child(3) {
           td {
             .index {
-              background-color: #DF6418; 
+              background-color: #DF6418;
               color:#fff;
             }
           }
@@ -804,7 +804,7 @@ img {
 .loading {
   transform-origin: center center;
     /* 以每秒 1 度的速度顺时针旋转 */
-  animation: rotateBox 1s linear infinite; 
+  animation: rotateBox 1s linear infinite;
 }
 
 @keyframes rotateBox {
