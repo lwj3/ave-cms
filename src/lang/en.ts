@@ -39,6 +39,7 @@ export default{
   "connectWallet": "Please connect the wallet first",
   "totalTxns": "Total Txns",
   "ranking": "Ranking",
+  "teamName": "Team Name",
   "walletAddress": "Wallet Address",
   "expectedReward": "Expected Reward",
   "days": "D",

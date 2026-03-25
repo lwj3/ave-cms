@@ -3,7 +3,7 @@ import { getLocale } from '../utils/utils'
 import enLocale from './en'
 import zhLocale from './zh-cn'
 
-const language = localStorage.language || getLocale()
+const language = enLocale //localStorage.language || getLocale()
 
 const i18n = createI18n({
   locale: language,

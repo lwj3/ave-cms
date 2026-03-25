@@ -119,9 +119,10 @@ export function getRank2(): Promise<{
 }> {
   return request({
     method: 'get',
-    url: '/campaign/v1/ranking/contract_trade',
+    url: '/campaign/v1/ranking/team_trade',
   })
 }
+
 export function getMyRankApi({user_address='',guid=''}): Promise<{
   self: {
     index?: number;

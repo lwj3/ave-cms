@@ -39,6 +39,7 @@ export default {
   "connectWallet": "请先连接钱包",
   "totalTxns": "总交易次数",
   "ranking": "排名",
+  "teamName": "团队名称",
   "walletAddress": "钱包地址",
   "expectedReward": "预计奖励",
   "days": "天",
