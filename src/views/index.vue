@@ -81,6 +81,13 @@ function handleWalletAddress(address: string) {
   return address ? `${address?.slice(0, 6)}...${address?.slice(-4)}` : ''
 }
 
+function getRankImage(index: number) {
+  if(index > 4){
+    return new URL('../assets/images/v8/top-4.png', import.meta.url).href
+  }
+  return new URL(`../assets/images/v8/top-${index}.png`, import.meta.url).href
+}
+
 
 let userAgent = window.navigator.userAgent
 let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
@@ -156,45 +163,7 @@ function getRankLoop() {
 }
 function _getRank2() {
   getRank2().then(res => {
-    rankList.value = {
-    "start_time": "2026-03-25T03:00:00Z",
-    "end_time": "2026-03-30T03:00:00Z",
-    "results": [
-      {
-        "creator_address": "team 1",
-        "total_tx_volume": "100000",
-        "total_tx_count": 20
-      },
-      {
-        "creator_address": "team 2",
-        "total_tx_volume": "900",
-        "total_tx_count": 2
-      },
-      {
-        "creator_address": "team 1",
-        "total_tx_volume": "100000",
-        "total_tx_count": 20
-      },
-      {
-        "creator_address": "team 2",
-        "total_tx_volume": "900",
-        "total_tx_count": 2
-      },
-      {
-        "creator_address": "team 1",
-        "total_tx_volume": "100000",
-        "total_tx_count": 20
-      },
-      {
-        "creator_address": "team 2",
-        "total_tx_volume": "900",
-        "total_tx_count": 2
-      }
-    ],
-    "self": { "total_tx_volume": "0" }
-  }
-
-    //res
+    rankList.value = res
   }).catch(e => {
     myAddress.value = `接口请求失败-----${e}`
   }).finally(() => {
@@ -292,13 +261,14 @@ onMounted(() => {
                   <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index"
                     :class="[!isMobile ? 'text-17.333px! h-64px!' : 'h-48px! text-13px!']">
                     <td>
-                      <div class="index" :class="{ 'h-24px! w-24px!': !isMobile }"
-                        :style="{ fontSize: getFontSize(isMobile, index + 1) }">
-                        {{ index + 1 }}
+                      <div class="flex gap-8px items-center">
+                        <div class="index" :class="{ 'h-24px! w-24px!': !isMobile }"
+                          :style="{ fontSize: getFontSize(isMobile, index + 1) }">
+                          {{ index + 1 }}
+                        </div>
+                        <img :src="getRankImage(index + 1)" class="w-32px">
                       </div>
-                      <img :src={`../assets/images/v8/top-${index}.png`} alt="" class="inline-block mr-8px">
                     </td>
-                    <!-- class="min-w-125px" -->
                     <td>
                       <div class="flex items-center" style="text-align: right;">
                         <!-- <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-7px"
@@ -334,12 +304,8 @@ onMounted(() => {
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.svg" alt="" srcset="">
       <div
         style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(14.5% * 100 / 90.5);"
-        class="flex flex-col">
-        <!-- <div class='w-100%' style="height: calc(35% * 100 / 198)">
-          <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294); " />
-          <span @click="openBrowser('https://x.com/XPINNetwork')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);" />
-          <span @click="openBrowser('https://t.me/xpinchannel')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
-        </div> -->
+        class="flex flex-col"
+      >
         <div class='w-100%' style="height: calc(35% * 100 / 90.5);">
           <span class="inline-block h-100%"
             style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
@@ -349,11 +315,6 @@ onMounted(() => {
           <span @click="openBrowser('https://t.me/+XO3EZu8UnSczMmQ1')" class="inline-block h-100%"
             style="cursor: pointer;  width: calc(140% * 100 / 293);" />
         </div>
-        <!-- <div class='w-100%' style="height: calc(35% * 100 / 90.5);">
-          <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
-          <span @click="openBrowser('https://x.com/Webkey_1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
-          <span @click="openBrowser('https://t.me/webkey_house')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(130% * 100 / 293);" />
-        </div> -->
       </div>
     </div>
     <!-- 注意事项 -->
@@ -665,6 +626,7 @@ onMounted(() => {
       tr {
         .index {
           display: inline-flex;
+          flex-shrink: 0;
           color: #8E84EB12;
           font-size: 14px;
           border-radius: 50%;
