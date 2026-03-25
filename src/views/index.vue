@@ -4,41 +4,49 @@
       <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v8/top-cn.webp" alt="" srcset=""
         style="z-index: 998;">
       <img v-else class="w-100%" src="../assets/images/v8/top-en.webp" alt="" srcset="" style="z-index: 998;">
-      <div class="pl-20px pr-20px mt--115px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <div class="pl-20px pr-20px mt--115px"
+        style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
         <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t1-cn.svg" alt=""
-              srcset="">
+          srcset="">
         <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.svg" alt="" srcset="">
       </div>
     </div>
     <!-- 奖励分配 -->
-    <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
+    <div class="mt-30px pl-20px pr-20px relative"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t2-cn.svg" alt=""
-            srcset="">
+        srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-en.svg" alt="" srcset="">
     </div>
 
-    <div class="mt-40px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <div class="w-part part3" :class="!isMobile?'pt-61.33px!':''">
+    <div class="mt-40px pl-20px pr-20px"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+      <div class="w-part part3" :class="!isMobile ? 'pt-61.33px!' : ''">
         <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;" src="../assets/images/v8/t3-cn.svg" alt=""
+          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;"
+            src="../assets/images/v8/t3-cn.svg" alt="" srcset="">
+          <img v-else style="width: calc(179% / 335 * 100);height: auto;" src="../assets/images/v8/t3-en.svg" alt=""
             srcset="">
-          <img v-else style="width: calc(179% / 335 * 100);height: auto;" src="../assets/images/v8/t3-en.svg" alt="" srcset="">
         </div>
         <div class="flex item s-center justify-between lh-none">
           <template v-if="rankList?.results?.length > 0">
             <div class="box-border flex flex-col items-center w-100%">
               <table v-if="(rankList?.results?.slice?.(0) || [])?.length > 0" class="rank-list w-100%">
-                <thead class="text-12px font-400" :class="{ 'important-text-10px': locale === 'en' ,'text-16px!':!isMobile}">
+                <thead class="text-12px font-400"
+                  :class="{ 'important-text-10px': locale === 'en', 'text-16px!': !isMobile }">
                   <tr>
-                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('ranking') }}</th>
-                    <th :class="{'text-16px! h-40px!':!isMobile}" style="text-align: right;">{{ $t('walletAddress') }}</th>
-                    <th :class="{'text-16px! h-40px!':!isMobile}">{{ $t('totalVolume') }}</th>
+                    <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('ranking') }}</th>
+                    <th :class="{ 'text-16px! h-40px!': !isMobile }" style="text-align: right;">{{ $t('walletAddress') }}
+                    </th>
+                    <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('totalVolume') }}</th>
                   </tr>
                 </thead>
-                <tbody :class="[!isMobile?'max-h-640px!':'max-h-480px!']">
-                  <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index" :class="[!isMobile?'text-17.333px! h-64px!':'h-48px! text-13px!']">
+                <tbody :class="[!isMobile ? 'max-h-640px!' : 'max-h-480px!']">
+                  <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index"
+                    :class="[!isMobile ? 'text-17.333px! h-64px!' : 'h-48px! text-13px!']">
                     <td>
-                      <div class="index" :class="{'h-24px! w-24px!':!isMobile}" :style="{fontSize:getFontSize(isMobile,index + 1)}">
+                      <div class="index" :class="{ 'h-24px! w-24px!': !isMobile }"
+                        :style="{ fontSize: getFontSize(isMobile, index + 1) }">
                         {{ index + 1 }}
                       </div>
                     </td>
@@ -76,7 +84,8 @@
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t4-en.svg" alt="" srcset="">
     </div> -->
     <!-- 排名规则 -->
-    <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-30px pl-20px pr-20px"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t5-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t5-en.svg" alt="" srcset="">
@@ -87,26 +96,34 @@
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t6-en.svg" alt="" srcset="">
     </div> -->
     <!-- 注意事项 -->
-    <div class="mt-30px pl-20px pr-20px" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-30px pl-20px pr-20px"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t7-cn.svg" alt=""
         srcset="">
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t7-en.svg" alt="" srcset="">
     </div>
     <!-- 联系我们 -->
-    <div class="mt-30px pl-20px pr-20px relative" style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
+    <div class="mt-30px pl-20px pr-20px relative"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
       <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t8-cn.svg" alt=""
-            srcset=""/>
+        srcset="" />
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.svg" alt="" srcset="">
-      <div style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(14.5% * 100 / 90.5);" class="flex flex-col">
+      <div
+        style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(14.5% * 100 / 90.5);"
+        class="flex flex-col">
         <!-- <div class='w-100%' style="height: calc(35% * 100 / 198)">
           <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 294); margin-right: calc(9% * 100 / 294); " />
           <span @click="openBrowser('https://x.com/XPINNetwork')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 294); margin-right: calc(9% * 100 / 294);" />
           <span @click="openBrowser('https://t.me/xpinchannel')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(141% * 100 / 294);" />
         </div> -->
         <div class='w-100%' style="height: calc(35% * 100 / 90.5);">
-          <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
-          <span @click="openBrowser(locale === 'zh-cn'?'https://x.com/aveai_info':'https://x.com/AveaiGlobal?s=20')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(99% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
-          <span @click="openBrowser('https://t.me/+XO3EZu8UnSczMmQ1')"  class="inline-block h-100%" style="cursor: pointer;  width: calc(140% * 100 / 293);" />
+          <span class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
+          <span @click="openBrowser(locale === 'zh-cn' ? 'https://x.com/aveai_info' : 'https://x.com/AveaiGlobal?s=20')"
+            class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(99% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
+          <span @click="openBrowser('https://t.me/+XO3EZu8UnSczMmQ1')" class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(140% * 100 / 293);" />
         </div>
         <!-- <div class='w-100%' style="height: calc(35% * 100 / 90.5);">
           <span class="inline-block h-100%" style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
@@ -115,7 +132,9 @@
         </div> -->
       </div>
     </div>
-    <div class='mt-21px  pt-22px pb-21.33px' :class="locale === 'zh-cn'?'pl-68.82px pr-68.82px':'pl-42px pr-41.92px'" style="background-color: #fff;" :style="[{paddingLeft: locale === 'zh-cn'?'calc(68.82% / 375 * 100)':'calc(42% / 375 * 100)'},{paddingRight: locale === 'zh-cn'?'calc(68.82% / 375 * 100)':'calc(42% / 375 * 100)'}]">
+    <div class='mt-21px  pt-22px pb-21.33px' :class="locale === 'zh-cn' ? 'pl-68.82px pr-68.82px' : 'pl-42px pr-41.92px'"
+      style="background-color: #fff;"
+      :style="[{ paddingLeft: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }, { paddingRight: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }]">
       <img v-if="locale === 'zh-cn'" src="../assets/images/v8/footer-cn.svg" alt="" style="width: 100%;height: auto;">
       <img v-else src="../assets/images/v8/footer-en.svg" alt="" style="width: 100%;height: auto;">
     </div>
@@ -123,7 +142,7 @@
 
   <div class="footer-box2">
     <div class="flex justify-end px-20px">
-      <div class="w-40px h-40px flex items-center justify-center rounded-50% cursor-pointer" @click="show=true" >
+      <div class="w-40px h-40px flex items-center justify-center rounded-50% cursor-pointer" @click="show = true">
         <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
         <img src="../assets/images/v8/share.svg" alt="" class="inline-block">
       </div>
@@ -132,7 +151,7 @@
   </div>
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
-      <van-button @click.stop="_join" color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)"  block size="large"
+      <van-button @click.stop="_join" color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)" block size="large"
         style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('joinNow') }}</van-button>
     </div>
     <div class="h-72px"></div>
@@ -143,10 +162,10 @@
       <!-- <img v-if="locale === 'zh-cn'" src="../assets/images/v8/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
       <img v-else src="../assets/images/v8/share-en.webp" alt="" style="width: 100%;height: auto;" class="mb-24px"> -->
       <van-button @click.stop="shareMsg" color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)
-" block size="normal" class="mb-16px!"
-    style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('CopyLink') }}</van-button>
-    <van-button @click.stop="show=false" color="#F6F6F8" block size="normal"
-    style="color:#353535;font-weight: 600;max-width: 500px;">{{ $t('cancel') }}</van-button>
+" block size="normal" class="mb-16px!" style="color:#fff;font-weight: 600;max-width: 500px;">{{ $t('CopyLink')
+        }}</van-button>
+      <van-button @click.stop="show = false" color="#F6F6F8" block size="normal"
+        style="color:#353535;font-weight: 600;max-width: 500px;">{{ $t('cancel') }}</van-button>
     </div>
   </van-popup>
 </template>
@@ -154,9 +173,9 @@
 <script setup lang='ts'>
 
 import { showToast } from 'vant'
-import { useValidateStore ,useBotStore} from '~/stores'
-import { getRank2 ,bot_getWalletsAllChain,getMyRankApi} from '~/api'
-import { formatDefaultIcon, formatNumber2 ,openBrowser,clipboardWrite,callIos} from '~/utils/utils'
+import { useValidateStore, useBotStore } from '~/stores'
+import { getRank2, bot_getWalletsAllChain, getMyRankApi } from '~/api'
+import { formatDefaultIcon, formatNumber2, openBrowser, clipboardWrite, callIos } from '~/utils/utils'
 import { useI18n } from 'vue-i18n'
 import CallApp from 'callapp-lib'
 
@@ -172,7 +191,7 @@ type WebviewWindow = {
   },
   main?: any
 }
-let { locale,t } = useI18n()
+let { locale, t } = useI18n()
 
 // 开始时间：2025-3-22 0:00（UTC+8）
 // 结束时间：2025-3-31 23:59（UTC+8)
@@ -182,10 +201,10 @@ let d1 = new Date('2025-03-31T23:59:59+08:00').getTime()
 let data = ref(0 as any)
 let data2 = ref(0 as any)
 let loading = ref(false)
-const id=ref('' as any)
-const self=ref('' as any)
-const myAddress=ref('' as any)
-const user_address=ref('' as any)
+const id = ref('' as any)
+const self = ref('' as any)
+const myAddress = ref('' as any)
+const user_address = ref('' as any)
 let time = computed(() => {
   let now = Date.now()
   if (now <= d0) {
@@ -208,12 +227,12 @@ function countDownFinish() {
   }
 }
 function getMyRank() {
-  let address:any=''
-  let tgUid:any=''
+  let address: any = ''
+  let tgUid: any = ''
   let queryString = location.search
   let params = new URLSearchParams(queryString)
   address = (params.get('wallet') || params.get('address')) as string
-  tgUid= (params.get('tgUid')) as string
+  tgUid = (params.get('tgUid')) as string
   if ((window as WebviewWindow)?.bot_wallet?.wallet) {
     address = (window as WebviewWindow)?.bot_wallet?.wallet
   }
@@ -222,16 +241,16 @@ function getMyRank() {
   }
   id.value = tgUid
   user_address.value = address
-  if(!(address || tgUid)) return
+  if (!(address || tgUid)) return
   loading.value = true
-  getMyRankApi({user_address:address||'',guid:tgUid||''}).then(res => {
+  getMyRankApi({ user_address: address || '', guid: tgUid || '' }).then(res => {
     const selfAddress = res?.self?.creator_address
     // const selfAddress =  rankList.value?.self?.creator_address
     data.value = formatNumber2(res?.self?.total_tx_volume || 0, 1, 4, 1000)
-    console.log('getMyRankApi',data.value,selfAddress)
+    console.log('getMyRankApi', data.value, selfAddress)
     // console.log(rankList.value)
     const result = rankList.value.results.filter((item, index) => {
-      item.index = index+1
+      item.index = index + 1
       return item.creator_address === selfAddress
     })[0]
     if (result) {
@@ -240,21 +259,21 @@ function getMyRank() {
     myAddress.value = selfAddress || ''
     self.value = JSON.stringify(res?.self) || ''
   }).catch(e => {
-    myAddress.value =  '接口请求失败-----'+e
+    myAddress.value = '接口请求失败-----' + e
   }).finally(() => {
     loading.value = false
   })
 }
-function getFontSize(isMobile: any,index: number) {
-  if(isMobile) {
-    return (index >= 100 ? 10/37.5 : 12/37.5)+'rem'
-  }else{
-    return (index >= 100 ? 14/37.5 : 16/37.5)+'rem'
+function getFontSize(isMobile: any, index: number) {
+  if (isMobile) {
+    return (index >= 100 ? 10 / 37.5 : 12 / 37.5) + 'rem'
+  } else {
+    return (index >= 100 ? 14 / 37.5 : 16 / 37.5) + 'rem'
   }
 }
 
 function shareMsg() {
-  const text=locale.value === 'zh-cn'?`
+  const text = locale.value === 'zh-cn' ? `
 [ 活动名称 ]
 Ave 2026 Q1 合约之王争霸赛
 
@@ -266,7 +285,7 @@ Ave 2026 Q1 合约之王争霸赛
 2.通过Ave.ai平台合约交易股票、贵金属、原油将享受加成，排行榜统计该部分交易量为实际交易量的1.1倍。
 
 活动链接：https://perp.aveai.trade/?lang=cn
-  `:`
+  `: `
 Event Name
     Ave 2026 Q1 Perps Trading Championship
 Event Period
@@ -282,7 +301,7 @@ Event Link
     showToast({
       message: t('copySuccess'),
     });
-    show.value=false
+    show.value = false
   })
 }
 
@@ -305,11 +324,11 @@ let isShowJoinBtn = true
 // let isShowJoinBtn = !(/iPhone|iPad|iPod|iOS/i.test(userAgent) && (/Ave\.ai/i.test(userAgent)) )
 
 function _join() {
-  if(window?.main?.openHomeRankingPage){
+  if (window?.main?.openHomeRankingPage) {
     window?.main?.openHomeRankingPage()
     return
   }
-  callIos('routeTo','native://m.ave.ai/market/index')
+  callIos('routeTo', 'native://m.ave.ai/market/index')
   let userAgent = window.navigator.userAgent
   // 如果是 pc
   let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
@@ -368,16 +387,16 @@ function getRankLoop() {
     timer = null
   }
   timer = setInterval(() => {
-    if(!visible.value) return
+    if (!visible.value) return
     _getRank2()
-  },10000 )
+  }, 10000)
 }
 function _getRank2() {
   getRank2().then(res => {
     rankList.value = res
     // getMyRank()
   }).catch(e => {
-    myAddress.value =  '接口请求失败-----'+e
+    myAddress.value = '接口请求失败-----' + e
   }).finally(() => {
   })
 }
@@ -391,21 +410,21 @@ onUnmounted(() => {
     clearInterval(timer)
     timer = null
   }
-   document.removeEventListener('visibilitychange', handleVisibilitychange);
+  document.removeEventListener('visibilitychange', handleVisibilitychange);
 })
-function handleVisibilitychange(){
+function handleVisibilitychange() {
   if (document.visibilityState === 'visible') {
-      visible.value = true
-      console.log('页面在前台');
+    visible.value = true
+    console.log('页面在前台');
   } else {
-      visible.value = false
-      console.log('页面在后台');
+    visible.value = false
+    console.log('页面在后台');
   }
 }
 
 onMounted(() => {
   document.addEventListener('visibilitychange', handleVisibilitychange);
-  nextTick(()=>{
+  nextTick(() => {
     init()
     // const rect = useRect(root);
     // console.log('rect',rect)
@@ -452,13 +471,14 @@ onMounted(() => {
     padding: 46px calc(15% * 100 / 282) 24px calc(15% * 100 / 282);
     background: #fff;
     border-radius: 12px;
-    border:0 none;
+    border: 0 none;
   }
+
   &.part31 {
     padding: 48px calc(15% * 100 / 282) 16px calc(15% * 100 / 282);
     background: #141414;
     border-radius: 12px;
-    border:0 none;
+    border: 0 none;
   }
 
   &.part4 {
@@ -483,7 +503,7 @@ onMounted(() => {
 
   &.part8 {
     padding: calc(46% * 100 / 375) calc(31% * 100 / 375) calc(38% * 100 / 375) calc(31% * 100 / 375);
-    background:linear-gradient(180.17deg, #000000 0.15%, #00221D 67.2%);
+    background: linear-gradient(180.17deg, #000000 0.15%, #00221D 67.2%);
     border: 1px solid #09FE0233
   }
 }
@@ -651,11 +671,13 @@ onMounted(() => {
       margin: 0;
       border: none;
       text-align: center;
-      &:first-child{
+
+      &:first-child {
         text-align: left;
         width: calc(60% / 305 * 100);
         padding-left: calc(20% / 305 * 100);
       }
+
       &:last-child {
         text-align: right;
         padding-right: calc(20% / 305 * 100);
@@ -679,15 +701,18 @@ onMounted(() => {
       min-height: 48px;
       color: #2A2A2A;
     }
-    tr{
+
+    tr {
       display: table;
       width: 100%;
       table-layout: fixed;
     }
+
     tbody {
       /* max-height: 480px; */
       overflow-y: auto;
       display: block;
+
       tr {
         .index {
           display: inline-flex;
@@ -704,9 +729,10 @@ onMounted(() => {
         &:nth-child(2n) {
           td {
             background: #09FE0200;
+
             .index {
               background-color: #0A61FF;
-              color:#fff;
+              color: #fff;
             }
           }
         }
@@ -714,36 +740,37 @@ onMounted(() => {
         &:nth-child(2n - 1) {
           td {
             background: #F3F8FA;
+
             .index {
               background-color: #0A61FF;
-              color:#fff;
+              color: #fff;
             }
           }
         }
 
-          &:nth-child(1) {
+        &:nth-child(1) {
           td {
             .index {
               background-color: #EACD71;
-              color:#fff;
+              color: #fff;
             }
           }
         }
 
-          &:nth-child(2) {
+        &:nth-child(2) {
           td {
             .index {
               background-color: #959CA7;
-              color:#fff;
+              color: #fff;
             }
           }
         }
 
-          &:nth-child(3) {
+        &:nth-child(3) {
           td {
             .index {
               background-color: #DF6418;
-              color:#fff;
+              color: #fff;
             }
           }
         }
@@ -781,6 +808,7 @@ onMounted(() => {
   --van-button-default-font-size: 24px;
   --van-button-large-height: 46px;
 }
+
 img {
   /* Safari和Chrome */
   -webkit-user-drag: none;
@@ -793,32 +821,33 @@ img {
 
 @keyframes rotateBox {
   from {
-      transform: rotate(0deg);
+    transform: rotate(0deg);
   }
 
   to {
-      transform: rotate(360deg);
+    transform: rotate(360deg);
   }
 }
 
 .loading {
   transform-origin: center center;
-    /* 以每秒 1 度的速度顺时针旋转 */
+  /* 以每秒 1 度的速度顺时针旋转 */
   animation: rotateBox 1s linear infinite;
 }
 
 @keyframes rotateBox {
   from {
-      transform: rotate(0deg);
+    transform: rotate(0deg);
   }
 
   to {
-      transform: rotate(360deg);
+    transform: rotate(360deg);
   }
 }
+
 .loading {
   transform-origin: center center;
-    /* 以每秒 1 度的速度顺时针旋转 */
+  /* 以每秒 1 度的速度顺时针旋转 */
   animation: rotateBox 1s linear infinite;
 }
 </style>

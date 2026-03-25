@@ -29,7 +29,12 @@ export default ({ mode }: { mode: any, command:any }) => {
       }),
       VueI18nPlugin({
         globalSFCScope: true,
-        include: resolve(dirname(fileURLToPath(import.meta.url)), 'src/lang/**'),
+        strictMessage: false,
+        escapeHtml: true,
+        include: [
+          resolve(dirname(fileURLToPath(import.meta.url)), 'src/lang/en.ts'),
+          resolve(dirname(fileURLToPath(import.meta.url)), 'src/lang/zh-cn.ts'),
+        ],
       }),
 
       // https://github.com/antfu/unplugin-auto-import

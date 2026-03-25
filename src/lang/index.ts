@@ -1,7 +1,7 @@
 import { createI18n } from 'vue-i18n'
-import enLocale from './en.json'
-import zhLocale from './zh-cn.json'
 import { getLocale } from '../utils/utils'
+import enLocale from './en'
+import zhLocale from './zh-cn'
 
 const language = localStorage.language || getLocale()
 

@@ -1,4 +1,4 @@
-{
+export default{
   "t1": " Trading Airdrop Challenge",
   "s0": "Safe, professional, fastest and most complete",
   "s2": "Total Prize Pool",
