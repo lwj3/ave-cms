@@ -1,26 +1,11 @@
 <script setup lang='ts'>
-
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import CallApp from 'callapp-lib'
-import { useValidateStore, useBotStore } from '~/stores'
-import { getRank2, bot_getWalletsAllChain, getMyRankApi } from '~/api'
-import { formatDefaultIcon, formatNumber2, openBrowser, clipboardWrite, callIos } from '~/utils/utils'
+import { getRank2 } from '~/api'
+import { callIos, clipboardWrite, formatNumber2, openBrowser } from '~/utils/utils'
 
-type WebviewWindow = {
-  bot_wallet?: {
-    access_token?: string;
-    refresh_token?: string;
-    tgUid?: string;
-    walletName?: string;
-    wallet?: string;
-    chain?: string;
-    openHomeRankingPage?: () => void
-  },
-  main?: any
-}
-
-let { locale, t } = useI18n()
+const { locale, t } = useI18n()
 
 // 开始时间：2025-3-22 0:00（UTC+8）
 // 结束时间：2025-3-31 23:59（UTC+8)
@@ -31,36 +16,46 @@ let timer: ReturnType<typeof setInterval> | null = null
 const isShowVolume = ref(true)
 
 function getFontSize(isMobile: any, index: number) {
-  if (isMobile) {
-    return (index >= 100 ? 10 / 37.5 : 12 / 37.5) + 'rem'
-  }
-  return (index >= 100 ? 14 / 37.5 : 16 / 37.5) + 'rem'
+  if (isMobile)
+    return `${index >= 100 ? 10 / 37.5 : 12 / 37.5}rem`
+  return `${index >= 100 ? 14 / 37.5 : 16 / 37.5}rem`
 }
 
 function shareMsg() {
-  const text = locale.value === 'zh-cn' ? `
+  const text = locale.value === 'zh-cn'
+    ? `
 [ 活动名称 ]
-Ave 2026 Q1 合约之王争霸赛
+AVE 团队交易赛 - 组队开战 · 一战封神
 
 [ 活动时间 ]
-2026年3月20日 16:00 - 3月31日 23:59（UTC+8）
+2026年3月27日 16:00 - 4月6日 23:59（UTC+8）
 
 [ 活动内容 ]
-1.用户在 Ave.ai平台上进行合约交易，按照累计交易量实时排名，前50名可获得3,000 U 空投瓜分资格，前5名可获得AVE定制行李拉杆箱*1。
-2.通过Ave.ai平台合约交易股票、贵金属、原油将享受加成，排行榜统计该部分交易量为实际交易量的1.1倍。
+每位群主作为队长，通过队长的ave平台返佣链接邀请好友并组建战队
+每个团队成员需达到9名有效用户（即包括队长在内累计10人）方可参赛
+所有参赛队员需是通过本队队长的一级邀请链接注册，并由队长统一提交自己及所有队员AVE Bot账户下的Evm地址后进行交易，交易量才会被统计（队长通过活动页面的报名表格提交信息，否则将影响战队排名）
+官方审核通过后即报名成功，完成交易后即可登上排行榜。团队总交易量将作为唯一排名依据，活动期间内[2026年3月27日 16:00 - 4月6日 23:59（UTC+8）]全部交易量全部计入统计，交易进行可先于报名成功时间
 
-活动链接：https://perp.aveai.trade/?lang=cn
-  `: `
-Event Name
-    Ave 2026 Q1 Perps Trading Championship
-Event Period
-    March 20, 2026, 16:00 – March 31, 2026, 23:59 (UTC+8)
-Event Details
-    1. Users trade perpetual contracts on the Ave.ai platform and are ranked in real time based on cumulative trading volume. The top 50 traders will share a $3,000 airdrop reward pool.Top 5 participants will each receive one AVE premium custom suitcase.
-    2. Trading stocks, precious metals, and crude oil via AVE perpetual contracts will receive a bonus multiplier, with these volumes counted as 1.1x toward the leaderboard.
+[活动链接]
+https://team.aveai.trade/?lang=cn
+  `
+    : `
+[ Event Name ]
+ AVE Team Trading Competition – Team Up & Dominate the Leaderboard
+
+[ Event Period ]
+ March 27, 2026, 16:00 – April 6, 2026, 23:59 (UTC+8)
+
+[ Event Details ]
+Each community owner will act as the team captain and invite friends via their AVE referral link to form a team.
+Each team must have at least 9 valid members (10 members in total including the captain) to qualify.
+All participants must register through the captain’s direct referral link. The captain must submit the EVM addresses of all team members (including their own) under their AVE Bot account before trading. Only trading volume from submitted addresses will be counted.
+The captain must submit the information via the event registration form on the event page; otherwise, the team ranking may be affected. Once approved by the official team, the team will be considered successfully registered. After trading, the team will appear on the leaderboard. Team total trading volume will be the only ranking criterion.
+
+During the event period (March 27, 2026, 16:00 – April 6, 2026, 23:59 UTC+8), all trading volume will be counted. Trading completed before registration approval will still be included in the total trading volume.
 
 Event Link
-👉 https://perp.aveai.trade/?lang=en
+https://team.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
     showToast({
@@ -70,28 +65,19 @@ Event Link
   })
 }
 
-function formatIcon(logo: string, chain: string, symbol: string) {
-  if (logo) {
-    return `https://www.iconaves.com/${logo}`
-  }
-  return formatDefaultIcon(chain, symbol)
-}
-
 function handleWalletAddress(address: string) {
   return address ? `${address?.slice(0, 6)}...${address?.slice(-4)}` : ''
 }
 
 function getRankImage(index: number) {
-  if(index > 4){
+  if (index > 4)
     return new URL('../assets/images/v8/top-4.png', import.meta.url).href
-  }
   return new URL(`../assets/images/v8/top-${index}.png`, import.meta.url).href
 }
 
-
-let userAgent = window.navigator.userAgent
-let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
-let isShowJoinBtn = true
+const userAgent = window.navigator.userAgent
+const isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
+const isShowJoinBtn = true
 // let isShowJoinBtn = isMobile && !(/Ave\.ai/i.test(userAgent)) || !isMobile
 // let isShowJoinBtn = !(/iPhone|iPad|iPod|iOS/i.test(userAgent) && (/Ave\.ai/i.test(userAgent)) )
 
@@ -100,37 +86,34 @@ function _join() {
     window?.main?.openHomeRankingPage()
     return
   }
-  callIos('routeTo', 'native://m.ave.ai/market/index')
-  let userAgent = window.navigator.userAgent
+  callIos('routeTo', 'native://https://forms.gle/VubZjKNEBSH4droB9')
+  const userAgent = window.navigator.userAgent
   // 如果是 pc
-  let isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
+  const isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://pro.ave.ai/markets')
+    window.open('https://forms.gle/VubZjKNEBSH4droB9')
     return
   }
-  if (!(/Ave\.ai/i.test(userAgent))) {
+  if (!(/Ave\.ai/i.test(userAgent)))
     openApp()
-    return
-  }
 }
 
 function openApp() {
   // 如果是 ios
-  let isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
-  if (isIos) {
-    window.open('https://m.ave.ai/market/bsc')
-  }
+  const isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
+  if (isIos)
+    window.open('https://forms.gle/VubZjKNEBSH4droB9')
   // location.href="ave://link.ave.ai/kline?token=0x8773af45b12e8125ed86ffa07cdc875824815989&chain=bsc"
   const option = {
     scheme: {
-      protocol: 'ave'
+      protocol: 'ave',
     },
     appstore: 'https://apps.apple.com/us/app/memetracker/id6741381461',
     yingyongbao: 'https://ossaveai.com/oss/app/ave.ai.apk',
-    fallback: new RegExp('iPhone|iPad|iPod', 'i').test(navigator.userAgent)
+    fallback: /iPhone|iPad|iPod/i.test(navigator.userAgent)
       ? 'https://apps.apple.com/us/app/memetracker/id6741381461'
       : 'https://ossaveai.com/oss/app/ave.ai.apk',
-    timeout: 2000
+    timeout: 2000,
   }
   const lib = new CallApp(option)
   lib.open({
@@ -142,14 +125,14 @@ function openApp() {
   })
 }
 
-let rankList = ref({
+const rankList = ref({
   start_time: '',
   end_time: '',
   results: [],
-  self: null
+  self: null,
 } as Awaited<ReturnType<typeof getRank2>>)
 
-let visible = ref(true)
+const visible = ref(true)
 
 function getRankLoop() {
   if (timer !== null) {
@@ -157,14 +140,15 @@ function getRankLoop() {
     timer = null
   }
   timer = setInterval(() => {
-    if (!visible.value) return
+    if (!visible.value)
+      return
     _getRank2()
   }, 10000)
 }
 function _getRank2() {
-  getRank2().then(res => {
+  getRank2().then((res) => {
     rankList.value = res
-  }).catch(e => {
+  }).catch((e) => {
     myAddress.value = `接口请求失败-----${e}`
   }).finally(() => {
   })
@@ -179,20 +163,16 @@ onUnmounted(() => {
     clearInterval(timer)
     timer = null
   }
-  document.removeEventListener('visibilitychange', handleVisibilitychange);
+  document.removeEventListener('visibilitychange', handleVisibilitychange)
 })
 function handleVisibilitychange() {
-  if (document.visibilityState === 'visible') {
+  if (document.visibilityState === 'visible')
     visible.value = true
-    console.log('页面在前台');
-  } else {
-    visible.value = false
-    console.log('页面在后台');
-  }
+  visible.value = false
 }
 
 onMounted(() => {
-  document.addEventListener('visibilitychange', handleVisibilitychange);
+  document.addEventListener('visibilitychange', handleVisibilitychange)
   nextTick(() => {
     init()
   })
@@ -202,16 +182,30 @@ onMounted(() => {
 <template>
   <div class="home-container">
     <div class="relative">
-      <img v-if="locale === 'zh-cn'" class="w-100%" src="../assets/images/v8/top-cn.png" alt="" srcset=""
-        style="z-index: 998;">
+      <img
+        v-if="locale === 'zh-cn'"
+        class="w-100%"
+        src="../assets/images/v8/top-cn.png"
+        alt="" srcset=""
+        style="z-index: 998;"
+      >
       <img v-else class="w-100%" src="../assets/images/v8/top-en.png" alt="" srcset="" style="z-index: 998;">
-      <div class="pl-20px pr-20px mt--50px"
-        style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-        <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t1-cn.svg" alt=""
-          srcset="">
+      <div
+        class="pl-20px pr-20px mt--50px"
+        style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+      >
+        <img
+          v-if="locale === 'zh-cn'"
+          style="width: 100%;height: auto;"
+          src="../assets/images/v8/t1-cn.svg"
+          alt=""
+          srcset=""
+        >
         <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.svg" alt="" srcset="">
         <div class="absolute bottom-20px w-full opacity-0">
-          <van-button @click.stop="_join" block size="large">{{ $t('joinNow') }}</van-button>
+          <van-button block size="large" @click.stop="_join">
+            {{ $t('joinNow') }}
+          </van-button>
         </div>
         <div class="absolute bottom-170px right-10px w-full">
           <div class="w-40px h-40px flex float-right items-center justify-center rounded-50% cursor-pointer" @click="show = true">
@@ -222,35 +216,63 @@ onMounted(() => {
       </div>
     </div>
     <!-- 活动规则 -->
-    <div class="mt-30px pl-20px pr-20px relative"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t2-1-cn.svg" alt=""
-        srcset="">
+    <div
+      class="mt-30px pl-20px pr-20px relative"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;"
+    >
+      <img
+        v-if="locale === 'zh-cn'"
+        style="width: 100%;height: auto;"
+        src="../assets/images/v8/t2-1-cn.svg"
+        alt=""
+        srcset=""
+      >
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-1-en.svg" alt="" srcset="">
     </div>
     <!-- 奖励分配 -->
-    <div class="mt-30px pl-20px pr-20px relative"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t2-cn.svg" alt=""
-        srcset="">
+    <div
+      class="mt-30px pl-20px pr-20px relative"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;"
+    >
+      <img
+        v-if="locale === 'zh-cn'"
+        style="width: 100%;height: auto;" src="../assets/images/v8/t2-cn.svg" alt=""
+        srcset=""
+      >
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-en.svg" alt="" srcset="">
     </div>
 
-    <div class="mt-40px pl-20px pr-20px"
-      style="padding-left: calc(20% / 375 * 100); padding-right: calc(20% / 375 * 100);">
+    <div
+      class="mt-40px pl-20px pr-20px"
+      style="padding-left: calc(20% / 375 * 100);
+      padding-right: calc(20% / 375 * 100);"
+    >
       <div class="w-part part3" :class="!isMobile ? 'pt-61.33px!' : ''">
         <div class="t lh-none w-100%">
-          <img v-if="locale === 'zh-cn'" style="width: calc(137% / 335 * 100);height: auto;"
-            src="../assets/images/v8/t3-cn.svg" alt="" srcset="">
-          <img v-else style="width: calc(179% / 335 * 100);height: auto;" src="../assets/images/v8/t3-en.svg" alt=""
-            srcset="">
+          <img
+            v-if="locale === 'zh-cn'"
+            style="width: calc(137% / 335 * 100);
+            height: auto;"
+            src="../assets/images/v8/t3-cn.svg"
+            alt=""
+            srcset=""
+          >
+          <img
+            v-else
+            style="width: calc(179% / 335 * 100);height: auto;"
+            src="../assets/images/v8/t3-en.svg"
+            alt=""
+            srcset=""
+          >
         </div>
         <div class="flex item s-center justify-between lh-none">
           <template v-if="rankList?.results?.length > 0">
             <div class="box-border flex flex-col items-center w-100%">
               <table v-if="(rankList?.results?.slice?.(0) || [])?.length > 0" class="rank-list w-100%">
-                <thead class="text-12px font-400"
-                  :class="{ 'important-text-10px': locale === 'en', 'text-16px!': !isMobile }">
+                <thead
+                  class="text-12px font-400"
+                  :class="{ 'important-text-10px': locale === 'en', 'text-16px!': !isMobile }"
+                >
                   <tr>
                     <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('ranking') }}</th>
                     <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('teamName') }}</th>
@@ -258,12 +280,18 @@ onMounted(() => {
                   </tr>
                 </thead>
                 <tbody :class="[!isMobile ? 'max-h-640px!' : 'max-h-480px!']">
-                  <tr v-for="(item, index) in (rankList?.results?.slice?.(0) || [])" :key="index"
-                    :class="[!isMobile ? 'text-17.333px! h-64px!' : 'h-48px! text-13px!']">
+                  <tr
+                    v-for="(item, index) in (rankList?.results?.slice?.(0) || [])"
+                    :key="index"
+                    :class="[!isMobile ? 'text-17.333px! h-64px!' : 'h-48px! text-13px!']"
+                  >
                     <td>
                       <div class="flex gap-8px items-center">
-                        <div class="index" :class="{ 'h-24px! w-24px!': !isMobile }"
-                          :style="{ fontSize: getFontSize(isMobile, index + 1) }">
+                        <div
+                          class="index"
+                          :class="{ 'h-24px! w-24px!': !isMobile }"
+                          :style="{ fontSize: getFontSize(isMobile, index + 1) }"
+                        >
                           {{ index + 1 }}
                         </div>
                         <img :src="getRankImage(index + 1)" class="w-32px">
@@ -290,73 +318,121 @@ onMounted(() => {
       </div>
     </div>
     <!-- 排名规则 -->
-    <div class="mt-30px pl-20px pr-20px"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t5-cn.svg" alt=""
-        srcset="">
+    <div
+      class="mt-30px pl-20px pr-20px"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+    >
+      <img
+        v-if="locale === 'zh-cn'"
+        style="width: 100%;height: auto;"
+        src="../assets/images/v8/t5-cn.svg"
+        alt=""
+        srcset=""
+      >
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t5-en.svg" alt="" srcset="">
     </div>
     <!-- 联系我们 -->
-    <div class="mt-30px pl-20px pr-20px relative"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t8-cn.svg" alt=""
-        srcset="" />
+    <div
+      class="mt-30px pl-20px pr-20px relative"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+    >
+      <img
+        v-if="locale === 'zh-cn'"
+        style="width: 100%;height: auto;"
+        src="../assets/images/v8/t8-cn.svg"
+        alt=""
+        srcset=""
+      >
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.svg" alt="" srcset="">
       <div
         style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(14.5% * 100 / 90.5);"
         class="flex flex-col"
       >
-        <div class='w-100%' style="height: calc(35% * 100 / 90.5);">
-          <span class="inline-block h-100%"
-            style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
-          <span @click="openBrowser(locale === 'zh-cn' ? 'https://x.com/aveai_info' : 'https://x.com/AveaiGlobal?s=20')"
+        <div class="w-100%" style="height: calc(35% * 100 / 90.5);">
+          <span
             class="inline-block h-100%"
-            style="cursor: pointer;  width: calc(99% * 100 / 293); margin-right: calc(9% * 100 / 293);" />
-          <span @click="openBrowser('https://t.me/+XO3EZu8UnSczMmQ1')" class="inline-block h-100%"
-            style="cursor: pointer;  width: calc(140% * 100 / 293);" />
+            style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);"
+          />
+          <span
+            class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(99% * 100 / 293); margin-right: calc(9% * 100 / 293);"
+            @click="openBrowser(locale === 'zh-cn' ? 'https://x.com/aveai_info' : 'https://x.com/AveaiGlobal?s=20')"
+          />
+          <span
+            class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(140% * 100 / 293);"
+            @click="openBrowser('https://t.me/+XO3EZu8UnSczMmQ1')"
+          />
         </div>
       </div>
     </div>
     <!-- 注意事项 -->
-    <div class="mt-30px pl-20px pr-20px"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);">
-      <img v-if="locale === 'zh-cn'" style="width: 100%;height: auto;" src="../assets/images/v8/t7-cn.svg" alt=""
-        srcset="">
+    <div
+      class="mt-30px pl-20px pr-20px"
+      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+    >
+      <img
+        v-if="locale === 'zh-cn'"
+        style="width: 100%;height: auto;"
+        src="../assets/images/v8/t7-cn.svg"
+        alt=""
+        srcset=""
+      >
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t7-en.svg" alt="" srcset="">
     </div>
 
-    <div class='mt-4px pt-22px pb-21.33px' :class="locale === 'zh-cn' ? 'pl-68.82px pr-68.82px' : 'pl-42px pr-41.92px'"
-      :style="[{ paddingLeft: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }, { paddingRight: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }]">
+    <div
+      class="mt-4px pt-22px pb-90px"
+      :class="locale === 'zh-cn' ? 'pl-68.82px pr-68.82px' : 'pl-42px pr-41.92px'"
+      :style="[{ paddingLeft: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }, { paddingRight: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }]"
+    >
       <img v-if="locale === 'zh-cn'" src="../assets/images/v8/footer-cn.svg" alt="" style="width: 100%;height: auto;">
       <img v-else src="../assets/images/v8/footer-en.svg" alt="" style="width: 100%;height: auto;">
     </div>
   </div>
-
+  <!-- 立即报名 -->
+  <template v-if="isShowJoinBtn">
+    <div class="footer-box flex justify-center">
+      <van-button
+        color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)"
+        block
+        size="large"
+        style="color:#fff;font-weight: 600;max-width: 500px; border-radius: 10px;"
+        @click.stop="_join"
+      >
+        {{ $t('joinNow') }}
+      </van-button>
+    </div>
+  </template>
   <van-popup v-model:show="show" position="bottom" class="!bg-transparent" round>
     <div class="bg-#FCFEFF! px-25px pt-44px pb-40px max-w-500px mx-auto">
-      <div class="font-semibold text-16px leading-[100%] color-#2A2A2A mb-20px text-center">{{ $t('shareMsg') }}</div>
+      <div class="font-semibold text-16px leading-[100%] color-#2A2A2A mb-20px text-center">
+        {{ $t('shareMsg') }}
+      </div>
       <!-- <img v-if="locale === 'zh-cn'" src="../assets/images/v8/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
       <img v-else src="../assets/images/v8/share-en.webp" alt="" style="width: 100%;height: auto;" class="mb-24px"> -->
       <van-button
-        @click.stop="shareMsg"
-        color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)"
         block
         size="normal"
         class="mb-16px!"
         style="color:#fff;font-weight: 600;max-width: 500px;"
+        color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)"
+        @click.stop="shareMsg"
       >
-        {{ $t('CopyLink')}}
+        {{ $t('CopyLink') }}
       </van-button>
-      <van-button @click.stop="show = false" color="#F6F6F8" block size="normal"
-        style="color:#353535;font-weight: 600;max-width: 500px;">{{ $t('cancel') }}</van-button>
+      <van-button
+        color="#F6F6F8"
+        block
+        style="color:#353535;font-weight: 600;max-width: 500px;" size="normal"
+        @click.stop="show = false"
+      >
+        {{ $t('cancel') }}
+      </van-button>
     </div>
   </van-popup>
 </template>
-<style>
-#app {
-  background: #F3F8FA;
-}
-</style>
+
 <style scoped lang="scss">
 .w-part {
   position: relative;
@@ -429,6 +505,7 @@ onMounted(() => {
   margin: 0 auto;
   background: #111;
   min-height: 100vh;
+  overflow: hidden;
 
   .t0 {
     display: flex;
@@ -689,6 +766,21 @@ onMounted(() => {
 
   }
 }
+main{
+  background: #111;
+}
+.footer-box {
+  margin: 0 auto;
+  background: #111;
+  position: fixed;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 16px 20px;
+  --van-button-default-font-size: 16px;
+  --van-button-large-height: 40px;
+}
 
 img {
   /* Safari和Chrome */
@@ -710,10 +802,14 @@ img {
   }
 }
 
-.loading {
-  transform-origin: center center;
-  /* 以每秒 1 度的速度顺时针旋转 */
-  animation: rotateBox 1s linear infinite;
+img {
+  /* Safari和Chrome */
+  -webkit-user-drag: none;
+  /* 所有浏览器 */
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
 }
 
 @keyframes rotateBox {
