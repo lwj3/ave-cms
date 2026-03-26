@@ -302,7 +302,7 @@ onMounted(() => {
                         <!-- <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-7px"
                           :class="{'h-42.67px w-42.67px mr-9.333px':!isMobile}"
                           :src="formatIcon(item?.logo_url || '', item?.chain, item?.symbol)" alt="" srcset=""> -->
-                        <span class="inline-block w-100%">{{ handleWalletAddress(item?.creator_address || '') }}</span>
+                        <span class="inline-block w-100%">{{ item?.creator_address || '' }}</span>
                       </div>
                     </td>
                     <td class="font-500">
