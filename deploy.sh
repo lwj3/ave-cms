@@ -5,7 +5,7 @@ set -e
 
 source ./env.sh
 
-PROJECT="ave-perpave"
+PROJECT="ave-team"
 DIR="jump_github"
 
 yarn
