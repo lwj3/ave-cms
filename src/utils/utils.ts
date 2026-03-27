@@ -213,33 +213,29 @@ export function formatNumber2(n: string | number, decimals = 3, l = 4, unit = 10
 }
 
 export function formatIcon(tokenInfo: string | {logo_url: string; chain: string; address: string; token?: string}): string {
-  if (!tokenInfo) {
+  if (!tokenInfo)
     return ''
-  }
   if (tokenInfo && typeof tokenInfo === 'string') {
-    let [address, chain] = tokenInfo.split('-')
-    if (address && chain) {
+    const [address, chain] = tokenInfo.split('-')
+    if (address && chain)
       return `https://ave.s3.ap-east-1.amazonaws.com/token_icon/${chain}/${address}.png`
-    }
     return ''
   }
-  if (tokenInfo && typeof tokenInfo === 'object') {
+  if (tokenInfo && typeof tokenInfo === 'object')
     return tokenInfo?.logo_url || `https://ave.s3.ap-east-1.amazonaws.com/token_icon/${tokenInfo?.chain}/${tokenInfo?.address || tokenInfo?.token}.png`
-  }
   return ''
 }
 
 export function setLanguage(lang: string): void {
-  let newLang = (lang === 'cn' || lang === 'zh-tw') ? 'zh-cn' : lang
+  const newLang = (lang === 'cn' || lang === 'zh-tw') ? 'zh-cn' : lang
   if (newLang) {
     localStorage.language = newLang
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
-    if (newLang === 'zh-cn') {
-      document.title = 'Ave 2026 Q1 合约之王争霸赛'
-    } else {
-      document.title = 'Ave 2026 Q1 Perps Trading Championship'
-    }
+    if (newLang === 'zh-cn')
+      document.title = 'AVE 团队交易赛 - 组队开战 · 一战封神'
+    else
+      document.title = 'AVE Team Trading Competition – Team Up & Dominate the Leaderboard'
   }
 }
 

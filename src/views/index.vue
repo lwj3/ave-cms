@@ -60,7 +60,7 @@ https://team.aveai.trade/?lang=en
   clipboardWrite(text).then(() => {
     showToast({
       message: t('copySuccess'),
-    });
+    })
     show.value = false
   })
 }
