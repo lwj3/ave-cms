@@ -43,20 +43,16 @@ https://dog.aveai.trade/?lang=cn
   `
     : `
 [ Event Name ]
- AVE Team Trading Competition – Team Up & Dominate the Leaderboard
+AVE x $元宇宙狗 Trading Competition
 
-[ Event Period ]
- March 27, 2026, 16:00 – April 6, 2026, 23:59 (UTC+8)
+[Event Period]
+April 1, 2026, 20:00 – April 6, 2026, 23:59 (UTC+8)
 
-[ Event Details ]
-Each community owner will act as the team captain and invite friends via their AVE referral link to form a team.
-Each team must have at least 9 valid members (10 members in total including the captain) to qualify.
-All participants must register through the captain’s direct referral link. The captain must submit the EVM addresses of all team members (including their own) under their AVE Bot account before trading. Only trading volume from submitted addresses will be counted.
-The captain must submit the information via the event registration form on the event page; otherwise, the team ranking may be affected. Once approved by the official team, the team will be considered successfully registered. After trading, the team will appear on the leaderboard. Team total trading volume will be the only ranking criterion.
-
-During the event period (March 27, 2026, 16:00 – April 6, 2026, 23:59 UTC+8), all trading volume will be counted. Trading completed before registration approval will still be included in the total trading volume.
-
-Event Link
+[Event Details]
+1.Tiered Trading Challenge
+During the event period, users who trade $MetaverseDog and reach the required cumulative trading volume thresholds will qualify to share a 3,000 USDT airdrop pool.
+2.Trading Leaderboard
+During the event period, the Top 100 users by cumulative trading volume will be eligible to share a 7,000 USDT airdrop pool. Rankings will be updated in real time based on total trading volume.
 https://dog.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
