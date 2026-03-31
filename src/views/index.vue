@@ -74,11 +74,11 @@ const isShowJoinBtn = true
 
 function _join() {
   if (window?.main?.openMarket) {
-    window?.main?.openMarket('0x9012f779bf967355435bd2b29b0fb0e3235a7777','bsc')
+    window?.main?.openMarket('0x9012f779bf967355435bd2b29b0fb0e3235a7777', 'bsc')
     return
   }
   callIos('openWebKline', {
-    token:'0x9012f779bf967355435bd2b29b0fb0e3235a7777', chain:'bsc', symbol:'元宇宙狗'
+    token: '0x9012f779bf967355435bd2b29b0fb0e3235a7777', chain: 'bsc', symbol: '元宇宙狗'
   })
   const userAgent = window.navigator.userAgent
   // 如果是 pc
