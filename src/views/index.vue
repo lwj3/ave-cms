@@ -64,15 +64,8 @@ https://team.aveai.trade/?lang=en
     show.value = false
   })
 }
-
 function handleWalletAddress(address: string) {
   return address ? `${address?.slice(0, 6)}...${address?.slice(-4)}` : ''
-}
-
-function getRankImage(index: number) {
-  if (index > 4)
-    return new URL('../assets/images/v8/top-4.png', import.meta.url).href
-  return new URL(`../assets/images/v8/top-${index}.png`, import.meta.url).href
 }
 
 const userAgent = window.navigator.userAgent
@@ -185,13 +178,13 @@ onMounted(() => {
       <img
         v-if="locale === 'zh-cn'"
         class="w-100%"
-        src="../assets/images/v8/top-cn.png"
+        src="../assets/images/v8/top-cn.jpg"
         alt="" srcset=""
         style="z-index: 998;"
       >
-      <img v-else class="w-100%" src="../assets/images/v8/top-en.png" alt="" srcset="" style="z-index: 998;">
+      <img v-else class="w-100%" src="../assets/images/v8/top-en.jpg" alt="" srcset="" style="z-index: 998;">
       <div
-        class="pl-20px pr-20px mt--50px"
+        class="pl-20px pr-20px mt-0px"
         style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
       >
         <img
@@ -202,17 +195,25 @@ onMounted(() => {
           srcset=""
         >
         <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.svg" alt="" srcset="">
-        <div class="absolute bottom-20px w-full opacity-0">
-          <van-button block size="large" @click.stop="_join">
-            {{ $t('joinNow') }}
-          </van-button>
-        </div>
-        <div class="absolute bottom-170px right-10px w-full">
+        <div class="absolute bottom-280px right-15px w-full">
           <div class="w-40px h-40px flex float-right items-center justify-center rounded-50% cursor-pointer" @click="show = true">
             <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
-            <img src="../assets/images/v8/share.svg" alt="" class="inline-block">
+            <img src="../assets/images/v8/share.png" alt="" class="inline-block">
           </div>
         </div>
+      </div>
+      <div
+        class="pl-20px pr-20px mt-30px"
+        style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+      >
+        <img
+          v-if="locale === 'zh-cn'"
+          style="width: 100%;height: auto;"
+          src="../assets/images/v8/t1-1-cn.svg"
+          alt=""
+          srcset=""
+        >
+        <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-1-en.svg" alt="" srcset="">
       </div>
     </div>
     <!-- 活动规则 -->
@@ -243,29 +244,26 @@ onMounted(() => {
     </div>
 
     <div
-      class="mt-40px pl-20px pr-20px"
+      class="mt-30px pl-20px pr-20px"
       style="padding-left: calc(20% / 375 * 100);
       padding-right: calc(20% / 375 * 100);"
     >
       <div class="w-part part3" :class="!isMobile ? 'pt-61.33px!' : ''">
-        <div class="t lh-none w-100%">
+        <div class="t lh-none w-100% ml-20px mt-25px">
           <img
             v-if="locale === 'zh-cn'"
-            style="width: calc(137% / 335 * 100);
-            height: auto;"
             src="../assets/images/v8/t3-cn.svg"
             alt=""
             srcset=""
           >
           <img
             v-else
-            style="width: calc(179% / 335 * 100);height: auto;"
             src="../assets/images/v8/t3-en.svg"
             alt=""
             srcset=""
           >
         </div>
-        <div class="flex item s-center justify-between lh-none">
+        <div class="flex item s-center justify-between lh-none list">
           <template v-if="rankList?.results?.length > 0">
             <div class="box-border flex flex-col items-center w-100%">
               <table v-if="(rankList?.results?.slice?.(0) || [])?.length > 0" class="rank-list w-100%">
@@ -275,7 +273,7 @@ onMounted(() => {
                 >
                   <tr>
                     <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('ranking') }}</th>
-                    <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('teamName') }}</th>
+                    <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('walletAddress') }}</th>
                     <th :class="{ 'text-16px! h-40px!': !isMobile }">{{ $t('totalVolume') }}</th>
                   </tr>
                 </thead>
@@ -294,15 +292,14 @@ onMounted(() => {
                         >
                           {{ index + 1 }}
                         </div>
-                        <img :src="getRankImage(index + 1)" class="w-32px">
                       </div>
                     </td>
                     <td>
-                      <div class="flex items-center" style="text-align: right;">
+                      <div class="flex items-center" style="text-align: left;">
                         <!-- <img class="h-32px w-32px rounded-50% border-1px border-color-#CFCFDB mr-7px"
                           :class="{'h-42.67px w-42.67px mr-9.333px':!isMobile}"
                           :src="formatIcon(item?.logo_url || '', item?.chain, item?.symbol)" alt="" srcset=""> -->
-                        <span class="inline-block w-100%">{{ item?.creator_address || '' }}</span>
+                        <span class="inline-block w-100%">{{ handleWalletAddress(item?.creator_address || '') }}</span>
                       </div>
                     </td>
                     <td class="font-500">
@@ -345,23 +342,36 @@ onMounted(() => {
       >
       <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.svg" alt="" srcset="">
       <div
-        style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 0px;left: 0px; display: flex; gap: calc(14.5% * 100 / 90.5);"
+        style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 35px;left: 30px; display: flex; gap: calc(14.5% * 100 / 90.5);"
         class="flex flex-col"
       >
         <div class="w-100%" style="height: calc(35% * 100 / 90.5);">
           <span
             class="inline-block h-100%"
-            style="cursor: pointer;  width: calc(35% * 100 / 293); margin-right: calc(9% * 100 / 293);"
-          />
-          <span
-            class="inline-block h-100%"
-            style="cursor: pointer;  width: calc(99% * 100 / 293); margin-right: calc(9% * 100 / 293);"
+            style="cursor: pointer;  width: calc(140% * 100 / 293);"
             @click="openBrowser(locale === 'zh-cn' ? 'https://x.com/aveai_info' : 'https://x.com/AveaiGlobal?s=20')"
           />
           <span
             class="inline-block h-100%"
             style="cursor: pointer;  width: calc(140% * 100 / 293);"
             @click="openBrowser('https://t.me/+XO3EZu8UnSczMmQ1')"
+          />
+        </div>
+      </div>
+      <div
+        style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: -10px;left: 30px; display: flex; gap: calc(14.5% * 100 / 90.5);"
+        class="flex flex-col"
+      >
+        <div class="w-100%" style="height: calc(35% * 100 / 90.5);">
+          <span
+            class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(140% * 100 / 293);"
+            @click="openBrowser('https://x.com/MetaDogeCTO')"
+          />
+          <span
+            class="inline-block h-100%"
+            style="cursor: pointer;  width: calc(140% * 100 / 293);"
+            @click="openBrowser('https://t.me/DogekingGlobalCommunity')"
           />
         </div>
       </div>
@@ -394,7 +404,7 @@ onMounted(() => {
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
       <van-button
-        color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)"
+        color="linear-gradient(90deg, #F49308 -2.42%, #FFAF3D 95.38%)"
         block
         size="large"
         style="color:#fff;font-weight: 600;max-width: 500px; border-radius: 10px;"
@@ -405,8 +415,8 @@ onMounted(() => {
     </div>
   </template>
   <van-popup v-model:show="show" position="bottom" class="!bg-transparent" round>
-    <div class="bg-#FCFEFF! px-25px pt-44px pb-40px max-w-500px mx-auto">
-      <div class="font-semibold text-16px leading-[100%] color-#2A2A2A mb-20px text-center">
+    <div class="bg-#111! px-25px pt-44px pb-40px max-w-500px mx-auto">
+      <div class="font-semibold text-16px leading-[100%] color-#fff mb-20px text-center">
         {{ $t('shareMsg') }}
       </div>
       <!-- <img v-if="locale === 'zh-cn'" src="../assets/images/v8/share-cn.webp" alt="" style="width: 100%;height: auto;" class="mb-24px">
@@ -416,15 +426,15 @@ onMounted(() => {
         size="normal"
         class="mb-16px!"
         style="color:#fff;font-weight: 600;max-width: 500px;"
-        color="linear-gradient(90deg, #005AFF -2.42%, #6A9EFF 95.38%)"
+        color="linear-gradient(90deg, #F49308 -2.42%, #FFAF3D 95.38%)"
         @click.stop="shareMsg"
       >
         {{ $t('CopyLink') }}
       </van-button>
       <van-button
-        color="#F6F6F8"
+        color="#333"
         block
-        style="color:#353535;font-weight: 600;max-width: 500px;" size="normal"
+        style="color:#fff;font-weight: 600;max-width: 500px;" size="normal"
         @click.stop="show = false"
       >
         {{ $t('cancel') }}
@@ -446,56 +456,19 @@ onMounted(() => {
     z-index: 1;
   }
 
-  &.part1 {
-    padding: 42.28px 0px 19.72px 32.87px;
-    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
-  }
-
-  &.part2 {
-    padding: 50px 24px 21px 16px;
-    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
-  }
-
   &.part3 {
-    padding: 46px calc(15% * 100 / 282) 24px calc(15% * 100 / 282);
-    border-radius: 12px;
+    padding: 46px calc(15% * 100 / 282) 20px calc(15% * 100 / 282);
+    border-radius: 16px;
     border: 0 none;
     border-radius: 12px;
     color: #fff;
-    background: (linear-gradient(180deg, rgba(9, 96, 255, 0.00) 0%, rgba(9, 96, 255, 0.32) 100%));
-  }
-
-  &.part31 {
-    padding: 48px calc(15% * 100 / 282) 16px calc(15% * 100 / 282);
-    background: #141414;
-    border-radius: 12px;
-    border: 0 none;
-  }
-
-  &.part4 {
-    padding: 42px 20px 21px 20px;
-    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
-  }
-
-  &.part5 {
-    padding: 42px 20px 21px 20px;
-    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
-  }
-
-  &.part6 {
-    padding: 42px 20px 21px 20px;
-    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
-  }
-
-  &.part7 {
-    padding: 42px 20px 21px 20px;
-    background: linear-gradient(180deg, #000000 0%, #2C2D14 108.22%);
-  }
-
-  &.part8 {
-    padding: calc(46% * 100 / 375) calc(31% * 100 / 375) calc(38% * 100 / 375) calc(31% * 100 / 375);
-    background: linear-gradient(180.17deg, #000000 0.15%, #00221D 67.2%);
-    border: 1px solid #09FE0233
+    border: 0.5px solid rgba(69, 76, 86, 0.74);
+    background: #151516;
+    .list{
+      border-radius: 12px;
+      border: 0.5px solid #383E45;
+      background: rgba(0, 0, 0, 0.20);
+    }
   }
 }
 
@@ -548,10 +521,6 @@ onMounted(() => {
     }
   }
 
-  .t1 {
-    // margin-top: calc(100% * 1.872 - 190px);
-  }
-
   .box-border {
     /* border: 1px solid #22DEAC; */
     position: relative;
@@ -584,72 +553,10 @@ onMounted(() => {
     }
   }
 
-  .count-down-box {
-    border: 1px solid #22DEAC;
-    position: relative;
-    padding: 30px 12px 20px;
-
-    img {
-      position: absolute;
-
-      &.t_l {
-        top: 0;
-        left: 0;
-      }
-
-      &.t_r {
-        top: 0;
-        right: 0;
-      }
-
-      &.b_l {
-        bottom: 0;
-        left: 0;
-      }
-
-      &.b_r {
-        bottom: 0;
-        right: 0;
-      }
-    }
-  }
-
-  .t2 {
-    background-image: url('../assets/images/v2/t2.svg');
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    background-position: bottom center;
-    color: #000515;
-    padding: 8px 0 15px;
-    text-align: center;
-  }
-
-  .t3 {
-    background-image: url('../assets/images/v2/t3.svg');
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    background-position: bottom center;
-    color: #000515;
-    padding: 16px 0 9px;
-    text-align: center;
-  }
-
-  .bg-rank-1 {
-    margin-top: -20px;
-    text-align: center;
-    width: 100%;
-    background-image: url('../assets/images/v2/b1.svg');
-    background-size: 100% auto;
-    background-repeat: no-repeat;
-    background-position: top center;
-    padding: 55px 11px 10px;
-  }
-
   .rank-list {
     border-collapse: collapse;
     font-weight: 400;
     border: none;
-    /* border-color: #22DEAC; */
 
     th,
     td {
@@ -657,7 +564,7 @@ onMounted(() => {
       padding-left: 0;
       margin: 0;
       border: none;
-      text-align: center;
+      text-align: left;
 
       &:first-child {
         text-align: left;
@@ -667,16 +574,18 @@ onMounted(() => {
 
       &:last-child {
         text-align: right;
+        width: calc(90% / 305 * 100);
         padding-right: calc(20% / 305 * 100);
       }
     }
 
     th {
-      color: #5D96FF;
       font-weight: 400;
       font-size: 12px;
       background-color: transparent;
       height: 30px;
+      color: #828E9D;
+      padding-top: 20px;
     }
 
     td {
@@ -717,8 +626,8 @@ onMounted(() => {
           td {
             background: none;
             .index {
-              background-color: #0A61FF;
-              color: #fff;
+              background-color: #F49308;
+              color: #000;
               font-family: 'Anton', sans-serif;
             }
           }
@@ -728,8 +637,8 @@ onMounted(() => {
           td {
             background: rgba(255, 255, 255, 0.02);
             .index {
-              background-color: #0A61FF;
-              color: #fff;
+              background-color: #F49308;
+              color: #000;
               font-family: Anton;
             }
           }
@@ -738,8 +647,8 @@ onMounted(() => {
         &:nth-child(1) {
           td {
             .index {
-              background-color: #EACD71;
-              color: #fff;
+              background-color: #F49308;
+              color: #000;
             }
           }
         }
@@ -747,8 +656,8 @@ onMounted(() => {
         &:nth-child(2) {
           td {
             .index {
-              background-color: #959CA7;
-              color: #fff;
+              background-color: #F49308;
+              color: #000;
             }
           }
         }
@@ -756,8 +665,8 @@ onMounted(() => {
         &:nth-child(3) {
           td {
             .index {
-              background-color: #DF6418;
-              color: #fff;
+              background-color: #F49308;
+              color: #000;
             }
           }
         }

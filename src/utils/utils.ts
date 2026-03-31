@@ -233,9 +233,9 @@ export function setLanguage(lang: string): void {
     dayjs.locale(newLang)
     i18n.global.locale.value = newLang
     if (newLang === 'zh-cn')
-      document.title = 'AVE 团队交易赛 - 组队开战 · 一战封神'
+      document.title = 'AVE X $元宇宙狗 - 交易冲榜赛'
     else
-      document.title = 'AVE Team Trading Competition – Team Up & Dominate the Leaderboard'
+      document.title = 'AVE X $MetaDoge - Trading Competition'
   }
 }
 

@@ -119,7 +119,7 @@ export function getRank2(): Promise<{
 }> {
   return request({
     method: 'get',
-    url: '/campaign/v1/ranking/team_trade',
+    url: '/campaign/v1/ranking/dog_rank',
   })
 }
 
