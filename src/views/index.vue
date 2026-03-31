@@ -73,11 +73,13 @@ const isShowJoinBtn = true
 // let isShowJoinBtn = !(/iPhone|iPad|iPod|iOS/i.test(userAgent) && (/Ave\.ai/i.test(userAgent)) )
 
 function _join() {
-  if (window?.main?.openHomeRankingPage) {
-    window?.main?.openHomeRankingPage()
+  if (window?.main?.openMarket) {
+    window?.main?.openMarket('0x9012f779bf967355435bd2b29b0fb0e3235a7777','bsc')
     return
   }
-  callIos('routeTo', 'native://https://pro.ave.ai/token/0x9012f779bf967355435bd2b29b0fb0e3235a7777-bsc')
+  callIos('openWebKline', {
+    token:'0x9012f779bf967355435bd2b29b0fb0e3235a7777', chain:'bsc', symbol:'元宇宙狗'
+  })
   const userAgent = window.navigator.userAgent
   // 如果是 pc
   const isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
