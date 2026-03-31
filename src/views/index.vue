@@ -25,19 +25,21 @@ function shareMsg() {
   const text = locale.value === 'zh-cn'
     ? `
 [ 活动名称 ]
-AVE 团队交易赛 - 组队开战 · 一战封神
+AVE X $元宇宙狗 交易冲榜赛
 
 [ 活动时间 ]
-2026年3月27日 16:00 - 4月6日 23:59（UTC+8）
+2026年4月1日 20:00 - 4月6日 23:59（UTC+8）
 
 [ 活动内容 ]
-每位群主作为队长，通过队长的ave平台返佣链接邀请好友并组建战队
-每个团队成员需达到9名有效用户（即包括队长在内累计10人）方可参赛
-所有参赛队员需是通过本队队长的一级邀请链接注册，并由队长统一提交自己及所有队员AVE Bot账户下的Evm地址后进行交易，交易量才会被统计（队长通过活动页面的报名表格提交信息，否则将影响战队排名）
-官方审核通过后即报名成功，完成交易后即可登上排行榜。团队总交易量将作为唯一排名依据，活动期间内[2026年3月27日 16:00 - 4月6日 23:59（UTC+8）]全部交易量全部计入统计，交易进行可先于报名成功时间
+阶梯交易赛
+用户在活动期间内交易$元宇宙狗，累计达到对应的交易量门槛可获得3,000 U 空投瓜分资格
+交易排行榜
+用户在活动期间内交易$元宇宙狗，交易量前100名的用户可获得交易排行榜奖励，按照累计交易量实时排名，可获得价值7,000 U 空投瓜分资格
+
+活动链接：
 
 [活动链接]
-https://team.aveai.trade/?lang=cn
+https://dog.aveai.trade/?lang=cn
   `
     : `
 [ Event Name ]
@@ -55,7 +57,7 @@ The captain must submit the information via the event registration form on the e
 During the event period (March 27, 2026, 16:00 – April 6, 2026, 23:59 UTC+8), all trading volume will be counted. Trading completed before registration approval will still be included in the total trading volume.
 
 Event Link
-https://team.aveai.trade/?lang=en
+https://dog.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
     showToast({
@@ -190,11 +192,11 @@ onMounted(() => {
         <img
           v-if="locale === 'zh-cn'"
           style="width: 100%;height: auto;"
-          src="../assets/images/v8/t1-cn.svg"
+          src="../assets/images/v8/t1-cn.png"
           alt=""
           srcset=""
         >
-        <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.svg" alt="" srcset="">
+        <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.png" alt="" srcset="">
         <div class="absolute bottom-280px right-15px w-full">
           <div class="w-40px h-40px flex float-right items-center justify-center rounded-50% cursor-pointer" @click="show = true">
             <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
@@ -322,11 +324,11 @@ onMounted(() => {
       <img
         v-if="locale === 'zh-cn'"
         style="width: 100%;height: auto;"
-        src="../assets/images/v8/t5-cn.svg"
+        src="../assets/images/v8/t5-cn.png"
         alt=""
         srcset=""
       >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t5-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t5-en.png" alt="" srcset="">
     </div>
     <!-- 联系我们 -->
     <div
@@ -336,11 +338,11 @@ onMounted(() => {
       <img
         v-if="locale === 'zh-cn'"
         style="width: 100%;height: auto;"
-        src="../assets/images/v8/t8-cn.svg"
+        src="../assets/images/v8/t8-cn.png"
         alt=""
         srcset=""
       >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.svg" alt="" srcset="">
+      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.png" alt="" srcset="">
       <div
         style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 35px;left: 30px; display: flex; gap: calc(14.5% * 100 / 90.5);"
         class="flex flex-col"
