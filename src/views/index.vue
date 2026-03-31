@@ -186,7 +186,7 @@ onMounted(() => {
       >
       <img v-else class="w-100%" src="../assets/images/v8/top-en.jpg" alt="" srcset="" style="z-index: 998;">
       <div
-        class="pl-20px pr-20px mt-0px"
+        class="pl-20px pr-20px mt-0px relative"
         style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
       >
         <img
@@ -197,7 +197,7 @@ onMounted(() => {
           srcset=""
         >
         <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.png" alt="" srcset="">
-        <div class="absolute bottom-280px right-15px w-full">
+        <div class="absolute top-[-50px] right-15px w-full">
           <div class="w-40px h-40px flex float-right items-center justify-center rounded-50% cursor-pointer" @click="show = true">
             <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
             <img src="../assets/images/v8/share.png" alt="" class="inline-block">
