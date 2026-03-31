@@ -110,11 +110,11 @@ function openApp() {
   }
   const lib = new CallApp(option)
   lib.open({
-    path: 'link.ave.ai/app',
-    // param: {
-    //   token:'0x953783617a71a888f8b04f397f2c9e1a7c37af7e',
-    //   chain:'bsc'
-    // }
+    path: 'link.ave.ai/kline',
+    param: {
+      token:'0x9012f779bf967355435bd2b29b0fb0e3235a7777',
+      chain:'bsc'
+    }
   })
 }
 
