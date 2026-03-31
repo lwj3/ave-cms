@@ -576,7 +576,7 @@ onMounted(() => {
 
       &:last-child {
         text-align: right;
-        width: calc(90% / 305 * 100);
+        // width: calc(90% / 305 * 100);
         padding-right: calc(20% / 305 * 100);
       }
     }
