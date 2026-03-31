@@ -77,12 +77,12 @@ function _join() {
     window?.main?.openHomeRankingPage()
     return
   }
-  callIos('routeTo', 'native://https://forms.gle/VubZjKNEBSH4droB9')
+  callIos('routeTo', 'native://https://pro.ave.ai/token/0x9012f779bf967355435bd2b29b0fb0e3235a7777-bsc')
   const userAgent = window.navigator.userAgent
   // 如果是 pc
   const isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
   if (!isMobile) {
-    window.open('https://forms.gle/VubZjKNEBSH4droB9')
+    window.open('https://pro.ave.ai/token/0x9012f779bf967355435bd2b29b0fb0e3235a7777-bsc')
     return
   }
   if (!(/Ave\.ai/i.test(userAgent)))
@@ -93,7 +93,7 @@ function openApp() {
   // 如果是 ios
   const isIos = /iPhone|iPad|iPod|iOS/i.test(userAgent)
   if (isIos)
-    window.open('https://forms.gle/VubZjKNEBSH4droB9')
+    window.open('https://pro.ave.ai/token/0x9012f779bf967355435bd2b29b0fb0e3235a7777-bsc')
   // location.href="ave://link.ave.ai/kline?token=0x8773af45b12e8125ed86ffa07cdc875824815989&chain=bsc"
   const option = {
     scheme: {
