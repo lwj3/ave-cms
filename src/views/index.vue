@@ -398,6 +398,15 @@ onMounted(() => {
       <img v-else src="../assets/images/v8/footer-en.svg" alt="" style="width: 100%;height: auto;">
     </div>
   </div>
+  <div class="footer-box2">
+    <div class="flex justify-end px-20px">
+      <div class="w-40px h-40px flex items-center justify-center rounded-50% cursor-pointer" @click="show=true" >
+        <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
+        <img src="../assets/images/v8/share.png" alt="" class="inline-block">
+      </div>
+    </div>
+    <div class="h-72px"></div>
+  </div>
   <!-- 立即报名 -->
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
