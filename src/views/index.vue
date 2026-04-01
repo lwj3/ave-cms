@@ -77,9 +77,7 @@ function _join() {
     window?.main?.openMarket('0x9012f779bf967355435bd2b29b0fb0e3235a7777', 'bsc')
     return
   }
-  callIos('openWebKline', {
-    token: '0x9012f779bf967355435bd2b29b0fb0e3235a7777', chain: 'bsc', symbol: '元宇宙狗'
-  })
+  callIos('openWebKline',['0x9012f779bf967355435bd2b29b0fb0e3235a7777','bsc','元宇宙狗'])
   const userAgent = window.navigator.userAgent
   // 如果是 pc
   const isMobile = /mobile|phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone/i.test(userAgent)
