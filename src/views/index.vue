@@ -193,12 +193,6 @@ onMounted(() => {
           srcset=""
         >
         <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.png" alt="" srcset="">
-        <div class="absolute top-[-50px] right-15px w-full">
-          <div class="w-40px h-40px flex float-right items-center justify-center rounded-50% cursor-pointer" @click="show = true">
-            <!-- <van-icon name="share-o" class="inline-block"></van-icon> -->
-            <img src="../assets/images/v8/share.png" alt="" class="inline-block">
-          </div>
-        </div>
       </div>
       <div
         class="pl-20px pr-20px mt-30px"
@@ -742,5 +736,20 @@ img {
   transform-origin: center center;
   /* 以每秒 1 度的速度顺时针旋转 */
   animation: rotateBox 1s linear infinite;
+}
+.footer-box2 {
+  /* margin: 0 auto;
+  background: #000; */
+  position: fixed;
+  z-index: 1;
+  /* padding: 20px 20px; */
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 500px;
+  --van-button-default-font-size: 24px;
+  --van-button-large-height: 46px;
 }
 </style>
