@@ -33,10 +33,10 @@ rm -rf $PROJECT;
 mv $PROJECT-dist $PROJECT;
 cd $PROJECT;
 git init;
-echo 'team.aveai.trade' > CNAME;
+echo 'metadoge.aveai.trade' > CNAME;
 git add -A;
 git commit -m 'deploy';
-git push -f https://$GITHUB_ACCESS_TOKEN2@github.com/teamave/teamave.github.io.git master:main;
+git push -f https://$GITHUB_ACCESS_TOKEN2@github.com/metadogeave/metadogeave.github.io.git master:main;
 
 
 ENDSSH

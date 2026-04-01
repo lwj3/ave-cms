@@ -39,7 +39,7 @@ AVE X $元宇宙狗 交易冲榜赛
 活动链接：
 
 [活动链接]
-https://dog.aveai.trade/?lang=cn
+https://metadoge.aveai.trade/?lang=cn
   `
     : `
 [ Event Name ]
@@ -53,7 +53,7 @@ April 1, 2026, 20:00 – April 6, 2026, 23:59 (UTC+8)
 During the event period, users who trade $MetaverseDog and reach the required cumulative trading volume thresholds will qualify to share a 3,000 USDT airdrop pool.
 2.Trading Leaderboard
 During the event period, the Top 100 users by cumulative trading volume will be eligible to share a 7,000 USDT airdrop pool. Rankings will be updated in real time based on total trading volume.
-https://dog.aveai.trade/?lang=en
+https://metadoge.aveai.trade/?lang=en
   `
   clipboardWrite(text).then(() => {
     showToast({
