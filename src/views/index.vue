@@ -175,79 +175,39 @@ onMounted(() => {
         style="z-index: 998;"
       >
       <img v-else class="w-100%" src="../assets/images/v8/top-en.jpg" alt="" srcset="" style="z-index: 998;">
-      <div
-        class="pl-20px pr-20px mt-0px relative"
-        style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
-      >
-        <img
-          v-if="locale === 'zh-cn'"
-          style="width: 100%;height: auto;"
-          src="../assets/images/v8/t1-cn.png"
-          alt=""
-          srcset=""
-        >
-        <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-en.png" alt="" srcset="">
-      </div>
-      <div
-        class="pl-20px pr-20px mt-30px"
-        style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
-      >
-        <img
-          v-if="locale === 'zh-cn'"
-          style="width: 100%;height: auto;"
-          src="../assets/images/v8/t1-1-cn.svg"
-          alt=""
-          srcset=""
-        >
-        <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t1-1-en.svg" alt="" srcset="">
-      </div>
     </div>
     <!-- 活动规则 -->
     <div
-      class="mt-30px pl-20px pr-20px relative"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;"
+      class="card m-20px"
+      style="padding-left: calc(15% / 375 * 100);padding-right: calc(15% / 375 * 100);"
     >
-      <img
-        v-if="locale === 'zh-cn'"
-        style="width: 100%;height: auto;"
-        src="../assets/images/v8/t2-1-cn.svg"
-        alt=""
-        srcset=""
-      >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-1-en.svg" alt="" srcset="">
-    </div>
-    <!-- 奖励分配 -->
-    <div
-      class="mt-30px pl-20px pr-20px relative"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);overflow: hidden;"
-    >
-      <img
-        v-if="locale === 'zh-cn'"
-        style="width: 100%;height: auto;" src="../assets/images/v8/t2-cn.svg" alt=""
-        srcset=""
-      >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t2-en.svg" alt="" srcset="">
+      <div class="color-[--third-color] text-14px mb-20px">总奖池</div>
+      <div class="color-[--primary-color] text-[24px] font-600">
+        10000 USDT
+      </div>
+      <span class="text-[--third-color] text-[12px]">等值代币</span>
     </div>
 
     <div
-      class="mt-30px pl-20px pr-20px"
-      style="padding-left: calc(20% / 375 * 100);
-      padding-right: calc(20% / 375 * 100);"
+      class="card m-20px"
+      style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
     >
-      <div class="w-part part3" :class="!isMobile ? 'pt-61.33px!' : ''">
-        <div class="t lh-none w-100% ml-20px mt-25px">
-          <img
-            v-if="locale === 'zh-cn'"
-            src="../assets/images/v8/t3-cn.svg"
-            alt=""
-            srcset=""
-          >
-          <img
-            v-else
-            src="../assets/images/v8/t3-en.svg"
-            alt=""
-            srcset=""
-          >
+      <div class="color-[--third-color] text-14px flex justify-between items-center">
+        <span class="mb-20px">阶梯交易赛</span>
+        <div class="color-[--primary-color] border-1 border-color-[--primary-color] py-4px px-10px rounded-6px">瓜分200U</div>
+      </div>
+      <div class="color-[--main-color] text-[14px]">
+        这是阶梯交易内容从接口获取，支持富文本
+      </div>
+    </div>
+    <div
+      class="card m-20px"
+      style="padding-left: calc(15% / 375 * 100);
+      padding-right: calc(15% / 375 * 100);"
+    >
+      <div class="rank">
+        <div class="color-[--third-color] mb-20px text-14px flex justify-between items-center">
+          <span>阶梯交易赛</span>
         </div>
         <div class="flex item s-center justify-between lh-none list">
           <template v-if="rankList?.results?.length > 0">
@@ -300,33 +260,12 @@ onMounted(() => {
         </div>
       </div>
     </div>
-    <!-- 排名规则 -->
-    <div
-      class="mt-30px pl-20px pr-20px"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
-    >
-      <img
-        v-if="locale === 'zh-cn'"
-        style="width: 100%;height: auto;"
-        src="../assets/images/v8/t5-cn.png"
-        alt=""
-        srcset=""
-      >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t5-en.png" alt="" srcset="">
-    </div>
     <!-- 联系我们 -->
     <div
-      class="mt-30px pl-20px pr-20px relative"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+      class="card m-20px relative"
+      style="padding-left: calc(15% / 375 * 100);padding-right: calc(15% / 375 * 100);"
     >
-      <img
-        v-if="locale === 'zh-cn'"
-        style="width: 100%;height: auto;"
-        src="../assets/images/v8/t8-cn.png"
-        alt=""
-        srcset=""
-      >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t8-en.png" alt="" srcset="">
+      <div class="color-[--third-color] text-14px">联系我们</div>
       <div
         style="position: absolute;width: 100%;height: calc(90.5% * 100 / 154.5);padding: 0 calc(41% / 375 * 100) 0 calc(40% / 375 * 100); bottom: 35px;left: 30px; display: flex; gap: calc(14.5% * 100 / 90.5);"
         class="flex flex-col"
@@ -362,19 +301,17 @@ onMounted(() => {
         </div>
       </div>
     </div>
-    <!-- 注意事项 -->
+
     <div
-      class="mt-30px pl-20px pr-20px"
-      style="padding-left: calc(20% / 375 * 100);padding-right: calc(20% / 375 * 100);"
+      class="card m-20px"
+      style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
     >
-      <img
-        v-if="locale === 'zh-cn'"
-        style="width: 100%;height: auto;"
-        src="../assets/images/v8/t7-cn.svg"
-        alt=""
-        srcset=""
-      >
-      <img v-else style="width: 100%;height: auto;" src="../assets/images/v8/t7-en.svg" alt="" srcset="">
+      <div class="color-[--third-color] text-14px flex justify-between items-center">
+        <span class="mb-20px">注意事项</span>
+      </div>
+      <div class="color-[--main-color] text-[14px]">
+        这是阶梯交易内容从接口获取，支持富文本
+      </div>
     </div>
 
     <div
@@ -438,32 +375,29 @@ onMounted(() => {
   </van-popup>
 </template>
 
+<style lang="scss">
+/* 注意：CSS 变量需定义在非 scoped 样式中，否则 :root 会被编译为 :root[data-v-xxx] 而失效 */
+:root {
+  --primary-color: #F49308;
+  --card-bg: #111;
+  --border-color: #383e46;
+  --third-color: #818e9d;
+  --main-color: #FFFFFF;
+}
+</style>
+
 <style scoped lang="scss">
-.w-part {
-  position: relative;
+.card{
+  background: #111;
+  padding: 20px;
   border-radius: 12px;
-  border: 2px solid rgba(71, 76, 37, 1);
-
-  .t {
-    position: absolute;
-    left: -1px;
-    top: -12px;
-    z-index: 1;
-  }
-
-  &.part3 {
-    padding: 46px calc(15% * 100 / 282) 20px calc(15% * 100 / 282);
-    border-radius: 16px;
-    border: 0 none;
+  border:1px solid var(--border-color);
+}
+.rank {
+  .list{
     border-radius: 12px;
-    color: #fff;
-    border: 0.5px solid rgba(69, 76, 86, 0.74);
-    background: #151516;
-    .list{
-      border-radius: 12px;
-      border: 0.5px solid #383E45;
-      background: rgba(0, 0, 0, 0.20);
-    }
+    border: 0.5px solid #383E45;
+    background: rgba(0, 0, 0, 0.20);
   }
 }
 
