@@ -179,14 +179,17 @@ function formatTime(s?: string) {
 interface ModuleI18n {
   title?: string
   content_html?: string
+  // 仅 type=rich 使用：badge（例如“瓜分 200U”）按语言独立存储
+  badge?: string
 }
 interface ModuleItem {
   id: string
   type: 'rich' | 'ranking' | 'contact'
-  badge?: string
   links?: Record<string, string>
   // 仅 type=ranking 使用：实时排行接口地址（直接 URL，无需 method/headers）
   api_url?: string
+  // 仅 type=ranking 使用：最大显示条数（0 / 未设置 = 不限制）
+  max_count?: number
   i18n: Record<string, ModuleI18n>
   // 仅前端辅助：将 links/badge JSON 编辑中间态以文本保存
   _linksText?: string
@@ -199,6 +202,7 @@ type Locale = typeof LOCALES[number]
 const theme = reactive({
   primary: '#F49308',
   bg: '#111111',
+  cardBg: '#111111',
   thirdColor: '#818e9d',
   borderColor: '#383e46',
   mainColor: '#FFFFFF',
@@ -228,7 +232,7 @@ const saving = ref(false)
 function makeEmptyI18n(): Record<string, ModuleI18n> {
   const o: Record<string, ModuleI18n> = {}
   for (const l of LOCALES)
-    o[l] = { title: '', content_html: '' }
+    o[l] = { title: '', content_html: '', badge: '' }
   return o
 }
 
@@ -237,15 +241,27 @@ function normalizeModule(raw: any): ModuleItem {
   if (raw && raw.i18n) {
     for (const l of LOCALES) {
       const cur = raw.i18n[l] || {}
-      i18n[l] = { title: cur.title || '', content_html: cur.content_html || '' }
+      i18n[l] = {
+        title: cur.title || '',
+        content_html: cur.content_html || '',
+        badge: cur.badge || '',
+      }
     }
+  }
+  // 老数据兼容：顶层 raw.badge 存在，但 i18n 各语言都没填则回填到 zh-cn
+  if (raw?.badge) {
+    const hasAnyBadge = LOCALES.some(l => i18n[l]?.badge)
+    if (!hasAnyBadge)
+      i18n['zh-cn'].badge = String(raw.badge)
   }
   return {
     id: raw?.id || `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
     type: (raw?.type as ModuleItem['type']) || 'rich',
-    badge: raw?.badge || '',
     links: raw?.links || undefined,
     api_url: raw?.api_url || '',
+    max_count: Number.isFinite(Number(raw?.max_count)) && Number(raw?.max_count) > 0
+      ? Number(raw.max_count)
+      : 0,
     i18n,
     _linksText: raw?.links ? JSON.stringify(raw.links, null, 2) : '',
   }
@@ -276,6 +292,7 @@ function resetForm() {
   Object.assign(theme, {
     primary: '#F49308',
     bg: '#111111',
+    cardBg: '#111111',
     thirdColor: '#818e9d',
     borderColor: '#383e46',
     mainColor: '#FFFFFF',
@@ -295,6 +312,8 @@ function applyConfig(cfg: ActivityConfig) {
     theme.primary = t.primary
   if (t.bg)
     theme.bg = t.bg
+  // cardBg 未配置时回落到 bg，保证老数据不出空卡片
+  theme.cardBg = t.cardBg || t.bg || theme.cardBg
   if (t.thirdColor)
     theme.thirdColor = t.thirdColor
   if (t.borderColor)
@@ -407,12 +426,18 @@ function buildConfig(): ActivityConfig {
     const item: any = { id: m.id, type: m.type, i18n: {} }
     for (const l of LOCALES) {
       const cur = m.i18n[l] || {}
-      item.i18n[l] = { title: cur.title || '', content_html: cur.content_html || '' }
+      const node: any = { title: cur.title || '', content_html: cur.content_html || '' }
+      if (m.type === 'rich' && cur.badge)
+        node.badge = cur.badge
+      item.i18n[l] = node
     }
-    if (m.type === 'rich' && m.badge)
-      item.badge = m.badge
     if (m.type === 'ranking' && m.api_url)
       item.api_url = String(m.api_url).trim()
+    if (m.type === 'ranking') {
+      const n = Number(m.max_count)
+      if (Number.isFinite(n) && n > 0)
+        item.max_count = Math.floor(n)
+    }
     if (m.type === 'contact') {
       try {
         item.links = JSON.parse(m._linksText || '{}')
@@ -471,6 +496,7 @@ function pickI18n(map: Record<string, string> | undefined, l: Locale): string {
 const previewVars = computed<Record<string, string>>(() => ({
   '--p-primary': theme.primary || '#F49308',
   '--p-bg': theme.bg || '#111111',
+  '--p-card-bg': theme.cardBg || theme.bg || '#111111',
   '--p-third': theme.thirdColor || '#818e9d',
   '--p-border': theme.borderColor || '#383e46',
   '--p-main': theme.mainColor || '#FFFFFF',
@@ -488,8 +514,8 @@ const previewShareText = computed(() => {
 })
 const previewModules = computed(() => modules.value.map((m) => {
   const l = previewLocale.value
-  const cur = m.i18n[l] || { title: '', content_html: '' }
-  const fb = m.i18n['zh-cn'] || { title: '', content_html: '' }
+  const cur: ModuleI18n = m.i18n[l] || { title: '', content_html: '', badge: '' }
+  const fb: ModuleI18n = m.i18n['zh-cn'] || { title: '', content_html: '', badge: '' }
   let parsedLinks: Record<string, string> | undefined
   if (m.type === 'contact') {
     try {
@@ -502,8 +528,10 @@ const previewModules = computed(() => modules.value.map((m) => {
   return {
     id: m.id,
     type: m.type,
-    badge: m.badge || '',
+    badge: cur.badge || fb.badge || '',
     links: parsedLinks,
+    api_url: m.api_url || '',
+    max_count: m.max_count || 0,
     title: cur.title || fb.title || '',
     content_html: cur.content_html || fb.content_html || '',
   }
@@ -610,6 +638,13 @@ onMounted(async () => {
                 <div class="color-row">
                   <input v-model="theme.bg" type="color">
                   <input v-model="theme.bg" class="ipt">
+                </div>
+              </label>
+              <label class="field-color">
+                <span class="field-name">卡片背景</span>
+                <div class="color-row">
+                  <input v-model="theme.cardBg" type="color">
+                  <input v-model="theme.cardBg" class="ipt">
                 </div>
               </label>
               <label class="field-color">
@@ -723,8 +758,8 @@ onMounted(async () => {
               </label>
 
               <template v-if="m.type === 'rich'">
-                <label>badge（瓜分xxx U）
-                  <input v-model="m.badge" class="ipt">
+                <label>badge（瓜分xxx U，{{ activeLocale }}）
+                  <input v-model="m.i18n[activeLocale].badge" class="ipt">
                 </label>
                 <label>content（{{ activeLocale }}，HTML/富文本）
                   <textarea v-model="m.i18n[activeLocale].content_html" rows="6" class="ipt"></textarea>
@@ -749,7 +784,14 @@ onMounted(async () => {
                 <label>接口地址（api_url）
                   <input v-model="m.api_url" class="ipt" placeholder="https://example.com/api/ranking">
                 </label>
-                <p class="hint text-12px color-[--third-color]">运行时后端会以 GET 转发该 URL。多个排行模块默认取第一个。</p>
+                <label>最大显示条数（max_count）
+                  <input
+                    v-model.number="m.max_count"
+                    type="number" min="0" step="1"
+                    class="ipt" placeholder="0 表示不限制"
+                  >
+                </label>
+                <p class="hint text-12px color-[--third-color]">只显示接口返回的前 N 条数据；填 0 或不填则不限制。</p>
               </template>
             </div>
           </section>
@@ -785,7 +827,10 @@ onMounted(async () => {
                   <div class="pv-card-title">
                     <span>{{ m.title || '实时排行' }}</span>
                   </div>
-                  <div class="pv-rank-placeholder">[ 排行榜数据运行时加载 ]</div>
+                  <div class="pv-rank-placeholder">
+                    [ 排行榜数据运行时加载 ]
+                    <template v-if="Number(m.max_count) > 0"> · 取前 {{ Number(m.max_count) }} 条</template>
+                  </div>
                 </div>
 
                 <div v-else-if="m.type === 'contact'" class="pv-card">
@@ -860,6 +905,7 @@ onMounted(async () => {
 .admin-page {
   min-height: 100vh;
   color: #e6e6e6;
+  background:#111;
   font-size: 14px;
   width: 100%;
 }
@@ -869,7 +915,7 @@ onMounted(async () => {
   margin: 0 40px;
   padding: 20px;
   position: relative;
-  background: #0f1115;
+  background: #111;
   min-height: 100vh;
   box-sizing: border-box;
 }
@@ -1277,7 +1323,7 @@ input[type=file] {
   padding: 12px 14px;
   border: 1px solid var(--p-border, #383e46);
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--p-card-bg, rgba(255, 255, 255, 0.02));
 }
 
 .pv-card-title {

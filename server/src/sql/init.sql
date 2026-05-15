@@ -6,7 +6,7 @@
 CREATE TABLE IF NOT EXISTS activity_config (
   id          VARCHAR(64) PRIMARY KEY,
   name        VARCHAR(128) NOT NULL DEFAULT '',
-  theme       JSON NULL,   -- { primary, bg, thirdColor, borderColor, mainColor }
+  theme       JSON NULL,   -- { primary, bg, cardBg, thirdColor, borderColor, mainColor }
   site        JSON NULL,   -- { title: { 'zh-cn': '...', 'en': '...' } }
   banner      JSON NULL,   -- { image: { 'zh-cn': '...', 'en': '...' } }
   share       JSON NULL,   -- { text:  { 'zh-cn': '...', 'en': '...' } }
@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS admin_user (
 INSERT INTO activity_config (id, name, theme, site, banner, share, cta, ranking, modules) VALUES (
   'default',
   '默认活动',
-  CAST('{"primary":"#F49308","bg":"#111111","thirdColor":"#818e9d","borderColor":"#383e46","mainColor":"#FFFFFF"}' AS JSON),
+  CAST('{"primary":"#F49308","bg":"#111111","cardBg":"#1a1d23","thirdColor":"#818e9d","borderColor":"#383e46","mainColor":"#FFFFFF"}' AS JSON),
   CAST('{"title":{"zh-cn":"AVE x 元宇宙狗 交易冲榜赛","en":"AVE x MetaverseDog Trading Competition"}}' AS JSON),
   CAST('{"image":{"zh-cn":"/src/assets/images/v8/top-cn.jpg","en":"/src/assets/images/v8/top-en.jpg"}}' AS JSON),
   CAST('{"text":{"zh-cn":"[ 活动名称 ]\\nAVE X {name} 交易冲榜赛\\n\\n[ 活动链接 ]\\n{url}","en":"[ Event Name ]\\nAVE x {name} Trading Competition\\n\\n[ Event Link ]\\n{url}"}}' AS JSON),

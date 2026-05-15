@@ -43,6 +43,7 @@ export interface ActivityConfig {
   theme?: {
     primary?: string
     bg?: string
+    cardBg?: string
     thirdColor?: string
     borderColor?: string
     mainColor?: string

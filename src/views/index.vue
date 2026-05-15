@@ -25,10 +25,13 @@ const moduleList = computed(() => {
   return arr.map((m: any) => {
     const i18n = (m && m.i18n) || {}
     const cur = i18n[lang] || i18n['zh-cn'] || i18n.en || {}
+    const fb = i18n['zh-cn'] || {}
     return {
       ...m,
-      title: cur.title || '',
-      content_html: cur.content_html || '',
+      title: cur.title || fb.title || '',
+      content_html: cur.content_html || fb.content_html || '',
+      // badge 按语言取，并兼容老数据顶层 m.badge
+      badge: cur.badge || fb.badge || m.badge || '',
     }
   })
 })
@@ -203,8 +206,8 @@ watch(locale, (lang) => {
         class="card m-20px"
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
-        <div class="card-title color-[--third-color] text-14px flex justify-between items-center">
-          <span class="mb-20px">{{ m.title }}</span>
+        <div class="card-title mb-20px color-[--third-color] text-14px flex justify-between content-center items-center">
+          <span>{{ m.title }}</span>
           <div
             v-if="m.badge"
             class="color-[--primary-color] border-1 border-color-[--primary-color] py-4px px-10px rounded-6px"
@@ -241,7 +244,7 @@ watch(locale, (lang) => {
                   </thead>
                   <tbody :class="[!isMobile ? 'max-h-640px!' : 'max-h-480px!']">
                     <tr
-                      v-for="(item, index) in (rankList?.results?.slice?.(0) || [])"
+                      v-for="(item, index) in ((rankList?.results || []).slice(0, (Number(m.max_count) > 0 ? Number(m.max_count) : undefined)))"
                       :key="index"
                       :class="[!isMobile ? 'text-17.333px! h-64px!' : 'h-48px! text-13px!']"
                     >
@@ -370,6 +373,10 @@ watch(locale, (lang) => {
 
 .rt-content :deep(p) {
   margin: 0 0 8px;
+}
+.box-border {
+  border: 1px solid var(--border-color, #383e46);
+  border-radius: 12px;
 }
 
 .home-container {

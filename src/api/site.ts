@@ -31,6 +31,7 @@ export interface SiteConfig {
   theme?: {
     primary?: string
     bg?: string
+    cardBg?: string
     thirdColor?: string
     borderColor?: string
     mainColor?: string
@@ -57,12 +58,17 @@ export interface SiteConfig {
 export interface ModuleI18n {
   title?: string
   content_html?: string
+  // 仅 type=rich 使用：badge 会随语言变化
+  badge?: string
 }
 export interface ModuleItem {
   id: string
   type: 'rich' | 'ranking' | 'contact'
-  badge?: string
   links?: Record<string, string>
+  // 仅 type=ranking 使用：实时排行接口地址
+  api_url?: string
+  // 仅 type=ranking 使用：最大显示条数（0 / 未设置 = 不限制）
+  max_count?: number
   i18n?: Record<string, ModuleI18n>
   [k: string]: any
 }

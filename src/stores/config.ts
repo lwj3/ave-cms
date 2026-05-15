@@ -5,6 +5,7 @@ import type { SiteConfig } from '~/api/site'
 const DEFAULT_THEME = {
   primary: '#F49308',
   bg: '#111111',
+  cardBg: '#111111',
   thirdColor: '#818e9d',
   borderColor: '#383e46',
   mainColor: '#FFFFFF',
@@ -14,7 +15,8 @@ function applyThemeVars(theme: SiteConfig['theme']) {
   const root = document.documentElement
   const t = { ...DEFAULT_THEME, ...(theme || {}) }
   root.style.setProperty('--primary-color', t.primary || DEFAULT_THEME.primary)
-  root.style.setProperty('--card-bg', t.bg || DEFAULT_THEME.bg)
+  // 卡片背景：优先 cardBg；未配置时回落到 bg（同页面背景）
+  root.style.setProperty('--card-bg', t.cardBg || t.bg || DEFAULT_THEME.cardBg)
   root.style.setProperty('--bg-color', t.bg || DEFAULT_THEME.bg)
   root.style.setProperty('--third-color', t.thirdColor || DEFAULT_THEME.thirdColor)
   root.style.setProperty('--border-color', t.borderColor || DEFAULT_THEME.borderColor)
