@@ -30,6 +30,48 @@ function applySiteTitle(title?: string) {
     document.title = title
 }
 
+// 将后台配置的 HTML 片段（含 <meta />、<link />、<script /> 等）注入到 <head>
+// 通过 data-injected="site-config-meta" 标记本次注入的节点，便于活动/语言切换时统一清理。
+// 使用 DOMParser 在 <head> 上下文中解析，避免 template 解析 meta/link 时的边界差异。
+function applyMetaHtml(html?: string) {
+  if (typeof document === 'undefined')
+    return
+  // 清理上一次注入
+  const olds = document.head.querySelectorAll('[data-injected="site-config-meta"]')
+  olds.forEach(n => n.parentNode?.removeChild(n))
+  const raw = (html || '').trim()
+  if (!raw) {
+    console.log('[siteConfig] meta.html 为空，跳过注入')
+    return
+  }
+  try {
+    const doc = new DOMParser().parseFromString(
+      `<!doctype html><html><head>${raw}</head><body></body></html>`,
+      'text/html',
+    )
+    const nodes = Array.from(doc.head.children)
+    if (!nodes.length) {
+      console.warn('[siteConfig] meta.html 解析后无元素，原文：', raw)
+      return
+    }
+    nodes.forEach((src) => {
+      // 重新创建元素插入当前 document（跨 document 直接 appendChild 也可，但克隆更安全）
+      const el = document.createElement(src.tagName)
+      // 复制属性
+      Array.from(src.attributes).forEach(a => el.setAttribute(a.name, a.value))
+      // 复制内容（如 <title>xxx</title> / <script>...</script>）
+      if (src.innerHTML)
+        el.innerHTML = src.innerHTML
+      el.setAttribute('data-injected', 'site-config-meta')
+      document.head.appendChild(el)
+    })
+    console.log(`[siteConfig] 已注入 ${nodes.length} 个 head 节点`)
+  }
+  catch (e: any) {
+    console.error('[siteConfig] meta.html 注入失败:', e?.message || e)
+  }
+}
+
 // 从当前 URL 中读取活动 id（兼容 hash 路由）
 // 支持 ?activity=xxx 出现在 search 或 hash 后（例如 /#/?activity=xxx）
 export function readActivityFromUrl(): string {
@@ -74,6 +116,7 @@ export const useSiteConfigStore = defineStore('siteConfig', {
         this.config = data || {}
         applyThemeVars(this.config.theme)
         applySiteTitle(this.config.site?.title)
+        applyMetaHtml(this.config.meta?.html)
         this.loaded = true
       }
       catch (e: any) {

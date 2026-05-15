@@ -232,6 +232,9 @@ const banner = reactive<Record<Locale, string>>({ 'zh-cn': '', 'en': '' })
 // CTA
 const cta = reactive({ token: '', chain: '', name: '', fallback: '' })
 
+// 页面 Meta（HTML 片段，会注入到页面 <head>，例如 <meta name="..." content="..." />）
+const metaHtml = ref<string>('')
+
 // 动态模块列表
 const modules = ref<ModuleItem[]>([])
 
@@ -326,6 +329,7 @@ function resetForm() {
     banner[l] = ''
   }
   Object.assign(cta, { token: '', chain: '', name: '', fallback: '' })
+  metaHtml.value = ''
   modules.value = []
 }
 
@@ -354,6 +358,8 @@ function applyConfig(cfg: ActivityConfig) {
   }
 
   Object.assign(cta, { token: '', chain: '', name: '', fallback: '' }, cfg.cta?.join || {})
+
+  metaHtml.value = cfg.meta?.html || ''
 
   const arr = Array.isArray(cfg.modules?.list) ? cfg.modules!.list! : []
   modules.value = arr.map(normalizeModule)
@@ -514,6 +520,7 @@ function buildConfig(): ActivityConfig {
     banner: { image: { ...banner } },
     share: { text: { ...shareText } },
     cta: { join: { ...cta } },
+    meta: { html: metaHtml.value || '' },
     modules: { list: modList },
   }
 }
@@ -780,6 +787,16 @@ onMounted(async () => {
                 <input v-model="cta.fallback" class="ipt">
               </label>
             </div>
+
+            <h3>页面 Meta（HTML）</h3>
+            <p class="hint mb-12px text-12px color-[--third-color]">
+              此处填写的 HTML 片段会注入到页面 <code>&lt;head&gt;</code>，常用于配置 SEO / 分享卡片，例如：
+              <code>&lt;meta name="description" content="..." /&gt;</code>、<code>&lt;meta property="og:image" content="..." /&gt;</code>
+            </p>
+            <textarea
+              v-model="metaHtml" rows="6" class="ipt"
+              placeholder='<meta name="description" content="活动描述" />&#10;<meta property="og:title" content="活动标题" />'
+            />
           </section>
 
           <!-- 模块 -->

@@ -29,8 +29,8 @@ const upload = multer({
   },
 })
 
-// 顶层配置项 = 表中的 7 个独立列
-const CONFIG_COLS = ['theme', 'site', 'banner', 'share', 'cta', 'ranking', 'modules']
+// 顶层配置项 = 表中的 8 个独立列
+const CONFIG_COLS = ['theme', 'site', 'banner', 'share', 'cta', 'meta', 'ranking', 'modules']
 
 // mysql2 JSON 列读出来已经是对象，但保险起见做一次 parse
 function parseJsonCol(v) {

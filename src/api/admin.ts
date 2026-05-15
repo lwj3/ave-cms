@@ -52,6 +52,7 @@ export interface ActivityConfig {
   banner?: { image?: Record<string, string> }
   share?: { text?: Record<string, string> }
   cta?: { join?: { token?: string; chain?: string; name?: string; fallback?: string } }
+  meta?: { html?: string }
   ranking?: { source?: any }
   modules?: { list?: any[] }
   [k: string]: any

@@ -3,7 +3,7 @@ const pool = require('../db')
 
 const router = express.Router()
 
-const CONFIG_COLS = ['theme', 'site', 'banner', 'share', 'cta', 'ranking', 'modules']
+const CONFIG_COLS = ['theme', 'site', 'banner', 'share', 'cta', 'meta', 'ranking', 'modules']
 const LOCALES = ['zh-cn', 'en', 'zh-tw', 'ko', 'vi', 'id', 'fr']
 
 function isI18nNode(v) {

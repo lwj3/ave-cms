@@ -356,8 +356,17 @@ watch(locale, (lang) => {
 
   <div class="footer-box2">
     <div class="flex justify-end px-20px">
-      <div class="w-40px h-40px flex items-center justify-center rounded-50% cursor-pointer" @click="show = true">
-        <img src="../assets/images/v8/share.png" alt="" class="inline-block">
+      <div class="w-40px h-40px flex items-center color-[--primary-color] justify-center rounded-50% cursor-pointer" @click="show = true">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="40" height="40" rx="20" fill="url(#paint0_linear_12932_2600)"/>
+          <path d="M21.1667 10.1254C21.1667 9.45802 21.7267 8.91669 22.4174 8.91669C22.7265 8.91669 23.024 9.02752 23.2539 9.22702L31.2525 16.185C31.7659 16.6319 31.8079 17.396 31.3459 17.8919L31.3004 17.9385L23.2539 24.9397C23.0044 25.1546 22.6816 25.2652 22.3527 25.2485C22.0238 25.2318 21.714 25.089 21.4875 24.8499C21.2821 24.6307 21.1675 24.3418 21.1667 24.0414V21.1667C15.3719 21.645 10.5769 25.6525 8.93888 31.0355C8.53622 29.7118 8.33216 28.3358 8.33338 26.9522C8.33338 19.6139 13.98 13.5927 21.1667 13V10.1254Z" fill="white"/>
+          <defs>
+            <linearGradient id="paint0_linear_12932_2600" x1="-0.969574" y1="15.3676" x2="38.1532" y2="15.3676" gradientUnits="userSpaceOnUse">
+              <stop stop-color="currentColor" />
+              <stop offset="1" stop-color="currentColor" />
+            </linearGradient>
+          </defs>
+        </svg>
       </div>
     </div>
   </div>
@@ -365,10 +374,10 @@ watch(locale, (lang) => {
   <template v-if="isShowJoinBtn">
     <div class="footer-box flex justify-center">
       <van-button
-        color="linear-gradient(90deg, #F49308 -2.42%, #FFAF3D 95.38%)"
+        color="linear-gradient(90deg, var(--primary-color) -2.42%, var(--primary-color) 95.38%)"
         block
         size="large"
-        style="color:#fff;font-weight: 600;max-width: 500px; border-radius: 10px;"
+        style="color:#fff;font-weight: 600;max-width: 500px; border-radius: 8px;"
         @click.stop="_join"
       >
         {{ $t('joinNow') }}

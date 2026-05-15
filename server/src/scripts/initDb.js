@@ -25,6 +25,38 @@ async function ensureSchema() {
   finally {
     conn.release()
   }
+  // 增量迁移：老库 activity_config 缺列时自动补齐（幂等）
+  await ensureColumns()
+}
+
+// 自动补齐 activity_config 缺失的 JSON 列（幂等，每次启动调用）
+// 新增列时只需把列名加进 REQUIRED_COLS，下次启动自动 ALTER。
+async function ensureColumns() {
+  const REQUIRED_COLS = [
+    { name: 'meta', type: 'JSON NULL', after: 'cta' },
+  ]
+  try {
+    const [cols] = await pool.query(
+      `SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'activity_config'`,
+    )
+    const has = new Set(cols.map(r => r.COLUMN_NAME))
+    for (const c of REQUIRED_COLS) {
+      if (has.has(c.name))
+        continue
+      const after = c.after && has.has(c.after) ? ` AFTER \`${c.after}\`` : ''
+      try {
+        await pool.query(`ALTER TABLE activity_config ADD COLUMN \`${c.name}\` ${c.type}${after}`)
+        console.log(`[migrate] activity_config 新增列 ${c.name}`)
+      }
+      catch (e) {
+        console.warn(`[migrate] 新增列 ${c.name} 失败:`, e.message)
+      }
+    }
+  }
+  catch (e) {
+    console.warn('[migrate] 列自检失败:', e.message)
+  }
 }
 
 async function ensureDefaultAdmin() {

@@ -45,6 +45,10 @@ export interface SiteConfig {
   cta?: {
     join?: { token: string; chain: string; name?: string; fallback?: string }
   }
+  meta?: {
+    // 原始 HTML 片段（如 <meta name="description" content="..." />），由后台编辑后注入到页面 <head>
+    html?: string
+  }
   modules?: {
     list?: ModuleItem[]
     [k: string]: any

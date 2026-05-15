@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS activity_config (
   banner      JSON NULL,   -- { image: { 'zh-cn': '...', 'en': '...' } }
   share       JSON NULL,   -- { text:  { 'zh-cn': '...', 'en': '...' } }
   cta         JSON NULL,   -- { join: { token, chain, name, fallback } }
+  meta        JSON NULL,   -- { html: '<meta name="..." content="..." />...' } 注入到页面 <head>
   ranking     JSON NULL,   -- { source: { url, method, params, picker } }
   modules     JSON NULL,   -- { list:  [ { id, type, badge?, links?, i18n: {...} }, ... ] }
   created_at  TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP,
