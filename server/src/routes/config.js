@@ -3,45 +3,69 @@ const pool = require('../db')
 
 const router = express.Router()
 
-function tryParseJSON(value, fallback) {
-  try { return JSON.parse(value) }
-  catch (e) { return fallback }
+const CONFIG_COLS = ['theme', 'site', 'banner', 'share', 'cta', 'ranking', 'modules']
+const LOCALES = ['zh-cn', 'en', 'zh-tw', 'ko', 'vi', 'id', 'fr']
+
+function isI18nNode(v) {
+  if (!v || typeof v !== 'object' || Array.isArray(v))
+    return false
+  const keys = Object.keys(v)
+  if (!keys.length)
+    return false
+  return keys.every(k => LOCALES.includes(k))
 }
 
-function decodeRow(row) {
-  if (row.value_type === 'json')
-    return tryParseJSON(row.value, null)
-  return row.value
+// 递归折叠 i18n 节点：键集合属于 LOCALES 的对象按 lang 取值，缺失回落 zh-cn
+// 数组保留原样（modules.list 的 i18n 由前端运行时按 lang 取）
+function reduceI18n(node, lang) {
+  if (Array.isArray(node))
+    return node
+  if (node && typeof node === 'object') {
+    if (isI18nNode(node))
+      return node[lang] != null ? node[lang] : (node['zh-cn'] != null ? node['zh-cn'] : Object.values(node)[0])
+    const out = {}
+    for (const k of Object.keys(node))
+      out[k] = reduceI18n(node[k], lang)
+    return out
+  }
+  return node
+}
+
+function parseJsonCol(v) {
+  if (v == null)
+    return undefined
+  if (typeof v === 'object')
+    return v
+  try {
+    return JSON.parse(v)
+  }
+  catch (e) {
+    return undefined
+  }
+}
+
+function bt(name) {
+  return `\`${name}\``
 }
 
 // 公开聚合接口：返回当前 lang 下生效的所有配置
-// 合并规则：优先取 locale = lang 的记录，其次回落到 locale = '*'
 router.get('/config', async (req, res) => {
   try {
     const lang = (req.query.lang || 'zh-cn').toString()
     const activity = (req.query.activity || 'default').toString()
+    const cols = CONFIG_COLS.map(bt).join(', ')
     const [rows] = await pool.query(
-      'SELECT cfg_key, locale, value_type, value FROM app_config WHERE activity_id = ? AND locale IN (?, ?)',
-      [activity, '*', lang],
+      `SELECT ${cols} FROM activity_config WHERE id = ? LIMIT 1`,
+      [activity],
     )
-    // 按 key 合并
-    const merged = {}
-    for (const r of rows) {
-      const decoded = decodeRow(r)
-      if (!(r.cfg_key in merged) || r.locale === lang)
-        merged[r.cfg_key] = decoded
-    }
-    // 转成嵌套结构：theme.primary -> theme.primary
+    if (!rows.length)
+      return res.json({ status: 1, data: {} })
     const out = {}
-    Object.keys(merged).forEach((k) => {
-      const parts = k.split('.')
-      let cur = out
-      for (let i = 0; i < parts.length - 1; i++) {
-        cur[parts[i]] = cur[parts[i]] || {}
-        cur = cur[parts[i]]
-      }
-      cur[parts[parts.length - 1]] = merged[k]
-    })
+    for (const c of CONFIG_COLS) {
+      const v = parseJsonCol(rows[0][c])
+      if (v !== undefined)
+        out[c] = reduceI18n(v, lang)
+    }
     res.json({ status: 1, data: out })
   }
   catch (e) {

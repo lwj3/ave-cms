@@ -31,32 +31,51 @@ adminService.interceptors.response.use(
   },
 )
 
-export interface ConfigRow {
-  id?: number
-  activity_id?: string
-  cfg_key: string
-  locale: string
-  value_type: 'text' | 'html' | 'json' | 'image'
-  value: any
-  updated_at?: string
-}
-
 export interface ActivityRow {
   id: string
   name: string
   created_at?: string
+  updated_at?: string
+}
+
+// 完整活动配置（宽表 JSON）
+export interface ActivityConfig {
+  theme?: {
+    primary?: string
+    bg?: string
+    thirdColor?: string
+    borderColor?: string
+    mainColor?: string
+  }
+  site?: { title?: Record<string, string> }
+  banner?: { image?: Record<string, string> }
+  share?: { text?: Record<string, string> }
+  cta?: { join?: { token?: string; chain?: string; name?: string; fallback?: string } }
+  ranking?: { source?: any }
+  modules?: { list?: any[] }
+  [k: string]: any
+}
+
+export interface ActivityConfigPayload {
+  id: string
+  name: string
+  config: ActivityConfig
+  updated_at?: string
 }
 
 export function adminLogin(username: string, password: string): Promise<{ token: string; username: string }> {
   return adminService.post('/api/admin/login', { username, password })
 }
 
-export function getAdminConfig(activity = 'default'): Promise<ConfigRow[]> {
+export function getAdminConfig(activity = 'default'): Promise<ActivityConfigPayload> {
   return adminService.get('/api/admin/config', { params: { activity } })
 }
 
-export function saveAdminConfig(rows: ConfigRow[], activity = 'default'): Promise<{ updated: number }> {
-  return adminService.put('/api/admin/config', rows, { params: { activity } })
+export function saveAdminConfig(
+  payload: { name?: string; config: ActivityConfig },
+  activity = 'default',
+): Promise<{ activity: string; updated: number }> {
+  return adminService.put('/api/admin/config', payload, { params: { activity } })
 }
 
 export function getActivities(): Promise<ActivityRow[]> {

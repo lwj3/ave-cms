@@ -9,7 +9,7 @@ import {
   saveAdminConfig,
   uploadImage,
 } from '~/api/admin'
-import type { ActivityRow, ConfigRow } from '~/api/admin'
+import type { ActivityConfig, ActivityRow } from '~/api/admin'
 import { resolveAssetUrl } from '~/utils/asset'
 
 // ===== 登录态 =====
@@ -83,23 +83,54 @@ function backToList() {
   loadActivities()
 }
 
-async function onCreateActivity() {
-  // eslint-disable-next-line no-alert
-  const id = (prompt('输入新活动 id（字母数字下划线/短横线，唯一）：') || '').trim()
-  if (!id)
+// ===== 新建活动弹窗 =====
+const createDialog = reactive({
+  visible: false,
+  id: '',
+  name: '',
+  copyFrom: 'default',
+  submitting: false,
+})
+
+function openCreateDialog() {
+  createDialog.id = ''
+  createDialog.name = ''
+  createDialog.copyFrom = activities.value.find(a => a.id === 'default') ? 'default' : ''
+  createDialog.visible = true
+}
+
+function closeCreateDialog() {
+  if (createDialog.submitting)
     return
-  // eslint-disable-next-line no-alert
-  const name = (prompt('输入活动名称（可选）：', id) || id).trim()
-  // eslint-disable-next-line no-alert
-  const copyFrom = (prompt('从哪个已有活动复制配置（默认 default，留空则不复制）？', 'default') ?? 'default').trim()
+  createDialog.visible = false
+}
+
+async function confirmCreate() {
+  const id = createDialog.id.trim()
+  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) {
+    showToast({ message: '活动 id 仅允许字母数字下划线/短横线，1~64 字符' })
+    return
+  }
+  if (activities.value.some(a => a.id === id)) {
+    showToast({ message: '活动 id 已存在' })
+    return
+  }
+  const name = (createDialog.name || id).trim()
+  const copyFrom = createDialog.copyFrom.trim()
+  createDialog.submitting = true
   try {
-    await createActivity({ id, name, copyFrom: copyFrom || undefined })
+    // 始终显式传 copyFrom：空字符串表示明确不复制（后端会区分 undefined 与 空字符串）
+    await createActivity({ id, name, copyFrom })
     showToast({ message: '创建成功' })
+    createDialog.visible = false
     await loadActivities()
     await enterEdit(id)
   }
   catch (e: any) {
     showToast({ message: e?.message || '创建失败' })
+  }
+  finally {
+    createDialog.submitting = false
   }
 }
 
@@ -154,6 +185,8 @@ interface ModuleItem {
   type: 'rich' | 'ranking' | 'contact'
   badge?: string
   links?: Record<string, string>
+  // 仅 type=ranking 使用：实时排行接口地址（直接 URL，无需 method/headers）
+  api_url?: string
   i18n: Record<string, ModuleI18n>
   // 仅前端辅助：将 links/badge JSON 编辑中间态以文本保存
   _linksText?: string
@@ -182,9 +215,6 @@ const banner = reactive<Record<Locale, string>>({ 'zh-cn': '', 'en': '' })
 
 // CTA
 const cta = reactive({ token: '', chain: '', name: '', fallback: '' })
-
-// 排行接口
-const rankingSourceText = ref('') // JSON 字符串
 
 // 动态模块列表
 const modules = ref<ModuleItem[]>([])
@@ -215,6 +245,7 @@ function normalizeModule(raw: any): ModuleItem {
     type: (raw?.type as ModuleItem['type']) || 'rich',
     badge: raw?.badge || '',
     links: raw?.links || undefined,
+    api_url: raw?.api_url || '',
     i18n,
     _linksText: raw?.links ? JSON.stringify(raw.links, null, 2) : '',
   }
@@ -228,8 +259,8 @@ async function loadAll() {
   // 重置表单状态，避免上一个活动的数据残留
   resetForm()
   try {
-    const rows = await getAdminConfig(currentActivity.value)
-    applyRows(rows)
+    const payload = await getAdminConfig(currentActivity.value)
+    applyConfig(payload?.config || {})
   }
   catch (e: any) {
     showToast({ message: e?.message || '加载失败' })
@@ -238,17 +269,6 @@ async function loadAll() {
   }
   finally {
     loading.value = false
-  }
-}
-
-function tryParse(v: any) {
-  if (typeof v !== 'string')
-    return v
-  try {
-    return JSON.parse(v)
-  }
-  catch (e) {
-    return v
   }
 }
 
@@ -266,53 +286,42 @@ function resetForm() {
     banner[l] = ''
   }
   Object.assign(cta, { token: '', chain: '', name: '', fallback: '' })
-  rankingSourceText.value = ''
   modules.value = []
 }
 
-function applyRows(rows: ConfigRow[]) {
-  for (const r of rows) {
-    const v = r.value_type === 'json' ? tryParse(r.value) : r.value
-    switch (r.cfg_key) {
-      case 'theme.primary':
-        theme.primary = v
-        break
-      case 'theme.bg':
-        theme.bg = v
-        break
-      case 'theme.thirdColor':
-        theme.thirdColor = v
-        break
-      case 'theme.borderColor':
-        theme.borderColor = v
-        break
-      case 'theme.mainColor':
-        theme.mainColor = v
-        break
-      case 'site.title':
-        if (r.locale === 'zh-cn' || r.locale === 'en')
-          siteTitle[r.locale] = v || ''
-        break
-      case 'share.text':
-        if (r.locale === 'zh-cn' || r.locale === 'en')
-          shareText[r.locale] = v || ''
-        break
-      case 'banner.image':
-        if (r.locale === 'zh-cn' || r.locale === 'en')
-          banner[r.locale] = v
-        break
-      case 'cta.join':
-        Object.assign(cta, v || {})
-        break
-      case 'ranking.source':
-        rankingSourceText.value = JSON.stringify(v || {}, null, 2)
-        break
-      case 'modules.list': {
-        const arr = Array.isArray(v) ? v : []
-        modules.value = arr.map(normalizeModule)
-        break
-      }
-    }
+function applyConfig(cfg: ActivityConfig) {
+  const t = cfg.theme || {}
+  if (t.primary)
+    theme.primary = t.primary
+  if (t.bg)
+    theme.bg = t.bg
+  if (t.thirdColor)
+    theme.thirdColor = t.thirdColor
+  if (t.borderColor)
+    theme.borderColor = t.borderColor
+  if (t.mainColor)
+    theme.mainColor = t.mainColor
+
+  const titles = cfg.site?.title || {}
+  const banners = cfg.banner?.image || {}
+  const shares = cfg.share?.text || {}
+  for (const l of LOCALES) {
+    siteTitle[l] = titles[l] || ''
+    banner[l] = banners[l] || ''
+    shareText[l] = shares[l] || ''
+  }
+
+  Object.assign(cta, { token: '', chain: '', name: '', fallback: '' }, cfg.cta?.join || {})
+
+  const arr = Array.isArray(cfg.modules?.list) ? cfg.modules!.list! : []
+  modules.value = arr.map(normalizeModule)
+
+  // 老数据兼容：若 ranking.source.url 存在但模块未配置 api_url，则回填到第一个 type=ranking 模块
+  const legacyUrl = cfg.ranking?.source?.url
+  if (legacyUrl) {
+    const firstRank = modules.value.find(m => m.type === 'ranking')
+    if (firstRank && !firstRank.api_url)
+      firstRank.api_url = legacyUrl
   }
 }
 
@@ -392,55 +401,18 @@ function moveDown(idx: number) {
 }
 
 // ===== 保存 =====
-function buildPayload(): ConfigRow[] {
-  const list: ConfigRow[] = []
-
-  // theme
-  list.push({ cfg_key: 'theme.primary', locale: '*', value_type: 'text', value: theme.primary })
-  list.push({ cfg_key: 'theme.bg', locale: '*', value_type: 'text', value: theme.bg })
-  list.push({ cfg_key: 'theme.thirdColor', locale: '*', value_type: 'text', value: theme.thirdColor })
-  list.push({ cfg_key: 'theme.borderColor', locale: '*', value_type: 'text', value: theme.borderColor })
-  list.push({ cfg_key: 'theme.mainColor', locale: '*', value_type: 'text', value: theme.mainColor })
-
-  // site title
-  for (const lang of LOCALES)
-    list.push({ cfg_key: 'site.title', locale: lang, value_type: 'text', value: siteTitle[lang] || '' })
-
-  // share text
-  for (const lang of LOCALES)
-    list.push({ cfg_key: 'share.text', locale: lang, value_type: 'text', value: shareText[lang] || '' })
-
-  // banner
-  for (const lang of LOCALES)
-    list.push({ cfg_key: 'banner.image', locale: lang, value_type: 'image', value: banner[lang] || '' })
-
-  // cta
-  list.push({ cfg_key: 'cta.join', locale: '*', value_type: 'json', value: { ...cta } })
-
-  // ranking
-  let rs: any = {}
-  try {
-    rs = JSON.parse(rankingSourceText.value || '{}')
-  }
-  catch (e) {
-    throw new Error('排行接口配置不是合法 JSON')
-  }
-  list.push({ cfg_key: 'ranking.source', locale: '*', value_type: 'json', value: rs })
-
-  // modules.list
-  const arr: any[] = []
+function buildConfig(): ActivityConfig {
+  const modList: any[] = []
   for (const m of modules.value) {
-    const item: any = {
-      id: m.id,
-      type: m.type,
-      i18n: {},
-    }
+    const item: any = { id: m.id, type: m.type, i18n: {} }
     for (const l of LOCALES) {
       const cur = m.i18n[l] || {}
       item.i18n[l] = { title: cur.title || '', content_html: cur.content_html || '' }
     }
     if (m.type === 'rich' && m.badge)
       item.badge = m.badge
+    if (m.type === 'ranking' && m.api_url)
+      item.api_url = String(m.api_url).trim()
     if (m.type === 'contact') {
       try {
         item.links = JSON.parse(m._linksText || '{}')
@@ -449,18 +421,25 @@ function buildPayload(): ConfigRow[] {
         throw new Error(`模块[${m.id}] links 不是合法 JSON`)
       }
     }
-    arr.push(item)
+    modList.push(item)
   }
-  list.push({ cfg_key: 'modules.list', locale: '*', value_type: 'json', value: arr })
-  return list
+
+  return {
+    theme: { ...theme },
+    site: { title: { ...siteTitle } },
+    banner: { image: { ...banner } },
+    share: { text: { ...shareText } },
+    cta: { join: { ...cta } },
+    modules: { list: modList },
+  }
 }
 
 async function doSave() {
   saving.value = true
   try {
-    const payload = buildPayload()
-    const r = await saveAdminConfig(payload, currentActivity.value)
-    showToast({ message: `已保存 ${r.updated} 项（活动：${currentActivity.value}）` })
+    const config = buildConfig()
+    const r = await saveAdminConfig({ config }, currentActivity.value)
+    showToast({ message: `已保存（活动：${r.activity || currentActivity.value}）` })
   }
   catch (e: any) {
     showToast({ message: e?.message || '保存失败' })
@@ -478,11 +457,15 @@ const TYPE_LABELS: Record<ModuleItem['type'], string> = {
 
 // ===== 实时预览（与表单 reactive 双向绑定）=====
 const showPreview = ref(true)
-// 预览面板使用的语言，默认跟随模块编辑语言 activeLocale
+// 预览面板使用的语言，独立于模块编辑语言（点击切换互不干扰）
 const previewLocale = ref<Locale>('zh-cn')
-watch(activeLocale, (l) => {
-  previewLocale.value = l
-})
+
+// 字段级语言回落：当前语言为空则回落到 zh-cn
+function pickI18n(map: Record<string, string> | undefined, l: Locale): string {
+  if (!map)
+    return ''
+  return map[l] || map['zh-cn'] || ''
+}
 
 // 主题变量以 inline 形式注入到预览容器，不污染全局
 const previewVars = computed<Record<string, string>>(() => ({
@@ -493,29 +476,36 @@ const previewVars = computed<Record<string, string>>(() => ({
   '--p-main': theme.mainColor || '#FFFFFF',
 }))
 
-const previewBanner = computed(() => resolveAssetUrl(banner[previewLocale.value] || ''))
-const previewTitle = computed(() => siteTitle[previewLocale.value] || '')
+const previewBanner = computed(() => resolveAssetUrl(pickI18n(banner, previewLocale.value)))
+const previewTitle = computed(() => pickI18n(siteTitle, previewLocale.value))
 const previewShareText = computed(() => {
+  const l = previewLocale.value
   const name = cta.name || ''
-  const url = `${location.origin}${location.pathname}?lang=${previewLocale.value === 'zh-cn' ? 'cn' : 'en'}`
-  return (shareText[previewLocale.value] || '')
+  const url = `${location.origin}${location.pathname}?lang=${l === 'zh-cn' ? 'cn' : 'en'}`
+  return pickI18n(shareText, l)
     .replace(/\{name\}/g, name)
     .replace(/\{url\}/g, url)
 })
 const previewModules = computed(() => modules.value.map((m) => {
-  const cur = m.i18n[previewLocale.value] || m.i18n['zh-cn'] || { title: '', content_html: '' }
+  const l = previewLocale.value
+  const cur = m.i18n[l] || { title: '', content_html: '' }
+  const fb = m.i18n['zh-cn'] || { title: '', content_html: '' }
   let parsedLinks: Record<string, string> | undefined
   if (m.type === 'contact') {
-    try { parsedLinks = JSON.parse(m._linksText || '{}') }
-    catch (e) { parsedLinks = m.links }
+    try {
+      parsedLinks = JSON.parse(m._linksText || '{}')
+    }
+    catch (e) {
+      parsedLinks = m.links
+    }
   }
   return {
     id: m.id,
     type: m.type,
     badge: m.badge || '',
     links: parsedLinks,
-    title: cur.title || '',
-    content_html: cur.content_html || '',
+    title: cur.title || fb.title || '',
+    content_html: cur.content_html || fb.content_html || '',
   }
 }))
 
@@ -531,7 +521,7 @@ onMounted(async () => {
   <div class="admin-page">
     <!-- 未登录 -->
     <div v-if="!token" class="login-box">
-      <h2 class="t-title">配置后台 · 登录</h2>
+      <h2 class="t-title">AVE活动配置 · 登录</h2>
       <div class="form">
         <input v-model="loginForm.username" placeholder="账号" class="ipt">
         <input v-model="loginForm.password" type="password" placeholder="密码" class="ipt">
@@ -539,16 +529,16 @@ onMounted(async () => {
           {{ logging ? '登录中...' : '登录' }}
         </button>
       </div>
-      <p class="hint">默认账号 admin / admin123（请尽快在 server/.env 修改）</p>
+      <!-- <p class="hint">默认账号 admin / admin123（请尽快在 server/.env 修改）</p> -->
     </div>
 
     <!-- 已登录：活动列表 -->
     <div v-else-if="viewMode === 'list'" class="admin-main">
       <header class="topbar">
-        <span class="title">配置后台 · 活动列表</span>
+        <span class="title">AVE活动配置 · 活动列表</span>
         <div class="actions">
           <button class="btn" @click="loadActivities">刷新</button>
-          <button class="btn primary" @click="onCreateActivity">+ 新建活动</button>
+          <button class="btn primary" @click="openCreateDialog">+ 新建活动</button>
           <button class="btn ghost" @click="logout">退出</button>
         </div>
       </header>
@@ -591,145 +581,178 @@ onMounted(async () => {
       <nav class="tabs">
         <span :class="{ active: activeTab === 0 }" @click="activeTab = 0">基础</span>
         <span :class="{ active: activeTab === 1 }" @click="activeTab = 1">模块</span>
-        <span :class="{ active: activeTab === 2 }" @click="activeTab = 2">排行接口</span>
-        <span class="ml-auto preview-toggle" @click="showPreview = !showPreview">
+        <span class="ml-auto !text-12px" @click="showPreview = !showPreview">
           {{ showPreview ? '隐藏预览 »' : '« 显示预览' }}
         </span>
       </nav>
 
       <div class="edit-layout" :class="{ 'with-preview': showPreview }">
         <div class="edit-pane">
-
-      <!-- 基础 -->
-      <section v-show="activeTab === 0" class="panel">
-        <h3>活动标题（同步 document.title）</h3>
-        <div v-for="lang in LOCALES" :key="lang" class="row">
-          <span class="lang-tag">{{ lang }}</span>
-          <input v-model="siteTitle[lang]" class="ipt flex-1" placeholder="活动标题">
-        </div>
-
-        <h3>主题色</h3>
-        <div class="grid-2">
-          <label>主色 <input v-model="theme.primary" type="color"><input v-model="theme.primary" class="ipt"></label>
-          <label>背景 <input v-model="theme.bg" type="color"><input v-model="theme.bg" class="ipt"></label>
-          <label>辅文字 <input v-model="theme.thirdColor" type="color"><input v-model="theme.thirdColor" class="ipt"></label>
-          <label>边框 <input v-model="theme.borderColor" type="color"><input v-model="theme.borderColor" class="ipt"></label>
-          <label>主文字 <input v-model="theme.mainColor" type="color"><input v-model="theme.mainColor" class="ipt"></label>
-        </div>
-
-        <h3>头图</h3>
-        <div v-for="lang in LOCALES" :key="lang" class="row">
-          <span class="lang-tag">{{ lang }}</span>
-          <input v-model="banner[lang]" class="ipt flex-1" placeholder="图片 URL">
-          <input
-            type="file" accept="image/*"
-            @change="(e) => {
-              const f = (e.target as HTMLInputElement).files?.[0]
-              if (f) onUploadBanner(f, lang)
-            }"
-          >
-          <img v-if="banner[lang]" :src="resolveAssetUrl(banner[lang])" class="thumb">
-        </div>
-
-        <h3>立即报名（CTA）</h3>
-        <div class="grid-2">
-          <label>token <input v-model="cta.token" class="ipt"></label>
-          <label>chain <input v-model="cta.chain" class="ipt"></label>
-          <label>显示名 <input v-model="cta.name" class="ipt"></label>
-          <label>fallback URL <input v-model="cta.fallback" class="ipt"></label>
-        </div>
-
-        <h3>分享文案</h3>
-        <p class="hint">
-          点击页面分享按钮时复制到剪贴板的文本；支持占位符：<code>{name}</code> = 项目名（取自 CTA 显示名），<code>{url}</code> = 带语言参数的活动链接
-        </p>
-        <div v-for="lang in LOCALES" :key="`share-${lang}`" class="row">
-          <span class="lang-tag">{{ lang }}</span>
-          <textarea v-model="shareText[lang]" rows="6" class="ipt flex-1" placeholder="分享文案，支持换行与占位符 {name} / {url}"></textarea>
-        </div>
-      </section>
-
-      <!-- 模块 -->
-      <section v-show="activeTab === 1" class="panel">
-        <div class="flex items-center gap-12px mb-12px flex-wrap">
-          <div class="lang-switch">
-            <span :class="{ active: activeLocale === 'zh-cn' }" @click="activeLocale = 'zh-cn'">zh-cn</span>
-            <span :class="{ active: activeLocale === 'en' }" @click="activeLocale = 'en'">en</span>
-          </div>
-          <span class="hint">该切换仅影响以下表单中的 title / content；badge / links 不分语言</span>
-          <div class="ml-auto flex gap-8px">
-            <button class="btn" @click="addModule('rich')">+ 富文本模块</button>
-            <button class="btn" @click="addModule('ranking')">+ 实时排行</button>
-            <button class="btn" @click="addModule('contact')">+ 联系我们</button>
-          </div>
-        </div>
-
-        <p v-if="!modules.length" class="hint">暂无模块，点击右上“+”按钮新增</p>
-
-        <div v-for="(m, idx) in modules" :key="m.id" class="module-card">
-          <div class="module-head">
-            <h3 class="flex-1">
-              <span class="order-badge">#{{ idx + 1 }}</span>
-              {{ m.i18n[activeLocale]?.title || '未命名模块' }}
-              <small>({{ TYPE_LABELS[m.type] }} · id: {{ m.id }})</small>
-            </h3>
-            <div class="flex gap-6px items-center">
-              <select v-model="m.type" class="ipt sm">
-                <option value="rich">富文本</option>
-                <option value="ranking">实时排行</option>
-                <option value="contact">联系我们</option>
-              </select>
-              <button class="btn" :disabled="idx === 0" title="上移" @click="moveUp(idx)">↑</button>
-              <button class="btn" :disabled="idx === modules.length - 1" title="下移" @click="moveDown(idx)">↓</button>
-              <button class="btn ghost danger" title="删除" @click="removeModule(idx)">删除</button>
+          <!-- 基础 -->
+          <section v-show="activeTab === 0" class="panel">
+            <h3>活动标题</h3>
+            <div v-for="lang in LOCALES" :key="lang" class="row">
+              <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
+              <input v-model="siteTitle[lang]" class="ipt flex-1" placeholder="活动标题">
             </div>
-          </div>
 
-          <label>id（全局唯一，不可重复）
-            <input v-model="m.id" class="ipt">
-          </label>
+            <h3>主题色</h3>
+            <div class="grid-2">
+              <label class="field-color">
+                <span class="field-name">主色</span>
+                <div class="color-row">
+                  <input v-model="theme.primary" type="color">
+                  <input v-model="theme.primary" class="ipt">
+                </div>
+              </label>
+              <label class="field-color">
+                <span class="field-name">背景</span>
+                <div class="color-row">
+                  <input v-model="theme.bg" type="color">
+                  <input v-model="theme.bg" class="ipt">
+                </div>
+              </label>
+              <label class="field-color">
+                <span class="field-name">辅文字</span>
+                <div class="color-row">
+                  <input v-model="theme.thirdColor" type="color">
+                  <input v-model="theme.thirdColor" class="ipt">
+                </div>
+              </label>
+              <label class="field-color">
+                <span class="field-name">边框</span>
+                <div class="color-row">
+                  <input v-model="theme.borderColor" type="color">
+                  <input v-model="theme.borderColor" class="ipt">
+                </div>
+              </label>
+              <label class="field-color">
+                <span class="field-name">主文字</span>
+                <div class="color-row">
+                  <input v-model="theme.mainColor" type="color">
+                  <input v-model="theme.mainColor" class="ipt">
+                </div>
+              </label>
+            </div>
 
-          <label>title（{{ activeLocale }}）
-            <input v-model="m.i18n[activeLocale].title" class="ipt">
-          </label>
+            <h3>头图</h3>
+            <div v-for="lang in LOCALES" :key="lang" class="row">
+              <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
+              <input v-model="banner[lang]" class="ipt flex-1" placeholder="图片 URL">
+              <input
+                type="file" accept="image/*"
+                @change="(e) => {
+                  const f = (e.target as HTMLInputElement).files?.[0]
+                  if (f) onUploadBanner(f, lang)
+                }"
+              >
+              <img v-if="banner[lang]" :src="resolveAssetUrl(banner[lang])" class="thumb">
+            </div>
 
-          <template v-if="m.type === 'rich'">
-            <label>badge（语言无关，可选）
-              <input v-model="m.badge" class="ipt">
-            </label>
-            <label>content（{{ activeLocale }}，HTML/富文本）
-              <textarea v-model="m.i18n[activeLocale].content_html" rows="6" class="ipt"></textarea>
-              <span class="upload-inline">
-                插入图片：
-                <input type="file" accept="image/*" @change="(e) => insertImageToModule(e, idx)">
-              </span>
-            </label>
-            <details v-if="m.i18n[activeLocale].content_html" class="preview">
-              <summary>预览</summary>
-              <div class="preview-body" v-html="m.i18n[activeLocale].content_html"></div>
-            </details>
-          </template>
+            <h3>立即报名（CTA）</h3>
+            <div class="grid-2">
+              <label class="field-text">
+                <span class="field-name">token</span>
+                <input v-model="cta.token" class="ipt">
+              </label>
+              <label class="field-text">
+                <span class="field-name">chain</span>
+                <input v-model="cta.chain" class="ipt">
+              </label>
+              <label class="field-text">
+                <span class="field-name">显示名</span>
+                <input v-model="cta.name" class="ipt">
+              </label>
+              <label class="field-text">
+                <span class="field-name">fallback URL</span>
+                <input v-model="cta.fallback" class="ipt">
+              </label>
+            </div>
 
-          <template v-if="m.type === 'contact'">
-            <label>links（JSON：键为名称，值为 URL）
-              <textarea v-model="m._linksText" rows="6" class="ipt mono"></textarea>
-            </label>
-          </template>
+            <h3>分享文案</h3>
+            <p class="hint mb-12px text-12px color-[--third-color]">
+              点击页面分享按钮时复制到剪贴板的文本；支持占位符：<code>{name}</code> = 项目名（取自 CTA 显示名），<code>{url}</code> = 带语言参数的活动链接
+            </p>
+            <div v-for="lang in LOCALES" :key="`share-${lang}`" class="row">
+              <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
+              <textarea v-model="shareText[lang]" rows="6" class="ipt flex-1" placeholder="分享文案，支持换行与占位符 {name} / {url}"></textarea>
+            </div>
+          </section>
 
-          <template v-if="m.type === 'ranking'">
-            <p class="hint">实时排行模块不需额外内容，接口数据来源请在“排行接口”Tab配置。</p>
-          </template>
-        </div>
-      </section>
+          <!-- 模块 -->
+          <section v-show="activeTab === 1" class="panel">
+            <div class="flex items-center gap-12px mb-12px flex-wrap">
+              <div class="lang-switch">
+                <span :class="{ active: activeLocale === 'zh-cn' }" @click="activeLocale = 'zh-cn'">zh-cn</span>
+                <span :class="{ active: activeLocale === 'en' }" @click="activeLocale = 'en'">en</span>
+              </div>
+              <div class="ml-auto flex gap-8px">
+                <button class="btn" @click="addModule('rich')">+ 富文本模块</button>
+                <button class="btn" @click="addModule('ranking')">+ 实时排行</button>
+                <button class="btn" @click="addModule('contact')">+ 联系我们</button>
+              </div>
+            </div>
 
-      <!-- 排行接口 -->
-      <section v-show="activeTab === 2" class="panel">
-        <h3>排行接口配置</h3>
-        <p class="hint">
-          字段：<code>url</code>、<code>method</code>、<code>params</code>、<code>headers</code>、<code>picker</code>（按 dot 路径从响应中抽取数据，例如 <code>data</code>）
-        </p>
-        <textarea v-model="rankingSourceText" rows="14" class="ipt mono"></textarea>
-      </section>
+            <p v-if="!modules.length" class="hint">暂无模块，点击右上“+”按钮新增</p>
+
+            <div v-for="(m, idx) in modules" :key="m.id" class="module-card">
+              <div class="module-head">
+                <h3 class="flex-1">
+                  <span class="order-badge">#{{ idx + 1 }}</span>
+                  {{ m.i18n[activeLocale]?.title || '未命名模块' }}
+                  <small>({{ TYPE_LABELS[m.type] }} · id: {{ m.id }})</small>
+                </h3>
+                <div class="flex gap-6px items-center">
+                  <select v-model="m.type" class="ipt sm">
+                    <option value="rich">富文本</option>
+                    <option value="ranking">实时排行</option>
+                    <option value="contact">联系我们</option>
+                  </select>
+                  <button class="btn" :disabled="idx === 0" title="上移" @click="moveUp(idx)">↑</button>
+                  <button class="btn" :disabled="idx === modules.length - 1" title="下移" @click="moveDown(idx)">↓</button>
+                  <button class="btn ghost danger" title="删除" @click="removeModule(idx)">删除</button>
+                </div>
+              </div>
+
+              <label>id（全局唯一，不可重复）
+                <input v-model="m.id" class="ipt">
+              </label>
+
+              <label>title（{{ activeLocale }}）
+                <input v-model="m.i18n[activeLocale].title" class="ipt">
+              </label>
+
+              <template v-if="m.type === 'rich'">
+                <label>badge（瓜分xxx U）
+                  <input v-model="m.badge" class="ipt">
+                </label>
+                <label>content（{{ activeLocale }}，HTML/富文本）
+                  <textarea v-model="m.i18n[activeLocale].content_html" rows="6" class="ipt"></textarea>
+                  <span class="upload-inline">
+                    插入图片：
+                    <input type="file" accept="image/*" @change="(e) => insertImageToModule(e, idx)">
+                  </span>
+                </label>
+                <details v-if="m.i18n[activeLocale].content_html" class="preview">
+                  <summary>预览</summary>
+                  <div class="preview-body" v-html="m.i18n[activeLocale].content_html"></div>
+                </details>
+              </template>
+
+              <template v-if="m.type === 'contact'">
+                <label>links（JSON：键为名称，值为 URL）
+                  <textarea v-model="m._linksText" rows="6" class="ipt mono"></textarea>
+                </label>
+              </template>
+
+              <template v-if="m.type === 'ranking'">
+                <label>接口地址（api_url）
+                  <input v-model="m.api_url" class="ipt" placeholder="https://example.com/api/ranking">
+                </label>
+                <p class="hint text-12px color-[--third-color]">运行时后端会以 GET 转发该 URL。多个排行模块默认取第一个。</p>
+              </template>
+            </div>
+          </section>
         </div>
 
         <!-- 右侧实时预览面板（与表单 reactive 双向绑定） -->
@@ -747,16 +770,15 @@ onMounted(async () => {
               <div v-if="previewBanner" class="pv-banner">
                 <img :src="previewBanner" alt="">
               </div>
-              <div v-if="previewTitle" class="pv-site-title">{{ previewTitle }}</div>
-
-              <!-- 动态模块 -->
+              <!-- 动态模块（不论是否填了内容，类型本身就显示占位） -->
               <template v-for="m in previewModules" :key="m.id">
-                <div v-if="m.type === 'rich' && (m.title || m.content_html)" class="pv-card">
+                <div v-if="m.type === 'rich'" class="pv-card">
                   <div class="pv-card-title">
-                    <span>{{ m.title }}</span>
+                    <span>{{ m.title || '未命名模块' }}</span>
                     <span v-if="m.badge" class="pv-badge">{{ m.badge }}</span>
                   </div>
-                  <div v-if="m.content_html" class="pv-content" v-html="m.content_html"></div>
+                  <div v-if="m.content_html" class="pv-content" v-html="m.content_html" />
+                  <div v-else class="pv-content pv-placeholder">（未填内容）</div>
                 </div>
 
                 <div v-else-if="m.type === 'ranking'" class="pv-card">
@@ -766,21 +788,23 @@ onMounted(async () => {
                   <div class="pv-rank-placeholder">[ 排行榜数据运行时加载 ]</div>
                 </div>
 
-                <div v-else-if="m.type === 'contact' && (m.title || m.links)" class="pv-card">
-                  <div v-if="m.title" class="pv-card-title">
-                    <span>{{ m.title }}</span>
+                <div v-else-if="m.type === 'contact'" class="pv-card">
+                  <div class="pv-card-title">
+                    <span>{{ m.title || '联系我们' }}</span>
                   </div>
-                  <div v-if="m.links" class="pv-links">
+                  <div v-if="m.links && Object.keys(m.links).length" class="pv-links">
                     <span v-for="(url, key) in m.links" :key="key" class="pv-link">{{ key }}</span>
                   </div>
+                  <div v-else class="pv-content pv-placeholder">（未填 links）</div>
                 </div>
               </template>
 
               <p v-if="!previewModules.length" class="pv-empty">暂无模块，在“模块”Tab中添加</p>
 
               <!-- 底部 CTA -->
-              <div class="pv-footer-pad"></div>
-              <div v-if="cta.name || cta.token" class="pv-cta">立即报名</div>
+              <div class="pv-footer-pad">
+                <div v-if="cta.name || cta.token" class="pv-cta">立即报名</div>
+              </div>
             </div>
           </div>
           <details class="pv-share">
@@ -792,25 +816,76 @@ onMounted(async () => {
 
       <div v-if="loading" class="loading-mask">加载中...</div>
     </div>
+
+    <!-- 新建活动弹窗 -->
+    <div v-if="createDialog.visible" class="modal-mask" @click.self="closeCreateDialog">
+      <div class="modal">
+        <div class="modal-head">
+          <span>新建活动</span>
+          <span class="modal-close" :class="{ disabled: createDialog.submitting }" @click="closeCreateDialog">×</span>
+        </div>
+        <div class="modal-body">
+          <label class="modal-field">
+            <span class="field-label">活动 ID <em>*</em></span>
+            <input v-model="createDialog.id" class="ipt" placeholder="字母数字下划线/短横线，唯一，1~64 字符" autofocus>
+            <span class="field-tip">用于 URL 查询参数 ?activity=xxx，创建后不可修改</span>
+          </label>
+          <label class="modal-field">
+            <span class="field-label">活动名称</span>
+            <input v-model="createDialog.name" class="ipt" :placeholder="createDialog.id || '留空则与 id 相同'">
+          </label>
+          <label class="modal-field">
+            <span class="field-label">从已有活动复制配置</span>
+            <select v-model="createDialog.copyFrom" class="ipt">
+              <option value="">不复制（空白配置）</option>
+              <option v-for="a in activities" :key="a.id" :value="a.id">
+                {{ a.name || a.id }} ({{ a.id }})
+              </option>
+            </select>
+            <span class="field-tip">将复制所选活动的全部配置（主题、模块、文案等），创建后可继续编辑</span>
+          </label>
+        </div>
+        <div class="modal-foot">
+          <button class="btn ghost" :disabled="createDialog.submitting" @click="closeCreateDialog">取消</button>
+          <button class="btn primary" :disabled="createDialog.submitting || !createDialog.id" @click="confirmCreate">
+            {{ createDialog.submitting ? '创建中...' : '创建' }}
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 </template>
 
 <style scoped lang="scss">
 .admin-page {
   min-height: 100vh;
-  background: #0f1115;
   color: #e6e6e6;
   font-size: 14px;
+  width: 100%;
+}
+
+.admin-main {
+  // max-width: 1080px;
+  margin: 0 40px;
+  padding: 20px;
+  position: relative;
+  background: #0f1115;
+  min-height: 100vh;
+  box-sizing: border-box;
 }
 
 .login-box {
-  max-width: 420px;
-  margin: 80px auto;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  max-width: calc(100vw - 32px);
   padding: 32px;
   background: #1a1d23;
   border-radius: 12px;
   border: 1px solid #2a2f37;
-
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
   .t-title { font-size: 20px; margin-bottom: 24px; text-align: center; }
   .form { display: flex; flex-direction: column; gap: 12px; }
   .hint { color: #818e9d; font-size: 12px; margin-top: 16px; text-align: center; }
@@ -821,16 +896,16 @@ onMounted(async () => {
   color: #e6e6e6;
   border: 1px solid #2a2f37;
   border-radius: 6px;
-  padding: 8px 10px;
+  padding: 10px 10px;
   outline: none;
   width: 100%;
-  font-size: 13px;
+  font-size: 14px;
 }
 textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .ipt.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 .btn {
-  padding: 6px 14px;
+  padding: 10px 14px;
   border-radius: 6px;
   border: 1px solid #2a2f37;
   background: #1a1d23;
@@ -838,16 +913,9 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   cursor: pointer;
   font-size: 13px;
 
-  &.primary { background: #F49308; border-color: #F49308; color: #000; font-weight: 600; }
+  &.primary { background: #F49308; border-color: #F49308; color: #000;}
   &.ghost { background: transparent; }
   &:disabled { opacity: 0.6; cursor: not-allowed; }
-}
-
-.admin-main {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 16px 20px 80px;
-  position: relative;
 }
 
 .topbar {
@@ -859,7 +927,7 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   flex-wrap: wrap;
   gap: 12px;
 
-  .title { font-size: 18px; font-weight: 600; }
+  .title { font-size: 20px; font-weight: 600; }
   .actions { display: flex; gap: 8px; }
   .activity-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .mr-6px { margin-right: 6px; }
@@ -931,12 +999,15 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
 
 .tabs {
   display: flex;
-  gap: 16px;
-  padding: 12px 0;
+  gap: 10px;
+  align-items: center;
+
+  padding: 12px 4px;
 
   span {
     padding: 6px 12px;
     border-radius: 6px;
+    font-size:16px;
     cursor: pointer;
     color: #818e9d;
     &.active { background: #2a2f37; color: #fff; }
@@ -950,23 +1021,61 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   padding: 16px 20px;
   margin-bottom: 16px;
 
-  h3 { font-size: 15px; margin: 16px 0 10px; color: #fff; }
-  h3:first-child { margin-top: 0; }
+  h3 { font-size: 16px; margin: 26px 0 10px; color: #fff; }
+  h3:first-child { margin-top: 10px; }
+}
+
+input[type=file] {
+  font-size: 12px;
+  color: var(--third-color);
 }
 
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: 14px 16px;
 
   label {
     display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #818e9d;
+    flex-direction: column;
+    gap: 6px;
+    color: #c2c8d0;
     font-size: 12px;
+    min-width: 0;
 
-    input[type=color] { width: 32px; height: 28px; padding: 0; border: 1px solid #2a2f37; border-radius: 4px; background: transparent; }
+    .field-name {
+      color: #818e9d;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .color-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+
+      input[type=color] {
+        width:18px;
+        height: 20px;
+        padding: 0;
+        border: 1px solid #2a2f37;
+        border-radius: 4px;
+        background: transparent;
+        flex-shrink: 0;
+        cursor: pointer;
+      }
+      .ipt {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+    }
+  }
+
+  /* 窄屏下变单列，避免输入框过于拥挤 */
+  @media (max-width: 640px) {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -988,7 +1097,6 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   padding: 4px;
   background: #2a2f37;
   border-radius: 6px;
-  margin-bottom: 16px;
 
   span {
     padding: 4px 12px;
@@ -1030,7 +1138,7 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   margin-bottom: 12px;
   flex-wrap: wrap;
 
-  h3 { margin: 0; font-size: 15px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  h3 { margin: 0; font-size: 14px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   small { color: #818e9d; font-weight: 400; font-size: 12px; }
 }
 
@@ -1064,6 +1172,226 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   .preview-body { margin-top: 8px; }
 }
 
+/* ===== 实时预览面板 ===== */
+.preview-toggle {
+  cursor: pointer;
+  color: #F49308;
+  font-size: 13px;
+  user-select: none;
+  &:hover { text-decoration: underline; }
+}
+
+.edit-layout {
+  display: block;
+
+  &.with-preview {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 20px;
+    align-items: flex-start;
+  }
+}
+
+.edit-pane { min-width: 0; }
+
+.preview-pane {
+  position: sticky;
+  top: 12px;
+  align-self: flex-start;
+  background: #1a1d23;
+  border: 1px solid #2a2f37;
+  border-radius: 12px;
+  padding: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+
+.preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+
+  .preview-title { font-size: 13px; color: #fff; font-weight: 600; }
+}
+
+.preview-lang {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: #2a2f37;
+  border-radius: 6px;
+
+  span {
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    color: #818e9d;
+    &.active { background: #F49308; color: #000; }
+  }
+}
+
+.phone-frame {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  border-radius: 28px;
+  border: 8px solid #2a2f37;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  background: #000;
+}
+
+.phone-body {
+  width: 100%;
+  height: 560px;
+  overflow-y: auto;
+  background: var(--p-bg, #111);
+  color: var(--p-main, #fff);
+  font-size: 12px;
+  padding-bottom: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+
+  /* 模块内嵌图片自适应 */
+  :deep(img) { max-width: 100%; height: auto; display: block; }
+}
+
+.pv-banner img {
+  width: 100%;
+  display: block;
+}
+
+.pv-site-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 12px 14px 4px;
+  color: var(--p-main);
+}
+
+.pv-card {
+  margin: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--p-border, #383e46);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.pv-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--p-main);
+  margin-bottom: 8px;
+}
+
+.pv-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 500;
+  background: var(--p-primary);
+  color: #000;
+}
+
+.pv-content {
+  color: var(--p-third, #818e9d);
+  font-size: 12px;
+  line-height: 1.6;
+  word-break: break-word;
+
+  :deep(a) { color: var(--p-primary); }
+  :deep(p) { margin: 4px 0; }
+}
+
+.pv-rank-placeholder {
+  text-align: center;
+  padding: 28px 0;
+  color: var(--p-third);
+  border: 1px dashed var(--p-border);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.pv-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pv-link {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: var(--p-border);
+  color: var(--p-main);
+  font-size: 11px;
+}
+
+.pv-empty {
+  text-align: center;
+  color: var(--p-third);
+  font-size: 12px;
+  padding: 40px 12px;
+}
+
+.pv-footer-pad {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  padding: 12px;
+  background: linear-gradient(to top, var(--p-bg, #111) 70%, rgba(0, 0, 0, 0));
+  z-index: 5;
+}
+
+.pv-cta {
+  height: 40px;
+  border-radius: 20px;
+  background: var(--p-primary);
+  color: #000;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.pv-share {
+  margin-top: 12px;
+  background: #0f1115;
+  border: 1px dashed #2a2f37;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e6e6e6;
+
+  summary { cursor: pointer; color: #F49308; font-size: 12px; }
+  pre {
+    margin: 8px 0 0;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 12px;
+    color: #c2c8d0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@media (max-width: 1024px) {
+  .edit-layout.with-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .preview-pane {
+    position: relative;
+    top: 0;
+    max-height: none;
+  }
+  .phone-body { height: 480px; }
+}
+
 .loading-mask {
   position: fixed;
   inset: 0;
@@ -1074,4 +1402,124 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   color: #fff;
   font-size: 14px;
 }
+
+/* ===== 新建活动 Modal ===== */
+.modal-mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+  animation: fade-in 0.15s ease-out;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal {
+  width: 100%;
+  max-width: 480px;
+  background: #1a1d23;
+  border: 1px solid #2a2f37;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  animation: slide-up 0.2s ease-out;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid #2a2f37;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.modal-close {
+  width: 26px;
+  height: 26px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #818e9d;
+  font-size: 20px;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+
+  &:hover { background: #2a2f37; color: #fff; }
+  &.disabled { pointer-events: none; opacity: 0.5; }
+}
+
+.modal-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.modal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  .field-label {
+    color: #c2c8d0;
+    font-size: 13px;
+    font-weight: 500;
+
+    em { color: #ff6b6b; font-style: normal; margin-left: 2px; }
+  }
+
+  .field-tip {
+    color: #6b7785;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  select.ipt { appearance: none; cursor: pointer; }
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 12px 18px 16px;
+  border-top: 1px solid #2a2f37;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 全局样式微调 ===== */
+.pv-placeholder {
+  text-align: center;
+  font-style: italic;
+  opacity: 0.6;
+  padding: 12px 0;
+}
+
+/* 宽屏下预览面板更宽 */
+@media (min-width: 1280px) {
+  .edit-layout.with-preview {
+    grid-template-columns: minmax(0, 1fr) 440px;
+  }
+  .phone-frame { max-width: 400px; }
+  .phone-body { height: 640px; }
+}
+.phone-body { height: 640px}
 </style>
