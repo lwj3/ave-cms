@@ -1,8 +1,9 @@
 import '@unocss/reset/tailwind.css'
 import 'uno.css'
 import { createApp } from 'vue'
+import { createPinia } from 'pinia'
 
-// import router from '~/router'
+import router from '~/router'
 import { Lazyload } from 'vant'
 import App from './App.vue'
 import i18n from '~/lang'
@@ -25,9 +26,10 @@ resetHtmlFontSize()
 
 directive(app)
 
+app.use(createPinia())
 app.use(Lazyload)
 
-// app.use(router)
+app.use(router)
 
 app.use(i18n)
 

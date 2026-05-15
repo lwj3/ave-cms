@@ -86,9 +86,21 @@ export default ({ mode }: { mode: any, command:any }) => {
             rootValue: 37.5,
             propList: ['*'],
             exclude: /unrem\.css/i
-          })
-        ]
-      }
+          }),
+        ],
+      },
+    },
+    server: {
+      proxy: {
+        '/api': {
+          target: env.VITE_DEV_API_TARGET || 'http://localhost:4000',
+          changeOrigin: true,
+        },
+        '/uploads': {
+          target: env.VITE_DEV_API_TARGET || 'http://localhost:4000',
+          changeOrigin: true,
+        },
+      },
     }
   })
 }

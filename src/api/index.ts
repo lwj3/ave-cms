@@ -1,6 +1,9 @@
 import request from './request'
+import siteService from './site'
+import { readActivityFromUrl } from '~/stores/config'
 
-export function getRank2(): Promise<{
+// activity 优先使用调用方显式传入；未传则从 URL 解析（兜底 'default'）
+export function getRank2(activity?: string): Promise<{
   start_time: string
   end_time: string
   self: {
@@ -23,8 +26,10 @@ export function getRank2(): Promise<{
     symbol: string
   }>
 }> {
-  return request({
-    method: 'get',
-    url: '/campaign/v1/ranking/dog_rank',
-  })
+  // 走后端代理接口，由后端读取 ranking.source 配置转发
+  const act = activity || readActivityFromUrl()
+  return siteService.get('/api/ranking', { params: { activity: act } })
 }
+
+// 保留导出原始 axios 实例（如有其他代码调用）
+export { request }
