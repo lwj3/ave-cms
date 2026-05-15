@@ -182,10 +182,22 @@ interface ModuleI18n {
   // 仅 type=rich 使用：badge（例如“瓜分 200U”）按语言独立存储
   badge?: string
 }
+// 联系我们单条链接项（前端编辑态）
+interface ContactItemEdit {
+  type: 'x' | 'telegram' | 'website'
+  name: string
+  url: string
+  logo: string
+}
+
 interface ModuleItem {
   id: string
   type: 'rich' | 'ranking' | 'contact'
+  // 标题前装饰图标（SVG 代码）
+  icon?: string
   links?: Record<string, string>
+  // 新结构化链接列表（type=contact）
+  items?: ContactItemEdit[]
   // 仅 type=ranking 使用：实时排行接口地址（直接 URL，无需 method/headers）
   api_url?: string
   // 仅 type=ranking 使用：最大显示条数（0 / 未设置 = 不限制）
@@ -253,10 +265,22 @@ function normalizeModule(raw: any): ModuleItem {
     if (!hasAnyBadge)
       i18n['zh-cn'].badge = String(raw.badge)
   }
+  // 解析 items（新结构化链接）
+  let items: ContactItemEdit[] | undefined
+  if (Array.isArray(raw?.items) && raw.items.length > 0) {
+    items = raw.items.map((it: any) => ({
+      type: it.type || 'x',
+      name: it.name || '',
+      url: it.url || '',
+      logo: it.logo || '',
+    }))
+  }
   return {
     id: raw?.id || `m_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
     type: (raw?.type as ModuleItem['type']) || 'rich',
+    icon: raw?.icon || '',
     links: raw?.links || undefined,
+    items,
     api_url: raw?.api_url || '',
     max_count: Number.isFinite(Number(raw?.max_count)) && Number(raw?.max_count) > 0
       ? Number(raw.max_count)
@@ -418,11 +442,36 @@ function moveDown(idx: number) {
   arr[idx] = tmp
 }
 
+// ===== 联系我们 items 操作 =====
+function addContactItem(m: ModuleItem) {
+  if (!m.items)
+    m.items = []
+  m.items.push({ type: 'x', name: '', url: '', logo: '' })
+}
+
+function removeContactItem(m: ModuleItem, idx: number) {
+  m.items?.splice(idx, 1)
+}
+
+async function onUploadContactLogo(file: File, m: ModuleItem, idx: number) {
+  try {
+    const r = await uploadImage(file)
+    if (m.items && m.items[idx])
+      m.items[idx].logo = r.url
+    showToast({ message: '上传成功' })
+  }
+  catch (e: any) {
+    showToast({ message: e?.message || '上传失败' })
+  }
+}
+
 // ===== 保存 =====
 function buildConfig(): ActivityConfig {
   const modList: any[] = []
   for (const m of modules.value) {
     const item: any = { id: m.id, type: m.type, i18n: {} }
+    if (m.icon)
+      item.icon = m.icon
     for (const l of LOCALES) {
       const cur = m.i18n[l] || {}
       const node: any = { title: cur.title || '', content_html: cur.content_html || '' }
@@ -438,11 +487,22 @@ function buildConfig(): ActivityConfig {
         item.max_count = Math.floor(n)
     }
     if (m.type === 'contact') {
-      try {
-        item.links = JSON.parse(m._linksText || '{}')
+      // 优先使用结构化 items
+      if (m.items && m.items.length > 0) {
+        item.items = m.items.map(it => ({
+          type: it.type,
+          name: it.name || '',
+          url: it.url || '',
+          ...(it.type === 'website' && it.logo ? { logo: it.logo } : {}),
+        }))
       }
-      catch (e) {
-        throw new Error(`模块[${m.id}] links 不是合法 JSON`)
+      else {
+        try {
+          item.links = JSON.parse(m._linksText || '{}')
+        }
+        catch (e) {
+          throw new Error(`模块[${m.id}] links 不是合法 JSON`)
+        }
       }
     }
     modList.push(item)
@@ -527,8 +587,10 @@ const previewModules = computed(() => modules.value.map((m) => {
   return {
     id: m.id,
     type: m.type,
+    icon: m.icon || '',
     badge: cur.badge || fb.badge || '',
     links: parsedLinks,
+    items: m.items || [],
     api_url: m.api_url || '',
     max_count: m.max_count || 0,
     title: cur.title || fb.title || '',
@@ -549,7 +611,7 @@ onMounted(async () => {
     <!-- 未登录 -->
     <div v-if="!token" class="login-box">
       <h2 class="t-title flex items-center gap-8px justify-center">
-        <img class="w-30px" src="https://pro.ave.ai/_nuxt/avedex_mobile_logo.BVu0tlq0.png">
+        <img class="w-30px" src="../assets/images/logo-s.png">
         <span>Ave.ai · 活动配置</span>
       </h2>
       <div class="form">
@@ -738,7 +800,7 @@ onMounted(async () => {
                 <h3 class="flex-1">
                   <span class="order-badge">#{{ idx + 1 }}</span>
                   {{ m.i18n['zh-cn']?.title || m.i18n.en?.title || '未命名模块' }}
-                  <small>({{ TYPE_LABELS[m.type] }} · id: {{ m.id }})</small>
+                  <!-- <small>({{ TYPE_LABELS[m.type] }} · id: {{ m.id }})</small> -->
                 </h3>
                 <div class="flex gap-6px items-center">
                   <select v-model="m.type" class="ipt sm">
@@ -752,10 +814,6 @@ onMounted(async () => {
                 </div>
               </div>
 
-              <label>id（全局唯一，不可重复）
-                <input v-model="m.id" class="ipt">
-              </label>
-
               <!-- title 双列 -->
               <div class="i18n-grid">
                 <label v-for="lang in LOCALES" :key="`title-${m.id}-${lang}`">
@@ -764,19 +822,23 @@ onMounted(async () => {
                 </label>
               </div>
 
+              <label>Iscon（SVG 代码，显示在标题前作为装饰）
+                <textarea v-model="m.icon" class="ipt" rows="4" placeholder="粘贴 SVG 代码，如 <svg ...>...</svg>" />
+              </label>
+
               <template v-if="m.type === 'rich'">
                 <!-- badge 双列 -->
                 <div class="i18n-grid">
                   <label v-for="lang in LOCALES" :key="`badge-${m.id}-${lang}`">
-                    <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · badge（如"瓜分 200U、share 200u"）</span>
+                    <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · badge（如:瓜分 200U、share 200u）</span>
                     <input v-model="m.i18n[lang].badge" class="ipt">
                   </label>
                 </div>
                 <!-- content 双列 -->
                 <div class="i18n-grid">
                   <label v-for="lang in LOCALES" :key="`content-${m.id}-${lang}`">
-                    <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · content（HTML/富文本）</span>
-                    <textarea v-model="m.i18n[lang].content_html" rows="6" class="ipt"></textarea>
+                    <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · content (HTML / 富文本)</span>
+                    <textarea v-model="m.i18n[lang].content_html" rows="8" class="ipt" />
                     <span class="upload-inline">
                       插入图片：
                       <input type="file" accept="image/*" @change="(e) => insertImageToModule(e, idx, lang)">
@@ -786,9 +848,36 @@ onMounted(async () => {
               </template>
 
               <template v-if="m.type === 'contact'">
-                <label>links（JSON：键为名称，值为 URL）
-                  <textarea v-model="m._linksText" rows="6" class="ipt mono"></textarea>
-                </label>
+                <div class="contact-items-editor">
+                  <div class="flex items-center justify-between mb-8px">
+                    <span class="text-12px color-[#818e9d]">联系链接列表（支持 X / Telegram / 官网 三种类型）</span>
+                    <button class="btn sm" @click="addContactItem(m)">+ 添加链接</button>
+                  </div>
+                  <div v-for="(ci, ciIdx) in (m.items || [])" :key="ciIdx" class="contact-item-row">
+                    <div class="flex gap-8px items-center flex-wrap">
+                      <select v-model="ci.type" class="ipt sm" style="width:100px;">
+                        <option value="x">X (Twitter)</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="website">官网</option>
+                      </select>
+                      <input v-if="ci.type !== 'website'" v-model="ci.name" class="ipt sm" style="flex:1;min-width:100px;" placeholder="展示名称，如 Ave.ai X">
+                      <input v-model="ci.url" class="ipt sm" style="flex:2; min-width:160px;" placeholder="跳转链接 URL">
+                      <button class="btn sm" @click="removeContactItem(m, ciIdx)">×</button>
+                    </div>
+                    <div v-if="ci.type === 'website'" class="flex gap-8px items-center mt-6px">
+                      <input v-model="ci.logo" class="ipt sm" style="flex:1;" placeholder="官网 Logo URL">
+                      <input
+                        type="file" accept="image/*"
+                        @change="(e) => {
+                          const f = (e.target as HTMLInputElement).files?.[0]
+                          if (f) onUploadContactLogo(f, m, ciIdx)
+                        }"
+                      >
+                      <img v-if="ci.logo" :src="resolveAssetUrl(ci.logo)" class="h-24px rounded-4px border-1px border-#2a2f37">
+                    </div>
+                  </div>
+                  <p v-if="!m.items?.length" class="hint text-12px color-[#818e9d]">暂无链接项，点击"+ 添加链接"</p>
+                </div>
               </template>
 
               <template v-if="m.type === 'ranking'">
@@ -827,7 +916,10 @@ onMounted(async () => {
               <template v-for="m in previewModules" :key="m.id">
                 <div v-if="m.type === 'rich'" class="pv-card">
                   <div class="pv-card-title">
-                    <span>{{ m.title || '未命名模块' }}</span>
+                    <span class="pv-title-with-icon">
+                      <span v-if="m.icon" class="pv-icon" v-html="m.icon"></span>
+                      <span>{{ m.title || '未命名模块' }}</span>
+                    </span>
                     <span v-if="m.badge" class="pv-badge">{{ m.badge }}</span>
                   </div>
                   <div v-if="m.content_html" class="pv-content" v-html="m.content_html" />
@@ -836,7 +928,10 @@ onMounted(async () => {
 
                 <div v-else-if="m.type === 'ranking'" class="pv-card">
                   <div class="pv-card-title">
-                    <span>{{ m.title || '实时排行' }}</span>
+                    <span class="pv-title-with-icon">
+                      <span v-if="m.icon" class="pv-icon" v-html="m.icon"></span>
+                      <span>{{ m.title || '实时排行' }}</span>
+                    </span>
                   </div>
                   <div class="pv-rank-placeholder">
                     [ 排行榜数据运行时加载 ]
@@ -846,9 +941,41 @@ onMounted(async () => {
 
                 <div v-else-if="m.type === 'contact'" class="pv-card">
                   <div class="pv-card-title">
-                    <span>{{ m.title || '联系我们' }}</span>
+                    <span class="pv-title-with-icon">
+                      <span v-if="m.icon" class="pv-icon" v-html="m.icon"></span>
+                      <span>{{ m.title || '联系我们' }}</span>
+                    </span>
                   </div>
-                  <div v-if="m.links && Object.keys(m.links).length" class="pv-links">
+                  <!-- 新 items 结构 -->
+                  <div v-if="m.items && m.items.length" class="pv-contact-grid">
+                    <span
+                      v-for="(ci, ciIdx) in m.items"
+                      :key="ciIdx"
+                      :class="ci.type === 'website' ? 'pv-contact-link-website' : 'pv-contact-link-item'"
+                    >
+                      <template v-if="ci.type === 'website'">
+                        <img v-if="ci.logo" :src="resolveAssetUrl(ci.logo)" class="pv-contact-logo">
+                      </template>
+                      <template v-else-if="ci.type === 'x'">
+                        <span class="pv-contact-icon pv-contact-icon-x">
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff">
+                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                          </svg>
+                        </span>
+                        <span class="pv-contact-name">{{ ci.name || 'X' }}</span>
+                      </template>
+                      <template v-else-if="ci.type === 'telegram'">
+                        <span class="pv-contact-icon pv-contact-icon-tg">
+                          <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff">
+                            <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+                          </svg>
+                        </span>
+                        <span class="pv-contact-name">{{ ci.name || 'Telegram' }}</span>
+                      </template>
+                    </span>
+                  </div>
+                  <!-- 老 links 兼容 -->
+                  <div v-else-if="m.links && Object.keys(m.links).length" class="pv-links">
                     <span v-for="(url, key) in m.links" :key="key" class="pv-link">{{ key }}</span>
                   </div>
                   <div v-else class="pv-content pv-placeholder">（未填 links）</div>
@@ -916,22 +1043,22 @@ onMounted(async () => {
 .admin-page {
   min-height: 100vh;
   color: #e6e6e6;
-  background:#000 url('~/assets/images/bg.jpg') left top no-repeat;
-  background-size: cover;
+  background:#000 url('~/assets/images/bg.jpg') left top no-repeat fixed;
+  background-size: 100%;
   font-size: 14px;
   width: 100%;
 }
 
 .admin-main {
   // max-width: 1080px;
-  margin: 0 40px;
+  margin: 0 5%;
   padding: 20px;
   position: relative;
   background: #111;
-  backdrop-filter: blur(50px);
+  backdrop-filter: blur(20px);
   background: linear-gradient(180deg, #111111, #25272a6e);
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(260pxpx);
   padding: 24px;
   min-height: 100vh;
   box-sizing: border-box;
@@ -939,8 +1066,8 @@ onMounted(async () => {
 
 .login-box {
   background: linear-gradient(180deg, #111111, #25272a6e);
-  -webkit-backdrop-filter: blur(50px);
-  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
   position: fixed;
   top: 50%;
   left: 50%;
@@ -969,7 +1096,7 @@ onMounted(async () => {
   width: 100%;
   font-size: 14px;
 }
-textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+textarea.ipt { resize: vertical; font-size:12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 .ipt.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 .btn {
@@ -1144,7 +1271,8 @@ input[type=file] {
   }
 }
 
-.field-name,.lang-tag { font-size: 12px; color: var(--main-color) !important; }
+.field-name,.lang-tag,.field-label { font-size: 12px; color: var(--main-color) !important; text-transform: capitalize; }
+.module-card label { text-transform: capitalize; }
 
 .row {
   display: flex;
@@ -1205,6 +1333,14 @@ input[type=file] {
 
   h3 { margin: 0; font-size: 14px; color: #fff; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   small { color: #818e9d; font-weight: 400; font-size: 12px; }
+}
+
+.contact-item-row {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border: 1px solid #2a2f37;
+  border-radius: 8px;
+  background: #0f1115;
 }
 
 .order-badge {
@@ -1349,30 +1485,56 @@ input[type=file] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--p-main);
-  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--p-third, #818e9d);
+  margin-bottom: 14px;
+}
+
+.pv-title-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pv-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  :deep(svg) {
+    width: 20px !important;
+    height: 20px !important;
+    display: block;
+  }
 }
 
 .pv-badge {
   display: inline-block;
-  padding: 1px 8px;
-  border-radius: 10px;
-  font-size: 10px;
-  font-weight: 500;
-  background: var(--p-primary);
-  color: #000;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  background: transparent;
+  color: var(--p-primary);
+  border: 1px solid var(--p-primary);
 }
 
 .pv-content {
-  color: var(--p-third, #818e9d);
-  font-size: 12px;
+  color: var(--p-main, #fff);
+  font-size: 14px;
   line-height: 1.6;
   word-break: break-word;
 
   :deep(a) { color: var(--p-primary); }
-  :deep(p) { margin: 4px 0; }
+  :deep(p) { margin: 0 0 8px; }
+  :deep(img) { max-width: 100%; height: auto; display: block; }
 }
 
 .pv-rank-placeholder {
@@ -1396,6 +1558,72 @@ input[type=file] {
   background: var(--p-border);
   color: var(--p-main);
   font-size: 11px;
+}
+
+/* 联系我们：与实际页面一致 */
+.pv-contact-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.pv-contact-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 3%;
+  padding: 0 8px;
+  height: 40px;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--p-border, #383e46);
+  background: var(--p-border, #111);
+  color: var(--p-main, #fff);
+  font-size: 14px;
+}
+
+.pv-contact-link-website {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background: var(--p-border, #111);
+  border: 1px solid var(--p-border, #383e46);
+}
+
+.pv-contact-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.pv-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.pv-contact-icon-x {
+  background: #000;
+  border: 1px solid #333;
+}
+
+.pv-contact-icon-tg {
+  background: #2AABEE;
+}
+
+.pv-contact-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pv-empty {

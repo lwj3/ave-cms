@@ -54,16 +54,34 @@ export interface SiteConfig {
 // 动态模块项：
 // - rich：标题 + 可选 badge + 富文本
 // - ranking：实时排行模块（内容由前端接口插件渲染，只读标题）
-// - contact：联系我们模块（links 为 Key/Value 表达社交链接）
+// - contact：联系我们模块（items 数组表达社交链接，支持 x / telegram / website 三种类型）
 export interface ModuleI18n {
   title?: string
   content_html?: string
   // 仅 type=rich 使用：badge 会随语言变化
   badge?: string
 }
+
+// 联系我们单条链接项
+export interface ContactItem {
+  // 链接类型：x = Twitter/X；telegram = Telegram；website = 自定义官网（展示 logo）
+  type: 'x' | 'telegram' | 'website'
+  // 展示名称（x/telegram 类型展示文字，website 类型不展示文字只展示 logo）
+  name?: string
+  // 点击跳转链接
+  url: string
+  // 仅 website 类型：自定义 logo 图片地址
+  logo?: string
+}
+
 export interface ModuleItem {
   id: string
   type: 'rich' | 'ranking' | 'contact'
+  // 标题前装饰图标（SVG 代码）
+  icon?: string
+  // 新结构化链接列表（type=contact）
+  items?: ContactItem[]
+  // 老数据兼容：键值对链接
   links?: Record<string, string>
   // 仅 type=ranking 使用：实时排行接口地址
   api_url?: string

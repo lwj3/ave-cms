@@ -197,8 +197,7 @@ watch(locale, (lang) => {
     <div v-if="bannerImage" class="relative">
       <img class="w-100%" :src="bannerImage" alt="" srcset="" style="z-index: 998;">
     </div>
-
-   <!-- 动态模块：按 modules.list 顺序渲染，类型决定外观 -->
+    <!-- 动态模块：按 modules.list 顺序渲染，类型决定外观 -->
     <template v-for="m in moduleList" :key="m.id">
       <!-- rich：标题 + 可选 badge + 富文本 -->
       <div
@@ -206,16 +205,19 @@ watch(locale, (lang) => {
         class="card m-20px"
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
-        <div class="card-title mb-20px color-[--third-color] text-14px flex justify-between content-center items-center">
-          <span>{{ m.title }}</span>
+        <div class="card-title mb-14px color-[--third-color] text-14px flex justify-between content-center items-center">
+          <span class="inline-flex items-center gap-2px">
+            <span v-if="m.icon" class="module-icon" v-html="m.icon" />
+            <span>{{ m.title }}</span>
+          </span>
           <div
             v-if="m.badge"
-            class="color-[--primary-color] border-1 border-color-[--primary-color] py-4px px-10px rounded-6px"
+            class="color-[--primary-color] border-1 border-color-[--primary-color] py-4px px-10px text-12px rounded-6px"
           >
             {{ m.badge }}
           </div>
         </div>
-        <div v-if="m.content_html" class="rt-content color-[--main-color] text-[14px]" v-html="m.content_html"></div>
+        <div v-if="m.content_html" class="rt-content color-[--main-color] text-[14px]" v-html="m.content_html" />
       </div>
 
       <!-- ranking：实时排行模块 -->
@@ -225,8 +227,11 @@ watch(locale, (lang) => {
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
         <div class="rank">
-          <div class="card-title color-[--third-color] mb-20px text-14px flex justify-between items-center">
-            <span>{{ m.title || $t('ranking') }}</span>
+          <div class="card-title  mb-14px color-[--third-color] text-14px flex justify-between items-center">
+            <span class="inline-flex items-center gap-2px">
+              <span v-if="m.icon" class="module-icon" v-html="m.icon"></span>
+              <span>{{ m.title || $t('ranking') }}</span>
+            </span>
           </div>
           <div class="flex item s-center justify-between lh-none list">
             <template v-if="rankList?.results?.length > 0">
@@ -279,28 +284,74 @@ watch(locale, (lang) => {
 
       <!-- contact：联系我们模块 -->
       <div
-        v-else-if="m.type === 'contact' && (m.title || m.content_html || m.links)"
+        v-else-if="m.type === 'contact' && (m.title || m.content_html || m.links || m.items)"
         class="card m-20px relative"
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
-        <div v-if="m.title" class="card-title color-[--third-color] text-14px">{{ m.title }}</div>
-        <div v-if="m.content_html" class="rt-content" v-html="m.content_html"></div>
-        <div v-if="m.links" class="flex flex-wrap gap-12px mt-12px">
+        <div v-if="m.title" class="card-title mb-14px color-[--third-color] text-14px inline-flex items-center gap-2px">
+          <span v-if="m.icon" class="module-icon" v-html="m.icon" />
+          <span>{{ m.title }}</span>
+        </div>
+        <div v-if="m.content_html" class="rt-content" v-html="m.content_html" />
+        <!-- 新结构化 items -->
+        <div v-if="m.items && m.items.length" class="contact-grid mt-12px">
+          <span
+            v-for="(ci, ciIdx) in m.items"
+            :key="ciIdx"
+            :class="ci.type === 'website' ? 'contact-link-website' : 'contact-link-item'"
+            @click="openBrowser(ci.url)"
+          >
+            <!-- 官网类型：圆形 logo -->
+            <template v-if="ci.type === 'website'">
+              <img v-if="ci.logo" :src="resolveAssetUrl(ci.logo)" class="contact-logo" alt="">
+            </template>
+            <!-- X 类型：黑圆底白X图标 + 名称 -->
+            <template v-else-if="ci.type === 'x'">
+              <span class="contact-icon contact-icon-x">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </span>
+              <span class="contact-name">{{ ci.name || 'X' }}</span>
+            </template>
+            <!-- Telegram 类型：蓝圆底白飞机图标 + 名称 -->
+            <template v-else-if="ci.type === 'telegram'">
+              <span class="contact-icon contact-icon-tg">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="#fff">
+                  <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z" />
+                </svg>
+              </span>
+              <span class="contact-name">{{ ci.name || 'Telegram' }}</span>
+            </template>
+          </span>
+        </div>
+
+        <div v-else-if="m.links" class="flex flex-wrap gap-40px mt-12px">
           <span
             v-for="(url, key) in m.links"
             :key="key"
-            class="inline-flex items-center gap-4px text-12px py-6px px-10px rounded-6px cursor-pointer color-[--main-color]"
+            class="inline-flex items-center gap-14px text-12px py-6px px-10px rounded-6px cursor-pointer color-[--main-color]"
             style="border:1px solid var(--border-color);"
             @click="openBrowser(url)"
           >
             {{ key }}
           </span>
         </div>
+        <p class="text-center text-12px mt-20px">
+          <span class="text-[--primary-color]">{{ $t('contactEmail') }}</span>
+          <a class="text-[--main-color]" href="mailto:sephana@ave.ai">Sephana@ave.ai</a>
+        </p>
       </div>
     </template>
-
-    <!-- footer 占位 -->
-    <div class="pt-22px pb-90px"></div>
+    <!-- footer  -->
+    <div
+      class="mt-4px pt-22px pb-90px"
+      :class="locale === 'zh-cn' ? 'pl-68.82px pr-68.82px' : 'pl-42px pr-41.92px'"
+      :style="[{ paddingLeft: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }, { paddingRight: locale === 'zh-cn' ? 'calc(68.82% / 375 * 100)' : 'calc(42% / 375 * 100)' }]"
+    >
+      <img v-if="locale === 'zh-cn'" src="../assets/images/v8/footer-cn.svg" alt="" style="width: 100%;height: auto;">
+      <img v-else src="../assets/images/v8/footer-en.svg" alt="" style="width: 100%;height: auto;">
+    </div>
   </div>
 
   <div class="footer-box2">
@@ -309,7 +360,6 @@ watch(locale, (lang) => {
         <img src="../assets/images/v8/share.png" alt="" class="inline-block">
       </div>
     </div>
-    <div class="h-72px"></div>
   </div>
 
   <template v-if="isShowJoinBtn">
@@ -362,8 +412,21 @@ watch(locale, (lang) => {
 }
 
 .card-title {
-  font-size: 16px;
-  font-weight: 600;
+  font-size: 13px;
+}
+
+.module-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px;
+  min-height:16px;
+  max-width: 16px;
+  max-height: 16px;
+  flex-shrink: 0;
+  overflow: hidden;
 }
 
 .rt-content :deep(img) {
@@ -373,6 +436,81 @@ watch(locale, (lang) => {
 
 .rt-content :deep(p) {
   margin: 0 0 8px;
+}
+
+/* 联系我们链接项 */
+.contact-grid {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  gap: 3%;
+}
+
+.contact-link-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color, #383e46);
+  cursor: pointer;
+  color: var(--main-color, #fff);
+  background: var(--border-color, #111);
+  font-size: 14px;
+  height: 40px;
+  min-width: 0;
+  overflow: hidden;
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.contact-link-website {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 100%;
+  background: var(--border-color, #111);
+  border: 1px solid var(--border-color, #383e46);
+
+  &:active {
+    opacity: 0.7;
+  }
+}
+
+.contact-logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.contact-icon-x {
+  background: #000;
+  border: 1px solid #333;
+}
+
+.contact-icon-tg {
+  background: #2AABEE;
+}
+
+.contact-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .box-border {
   border: 1px solid var(--border-color, #383e46);
@@ -490,7 +628,7 @@ img {
 .footer-box2 {
   position: fixed;
   z-index: 1;
-  bottom: 40px;
+  bottom: 340px;
   left: 50%;
   transform: translateX(-50%);
   margin: 0 auto;
@@ -498,5 +636,14 @@ img {
   max-width: 500px;
   --van-button-default-font-size: 24px;
   --van-button-large-height: 46px;
+}
+</style>
+
+<style lang="scss">
+/* v-html 注入的 SVG 不受 scoped 约束，需全局样式强制尺寸统一 */
+.module-icon svg {
+  width: 20px !important;
+  height: 20px !important;
+  display: block;
 }
 </style>
