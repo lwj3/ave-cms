@@ -1,7 +1,6 @@
 import axios from 'axios'
 import i18n from '../lang'
 import { isJSON } from '~/utils/utils'
-import { useValidateStore } from '~/stores'
 
 // getApiDomainAndSave()
 const baseURL = import.meta.env.VITE_APP_BASE_API || 'https://api.agacve.com'
@@ -17,10 +16,6 @@ let requestCount = 0
 
 // 请求拦截器
 service.interceptors.request.use((config) => {
-  // let baseURL = getBestApiDomain()
-  // if (baseURL && config.baseURL !== baseURL) {
-  //   config.baseURL = baseURL
-  // }
   const lang = i18n.global.locale.value
   if (lang) {
     const o: { [key: string]: string } = {
@@ -53,15 +48,12 @@ service.interceptors.response.use(
   (error) => {
     if (error.response && error.response.status) {
       if (error.response.status === 403) {
-        // if (!store.state.validateDialogVisible) {
-        //   store.commit('switchValidateDialogVisible', true)
-        // }
         if (!loading && requestCount < 3) {
           loading = true;
           (window as any).vemachine.generateToken(true).then((res: any) => {
             if (res) {
               // store.commit('setAToken', res)
-              useValidateStore().routeKey++
+              // useValidateStore().routeKey++
             }
           }).catch(() => {
             // if (!store.state.validateDialogVisible) {

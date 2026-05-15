@@ -9,8 +9,8 @@ const i18n = createI18n({
   locale: language,
   fallbackLocale: 'en',
   messages: {
-    en: enLocale,
-    'zh-cn': zhLocale
-  }
+    'en': enLocale,
+    'zh-cn': zhLocale,
+  },
 })
 export default i18n
