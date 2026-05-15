@@ -223,8 +223,7 @@ const cta = reactive({ token: '', chain: '', name: '', fallback: '' })
 // 动态模块列表
 const modules = ref<ModuleItem[]>([])
 
-// 当前编辑语言（仅影响 title/content_html 输入区）
-const activeLocale = ref<Locale>('zh-cn')
+// 仅保留 Tab 与 loading/saving 状态。模块编辑中英文双列并排，不再需要全局 activeLocale 切换。
 const activeTab = ref(0)
 const loading = ref(false)
 const saving = ref(false)
@@ -373,16 +372,16 @@ async function onUploadInline(e: Event, target: { set: (url: string) => void }) 
 }
 
 // 向动态模块插入图片
-function insertImageToModule(e: Event, idx: number) {
+function insertImageToModule(e: Event, idx: number, lang: Locale) {
   onUploadInline(e, {
     set: (url) => {
       const m = modules.value[idx]
       if (!m)
         return
-      const cur = m.i18n[activeLocale.value]?.content_html || ''
+      const cur = m.i18n[lang]?.content_html || ''
       // 存入的是后端返回的原始 URL（可能为 /uploads/xxx），由前端渲染时 resolveAssetUrl 补全
-      m.i18n[activeLocale.value] = {
-        ...(m.i18n[activeLocale.value] || {}),
+      m.i18n[lang] = {
+        ...(m.i18n[lang] || {}),
         content_html: `${cur}\n<img src="${url}" />`,
       }
     },
@@ -549,7 +548,10 @@ onMounted(async () => {
   <div class="admin-page">
     <!-- 未登录 -->
     <div v-if="!token" class="login-box">
-      <h2 class="t-title">AVE活动配置 · 登录</h2>
+      <h2 class="t-title flex items-center gap-8px justify-center">
+        <img class="w-30px" src="https://pro.ave.ai/_nuxt/avedex_mobile_logo.BVu0tlq0.png">
+        <span>Ave.ai · 活动配置</span>
+      </h2>
       <div class="form">
         <input v-model="loginForm.username" placeholder="账号" class="ipt">
         <input v-model="loginForm.password" type="password" placeholder="密码" class="ipt">
@@ -565,9 +567,9 @@ onMounted(async () => {
       <header class="topbar">
         <span class="title">AVE活动配置 · 活动列表</span>
         <div class="actions">
-          <button class="btn" @click="loadActivities">刷新</button>
-          <button class="btn primary" @click="openCreateDialog">+ 新建活动</button>
-          <button class="btn ghost" @click="logout">退出</button>
+          <button class="btn  sm primary" @click="openCreateDialog">+ 新建活动</button>
+          <button class="btn sm" @click="loadActivities">刷新</button>
+          <button class="btn sm" @click="logout">退出</button>
         </div>
       </header>
 
@@ -597,18 +599,18 @@ onMounted(async () => {
           <span class="title">编辑活动：{{ currentActivityName }} <small class="act-id-inline">({{ currentActivity }})</small></span>
         </div>
         <div class="actions">
-          <button class="btn ghost danger" :disabled="currentActivity === 'default'" title="删除当前活动" @click="onDeleteCurrent">删除活动</button>
-          <button class="btn" @click="loadAll">刷新</button>
-          <button class="btn primary" :disabled="saving" @click="doSave">
+          <button class="btn sm" :disabled="currentActivity === 'default'" title="删除当前活动" @click="onDeleteCurrent">删除活动</button>
+          <button class="btn sm" @click="loadAll">刷新</button>
+          <button class="btn sm" :disabled="saving" @click="doSave">
             {{ saving ? '保存中...' : '保存全部' }}
           </button>
-          <button class="btn ghost" @click="logout">退出</button>
+          <button class="btn sm" @click="logout">退出</button>
         </div>
       </header>
 
       <nav class="tabs">
-        <span :class="{ active: activeTab === 0 }" @click="activeTab = 0">基础</span>
-        <span :class="{ active: activeTab === 1 }" @click="activeTab = 1">模块</span>
+        <span :class="{ active: activeTab === 0 }" @click="activeTab = 0">活动信息</span>
+        <span :class="{ active: activeTab === 1 }" @click="activeTab = 1">活动内容</span>
         <span class="ml-auto !text-12px" @click="showPreview = !showPreview">
           {{ showPreview ? '隐藏预览 »' : '« 显示预览' }}
         </span>
@@ -619,9 +621,11 @@ onMounted(async () => {
           <!-- 基础 -->
           <section v-show="activeTab === 0" class="panel">
             <h3>活动标题</h3>
-            <div v-for="lang in LOCALES" :key="lang" class="row">
-              <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
-              <input v-model="siteTitle[lang]" class="ipt flex-1" placeholder="活动标题">
+            <div class="i18n-grid">
+              <label v-for="lang in LOCALES" :key="`title-${lang}`">
+                <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
+                <input v-model="siteTitle[lang]" class="ipt" placeholder="活动标题">
+              </label>
             </div>
 
             <h3>主题色</h3>
@@ -684,6 +688,17 @@ onMounted(async () => {
               <img v-if="banner[lang]" :src="resolveAssetUrl(banner[lang])" class="thumb">
             </div>
 
+            <h3>分享文案</h3>
+            <p class="hint mb-12px text-12px color-[--third-color]">
+              点击页面分享按钮时复制到剪贴板的文本；支持占位符：<code>{name}</code> = 项目名（取自 CTA 显示名），<code>{url}</code> = 带语言参数的活动链接
+            </p>
+            <div class="i18n-grid">
+              <label v-for="lang in LOCALES" :key="`share-${lang}`">
+                <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
+                <textarea v-model="shareText[lang]" rows="6" class="ipt" placeholder="分享文案，支持换行与占位符 {name} / {url}"></textarea>
+              </label>
+            </div>
+
             <h3>立即报名（CTA）</h3>
             <div class="grid-2">
               <label class="field-text">
@@ -703,28 +718,16 @@ onMounted(async () => {
                 <input v-model="cta.fallback" class="ipt">
               </label>
             </div>
-
-            <h3>分享文案</h3>
-            <p class="hint mb-12px text-12px color-[--third-color]">
-              点击页面分享按钮时复制到剪贴板的文本；支持占位符：<code>{name}</code> = 项目名（取自 CTA 显示名），<code>{url}</code> = 带语言参数的活动链接
-            </p>
-            <div v-for="lang in LOCALES" :key="`share-${lang}`" class="row">
-              <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }}</span>
-              <textarea v-model="shareText[lang]" rows="6" class="ipt flex-1" placeholder="分享文案，支持换行与占位符 {name} / {url}"></textarea>
-            </div>
           </section>
 
           <!-- 模块 -->
           <section v-show="activeTab === 1" class="panel">
             <div class="flex items-center gap-12px mb-12px flex-wrap">
-              <div class="lang-switch">
-                <span :class="{ active: activeLocale === 'zh-cn' }" @click="activeLocale = 'zh-cn'">zh-cn</span>
-                <span :class="{ active: activeLocale === 'en' }" @click="activeLocale = 'en'">en</span>
-              </div>
+              <span class="text-12px color-[--third-color]">中英文字段并行展示，可直接对照填写</span>
               <div class="ml-auto flex gap-8px">
-                <button class="btn" @click="addModule('rich')">+ 富文本模块</button>
-                <button class="btn" @click="addModule('ranking')">+ 实时排行</button>
-                <button class="btn" @click="addModule('contact')">+ 联系我们</button>
+                <button class="btn sm" @click="addModule('rich')">+ 富文本模块</button>
+                <button class="btn sm" @click="addModule('ranking')">+ 实时排行</button>
+                <button class="btn sm" @click="addModule('contact')">+ 联系我们</button>
               </div>
             </div>
 
@@ -734,7 +737,7 @@ onMounted(async () => {
               <div class="module-head">
                 <h3 class="flex-1">
                   <span class="order-badge">#{{ idx + 1 }}</span>
-                  {{ m.i18n[activeLocale]?.title || '未命名模块' }}
+                  {{ m.i18n['zh-cn']?.title || m.i18n.en?.title || '未命名模块' }}
                   <small>({{ TYPE_LABELS[m.type] }} · id: {{ m.id }})</small>
                 </h3>
                 <div class="flex gap-6px items-center">
@@ -743,9 +746,9 @@ onMounted(async () => {
                     <option value="ranking">实时排行</option>
                     <option value="contact">联系我们</option>
                   </select>
-                  <button class="btn" :disabled="idx === 0" title="上移" @click="moveUp(idx)">↑</button>
-                  <button class="btn" :disabled="idx === modules.length - 1" title="下移" @click="moveDown(idx)">↓</button>
-                  <button class="btn ghost danger" title="删除" @click="removeModule(idx)">删除</button>
+                  <button class="btn sm" :disabled="idx === 0" title="上移" @click="moveUp(idx)">↑</button>
+                  <button class="btn sm" :disabled="idx === modules.length - 1" title="下移" @click="moveDown(idx)">↓</button>
+                  <button class="btn sm ghost danger" title="删除" @click="removeModule(idx)">删除</button>
                 </div>
               </div>
 
@@ -753,25 +756,33 @@ onMounted(async () => {
                 <input v-model="m.id" class="ipt">
               </label>
 
-              <label>title（{{ activeLocale }}）
-                <input v-model="m.i18n[activeLocale].title" class="ipt">
-              </label>
+              <!-- title 双列 -->
+              <div class="i18n-grid">
+                <label v-for="lang in LOCALES" :key="`title-${m.id}-${lang}`">
+                  <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · title</span>
+                  <input v-model="m.i18n[lang].title" class="ipt">
+                </label>
+              </div>
 
               <template v-if="m.type === 'rich'">
-                <label>badge（瓜分xxx U，{{ activeLocale }}）
-                  <input v-model="m.i18n[activeLocale].badge" class="ipt">
-                </label>
-                <label>content（{{ activeLocale }}，HTML/富文本）
-                  <textarea v-model="m.i18n[activeLocale].content_html" rows="6" class="ipt"></textarea>
-                  <span class="upload-inline">
-                    插入图片：
-                    <input type="file" accept="image/*" @change="(e) => insertImageToModule(e, idx)">
-                  </span>
-                </label>
-                <details v-if="m.i18n[activeLocale].content_html" class="preview">
-                  <summary>预览</summary>
-                  <div class="preview-body" v-html="m.i18n[activeLocale].content_html"></div>
-                </details>
+                <!-- badge 双列 -->
+                <div class="i18n-grid">
+                  <label v-for="lang in LOCALES" :key="`badge-${m.id}-${lang}`">
+                    <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · badge（如"瓜分 200U、share 200u"）</span>
+                    <input v-model="m.i18n[lang].badge" class="ipt">
+                  </label>
+                </div>
+                <!-- content 双列 -->
+                <div class="i18n-grid">
+                  <label v-for="lang in LOCALES" :key="`content-${m.id}-${lang}`">
+                    <span class="lang-tag">{{ lang === 'zh-cn' ? '中文' : '英文' }} · content（HTML/富文本）</span>
+                    <textarea v-model="m.i18n[lang].content_html" rows="6" class="ipt"></textarea>
+                    <span class="upload-inline">
+                      插入图片：
+                      <input type="file" accept="image/*" @change="(e) => insertImageToModule(e, idx, lang)">
+                    </span>
+                  </label>
+                </div>
               </template>
 
               <template v-if="m.type === 'contact'">
@@ -905,7 +916,8 @@ onMounted(async () => {
 .admin-page {
   min-height: 100vh;
   color: #e6e6e6;
-  background:#111;
+  background:#000 url('~/assets/images/bg.jpg') left top no-repeat;
+  background-size: cover;
   font-size: 14px;
   width: 100%;
 }
@@ -916,25 +928,35 @@ onMounted(async () => {
   padding: 20px;
   position: relative;
   background: #111;
+  backdrop-filter: blur(50px);
+  background: linear-gradient(180deg, #111111, #25272a6e);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
+  padding: 24px;
   min-height: 100vh;
   box-sizing: border-box;
 }
 
 .login-box {
+  background: linear-gradient(180deg, #111111, #25272a6e);
+  -webkit-backdrop-filter: blur(50px);
+  backdrop-filter: blur(50px);
   position: fixed;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: 420px;
   max-width: calc(100vw - 32px);
-  padding: 32px;
-  background: #1a1d23;
+  padding: 40px;
   border-radius: 12px;
   border: 1px solid #2a2f37;
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
-  .t-title { font-size: 20px; margin-bottom: 24px; text-align: center; }
-  .form { display: flex; flex-direction: column; gap: 12px; }
+  .t-title { font-size: 24px; margin-bottom: 24px; text-align: center; }
+  .form { display: flex; flex-direction: column; gap: 20px; }
   .hint { color: #818e9d; font-size: 12px; margin-top: 16px; text-align: center; }
+  .ipt,.btn{
+    padding: 12px;
+  }
 }
 
 .ipt {
@@ -942,7 +964,7 @@ onMounted(async () => {
   color: #e6e6e6;
   border: 1px solid #2a2f37;
   border-radius: 6px;
-  padding: 10px 10px;
+  padding: 10px 12px;
   outline: none;
   width: 100%;
   font-size: 14px;
@@ -951,7 +973,7 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
 .ipt.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
 .btn {
-  padding: 10px 14px;
+  padding: 10px 12px;
   border-radius: 6px;
   border: 1px solid #2a2f37;
   background: #1a1d23;
@@ -1041,13 +1063,10 @@ textarea.ipt { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menl
   }
 }
 
-.btn.sm { padding: 4px 10px; font-size: 12px; }
-
 .tabs {
   display: flex;
   gap: 10px;
   align-items: center;
-
   padding: 12px 4px;
 
   span {
@@ -1125,14 +1144,14 @@ input[type=file] {
   }
 }
 
+.field-name,.lang-tag { font-size: 12px; color: var(--main-color) !important; }
+
 .row {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 8px;
   flex-wrap: wrap;
-
-  .lang-tag { padding: 2px 8px; background: #2a2f37; border-radius: 4px; font-size: 12px; }
   .flex-1 { flex: 1 1 240px; }
   .thumb { height: 40px; border-radius: 4px; border: 1px solid #2a2f37; }
 }
@@ -1200,7 +1219,7 @@ input[type=file] {
 
 .ipt.sm {
   width: auto;
-  padding: 4px 8px;
+  padding: 8px 12px;
   font-size: 12px;
 }
 
@@ -1232,7 +1251,7 @@ input[type=file] {
 
   &.with-preview {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     gap: 20px;
     align-items: flex-start;
   }
@@ -1559,13 +1578,35 @@ input[type=file] {
   padding: 12px 0;
 }
 
+.sm { padding: 8px 12px !important; font-size: 12px !important; }
+
 /* 宽屏下预览面板更宽 */
 @media (min-width: 1280px) {
   .edit-layout.with-preview {
-    grid-template-columns: minmax(0, 1fr) 440px;
+    grid-template-columns: minmax(0, 1fr) 360px;
   }
-  .phone-frame { max-width: 400px; }
+  .phone-frame { max-width: 320px; }
   .phone-body { height: 640px; }
 }
 .phone-body { height: 640px}
+
+/* 中英文双列并排 */
+.i18n-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    .ipt { margin-top: 4px; }
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
 </style>

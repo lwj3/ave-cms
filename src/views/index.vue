@@ -487,4 +487,16 @@ img {
   -webkit-user-select: none;
   -ms-user-select: none;
 }
+.footer-box2 {
+  position: fixed;
+  z-index: 1;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 500px;
+  --van-button-default-font-size: 24px;
+  --van-button-large-height: 46px;
+}
 </style>
