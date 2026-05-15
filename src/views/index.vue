@@ -2,17 +2,12 @@
 import { showToast } from 'vant'
 import { useI18n } from 'vue-i18n'
 import CallApp from 'callapp-lib'
-import { getRank2 } from '~/api'
+import { getRank2 } from '~/api/index'
 import { callIos, clipboardWrite, formatNumber2, openBrowser } from '~/utils/utils'
 
 const { locale, t } = useI18n()
-
-// 开始时间：2025-3-22 0:00（UTC+8）
-// 结束时间：2025-3-31 23:59（UTC+8)
 const show = ref(false)
-const myAddress = ref('' as any)
 let timer: ReturnType<typeof setInterval> | null = null
-
 const isShowVolume = ref(true)
 
 function getFontSize(isMobile: any, index: number) {
@@ -110,9 +105,9 @@ function openApp() {
   lib.open({
     path: 'link.ave.ai/kline',
     param: {
-      token:'0x9012f779bf967355435bd2b29b0fb0e3235a7777',
-      chain:'bsc'
-    }
+      token: '0x9012f779bf967355435bd2b29b0fb0e3235a7777',
+      chain: 'bsc',
+    },
   })
 }
 
@@ -140,7 +135,6 @@ function _getRank2() {
   getRank2().then((res) => {
     rankList.value = res
   }).catch((e) => {
-    myAddress.value = `接口请求失败-----${e}`
   }).finally(() => {
   })
 }
