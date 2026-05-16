@@ -7,7 +7,14 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "init-db": "node src/scripts/initDb.js"
+    "init-db": "node src/scripts/initDb.js",
+    "pm2:start": "pm2 start ecosystem.config.js --env production",
+    "pm2:reload": "pm2 reload ecosystem.config.js --env production",
+    "pm2:restart": "pm2 restart ave-server",
+    "pm2:stop": "pm2 stop ave-server",
+    "pm2:logs": "pm2 logs ave-server",
+    "pm2:status": "pm2 status",
+    "pm2:save": "pm2 save"
   },
   "dependencies": {
     "axios": "^1.7.7",
@@ -18,5 +25,8 @@
     "jsonwebtoken": "^9.0.2",
     "multer": "^1.4.5-lts.1",
     "mysql2": "^3.11.3"
+  },
+  "devDependencies": {
+    "pm2": "^5.4.2"
   }
 }

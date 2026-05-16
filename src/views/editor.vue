@@ -840,7 +840,9 @@ onMounted(async () => {
 
               <!-- 底部 CTA -->
               <div class="pv-footer-pad">
-                <div v-if="cta.name || cta.token" class="pv-cta">立即报名</div>
+                <div v-if="cta.name || cta.token" class="pv-cta">
+                  {{ previewLocale === 'zh-cn' ? '立即报名' : 'Join Now' }}
+                </div>
               </div>
             </div>
           </div>
@@ -1292,9 +1294,9 @@ input[type=file] {
 
 .pv-card {
   margin: 12px;
-  padding: 12px 14px;
+  padding: 20px 14px;
   border: 1px solid var(--p-border, #383e46);
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--p-card-bg, rgba(255, 255, 255, 0.02));
 }
 
@@ -1304,7 +1306,7 @@ input[type=file] {
   justify-content: space-between;
   font-size: 13px;
   color: var(--p-third, #818e9d);
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .pv-title-with-icon {
@@ -1381,14 +1383,14 @@ input[type=file] {
 .pv-contact-grid {
   display: grid;
   grid-template-columns: auto 1fr 1fr;
-  gap: 8px;
+  gap: 3%;
   margin-top: 12px;
 }
 
 .pv-contact-link-item {
   display: inline-flex;
   align-items: center;
-  gap: 3%;
+  gap: 6px;
   padding: 0 8px;
   height: 40px;
   min-width: 0;
@@ -1461,14 +1463,14 @@ input[type=file] {
 
 .pv-cta {
   height: 40px;
-  border-radius: 20px;
-  background: var(--p-primary);
-  color: #000;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--p-primary) -2.42%, var(--p-primary) 95.38%);
+  color: #fff;
   font-weight: 600;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  font-size: 16px;
 }
 
 .pv-share {
