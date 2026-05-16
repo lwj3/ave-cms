@@ -1,140 +1,37 @@
 <script setup lang='ts'>
 import { showToast } from 'vant'
+import { useRoute, useRouter } from 'vue-router'
 import {
-  adminLogin,
-  createActivity,
   deleteActivity,
-  getActivities,
   getAdminConfig,
   saveAdminConfig,
   uploadImage,
 } from '~/api/admin'
-import type { ActivityConfig, ActivityRow } from '~/api/admin'
+import type { ActivityConfig } from '~/api/admin'
 import { resolveAssetUrl } from '~/utils/asset'
+
+const route = useRoute()
+const router = useRouter()
 
 // ===== 登录态 =====
 const token = ref(localStorage.getItem('admin_token') || '')
-const loginForm = reactive({ username: '', password: '' })
-const logging = ref(false)
-
-// 视图状态：列表 / 编辑（提前定义以供上方函数引用）
-const viewMode = ref<'list' | 'edit'>('list')
-
-async function doLogin() {
-  if (!loginForm.username || !loginForm.password) {
-    showToast({ message: '账号密码必填' })
-    return
-  }
-  logging.value = true
-  try {
-    const res = await adminLogin(loginForm.username, loginForm.password)
-    localStorage.setItem('admin_token', res.token)
-    token.value = res.token
-    showToast({ message: '登录成功' })
-    await loadActivities()
-    viewMode.value = 'list'
-  }
-  catch (e: any) {
-    showToast({ message: e?.message || '登录失败' })
-  }
-  finally {
-    logging.value = false
-  }
-}
 
 function logout() {
   localStorage.removeItem('admin_token')
   token.value = ''
+  router.replace('/list')
 }
 
-// ===== 视图状态：列表 / 编辑 =====
-// (viewMode 已在顶部声明)
-
-// ===== 活动选择 =====
-const activities = ref<ActivityRow[]>([])
-const currentActivity = ref<string>('default')
-
-const currentActivityName = computed(() => {
-  const a = activities.value.find(x => x.id === currentActivity.value)
-  return a?.name || currentActivity.value
-})
-
-async function loadActivities() {
-  if (!token.value)
-    return
-  try {
-    const list = await getActivities()
-    activities.value = list || []
-  }
-  catch (e: any) {
-    showToast({ message: e?.message || '加载活动列表失败' })
-  }
-}
-
-async function enterEdit(id: string) {
-  currentActivity.value = id
-  viewMode.value = 'edit'
-  await loadAll()
-}
+// ===== 当前编辑的活动（从路由参数取）=====
+const currentActivity = ref<string>(String(route.params.id || 'default'))
+const currentActivityName = ref<string>(currentActivity.value)
 
 function backToList() {
-  viewMode.value = 'list'
-  // 返回列表时刷新最新活动信息
-  loadActivities()
+  router.push('/list')
 }
 
-// ===== 新建活动弹窗 =====
-const createDialog = reactive({
-  visible: false,
-  id: '',
-  name: '',
-  copyFrom: 'default',
-  submitting: false,
-})
-
-function openCreateDialog() {
-  createDialog.id = ''
-  createDialog.name = ''
-  createDialog.copyFrom = activities.value.find(a => a.id === 'default') ? 'default' : ''
-  createDialog.visible = true
-}
-
-function closeCreateDialog() {
-  if (createDialog.submitting)
-    return
-  createDialog.visible = false
-}
-
-async function confirmCreate() {
-  const id = createDialog.id.trim()
-  if (!/^[a-zA-Z0-9_-]{1,64}$/.test(id)) {
-    showToast({ message: '活动 id 仅允许字母数字下划线/短横线，1~64 字符' })
-    return
-  }
-  if (activities.value.some(a => a.id === id)) {
-    showToast({ message: '活动 id 已存在' })
-    return
-  }
-  const name = (createDialog.name || id).trim()
-  const copyFrom = createDialog.copyFrom.trim()
-  createDialog.submitting = true
-  try {
-    // 始终显式传 copyFrom：空字符串表示明确不复制（后端会区分 undefined 与 空字符串）
-    await createActivity({ id, name, copyFrom })
-    showToast({ message: '创建成功' })
-    createDialog.visible = false
-    await loadActivities()
-    await enterEdit(id)
-  }
-  catch (e: any) {
-    showToast({ message: e?.message || '创建失败' })
-  }
-  finally {
-    createDialog.submitting = false
-  }
-}
-
-async function onDeleteActivityById(id: string) {
+async function onDeleteCurrent() {
+  const id = currentActivity.value
   if (!id || id === 'default') {
     showToast({ message: '不能删除默认活动' })
     return
@@ -145,33 +42,10 @@ async function onDeleteActivityById(id: string) {
   try {
     await deleteActivity(id)
     showToast({ message: '删除成功' })
-    await loadActivities()
-    if (currentActivity.value === id) {
-      currentActivity.value = 'default'
-      viewMode.value = 'list'
-    }
+    router.push('/list')
   }
   catch (e: any) {
     showToast({ message: e?.message || '删除失败' })
-  }
-}
-
-async function onDeleteCurrent() {
-  await onDeleteActivityById(currentActivity.value)
-}
-
-function formatTime(s?: string) {
-  if (!s)
-    return ''
-  try {
-    const d = new Date(s)
-    if (Number.isNaN(d.getTime()))
-      return s
-    const pad = (n: number) => String(n).padStart(2, '0')
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`
-  }
-  catch (e) {
-    return s
   }
 }
 
@@ -606,66 +480,29 @@ const previewModules = computed(() => modules.value.map((m) => {
 }))
 
 onMounted(async () => {
-  if (token.value) {
-    await loadActivities()
-    viewMode.value = 'list'
+  if (!token.value) {
+    router.replace('/list')
+    return
   }
+  await loadAll()
 })
 </script>
 
 <template>
   <div class="admin-page">
-    <!-- 未登录 -->
-    <div v-if="!token" class="login-box">
-      <h2 class="t-title flex items-center gap-8px justify-center">
-        <img class="w-30px" src="../assets/images/logo-s.png">
-        <span>Ave.ai · 活动配置</span>
-      </h2>
-      <div class="form">
-        <input v-model="loginForm.username" placeholder="账号" class="ipt">
-        <input v-model="loginForm.password" type="password" placeholder="密码" class="ipt">
-        <button class="btn primary" :disabled="logging" @click="doLogin">
-          {{ logging ? '登录中...' : '登录' }}
-        </button>
-      </div>
-      <!-- <p class="hint">默认账号 admin / admin123（请尽快在 server/.env 修改）</p> -->
-    </div>
-
-    <!-- 已登录：活动列表 -->
-    <div v-else-if="viewMode === 'list'" class="admin-main">
-      <header class="topbar">
-        <span class="title">AVE活动配置 · 活动列表</span>
-        <div class="actions">
-          <button class="btn  sm primary" @click="openCreateDialog">+ 新建活动</button>
-          <button class="btn sm" @click="loadActivities">刷新</button>
-          <button class="btn sm" @click="logout">退出</button>
-        </div>
-      </header>
-
-      <p v-if="!activities.length" class="hint pad-16">暂无活动，点击右上“新建活动”。</p>
-
-      <div class="act-grid">
-        <div v-for="a in activities" :key="a.id" class="act-card" @click="enterEdit(a.id)">
-          <div class="act-name">
-            {{ a.name || a.id }}
-            <span v-if="a.id === 'default'" class="act-badge">默认</span>
-          </div>
-          <div class="act-id">id: {{ a.id }}</div>
-          <div class="act-time">创建于 {{ formatTime(a.created_at) }}</div>
-          <div class="act-ops" @click.stop>
-            <button class="btn sm" @click="enterEdit(a.id)">编辑</button>
-            <button class="btn sm ghost danger" :disabled="a.id === 'default'" @click="onDeleteActivityById(a.id)">删除</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 已登录：编辑某活动配置 -->
-    <div v-else class="admin-main">
+    <!-- 编辑某活动配置 -->
+    <div class="admin-main">
       <header class="topbar">
         <div class="flex items-center gap-8px">
           <button class="btn" @click="backToList">← 返回列表</button>
-          <span class="title">编辑活动：{{ currentActivityName }} <small class="act-id-inline">({{ currentActivity }})</small></span>
+          <span class="title">编辑活动：{{ currentActivityName }}
+            <a :href="`/?activity=${currentActivity}&lang=zh-cn`">
+              <small class="act-id-inline">预览中文版</small>
+            </a>
+            <a :href="`/?activity=${currentActivity}`">
+              <small class="act-id-inline">预览英文版</small>
+            </a>
+          </span>
         </div>
         <div class="actions">
           <button class="btn sm" :disabled="currentActivity === 'default'" title="删除当前活动" @click="onDeleteCurrent">删除活动</button>
@@ -839,7 +676,7 @@ onMounted(async () => {
                 </label>
               </div>
 
-              <label>Iscon（SVG 代码，显示在标题前作为装饰）
+              <label>Icon（SVG 代码，显示在标题前作为装饰）
                 <textarea v-model="m.icon" class="ipt" rows="4" placeholder="粘贴 SVG 代码，如 <svg ...>...</svg>" />
               </label>
 
@@ -1015,43 +852,6 @@ onMounted(async () => {
       </div>
 
       <div v-if="loading" class="loading-mask">加载中...</div>
-    </div>
-
-    <!-- 新建活动弹窗 -->
-    <div v-if="createDialog.visible" class="modal-mask" @click.self="closeCreateDialog">
-      <div class="modal">
-        <div class="modal-head">
-          <span>新建活动</span>
-          <span class="modal-close" :class="{ disabled: createDialog.submitting }" @click="closeCreateDialog">×</span>
-        </div>
-        <div class="modal-body">
-          <label class="modal-field">
-            <span class="field-label">活动 ID <em>*</em></span>
-            <input v-model="createDialog.id" class="ipt" placeholder="字母数字下划线/短横线，唯一，1~64 字符" autofocus>
-            <span class="field-tip">用于 URL 查询参数 ?activity=xxx，创建后不可修改</span>
-          </label>
-          <label class="modal-field">
-            <span class="field-label">活动名称</span>
-            <input v-model="createDialog.name" class="ipt" :placeholder="createDialog.id || '留空则与 id 相同'">
-          </label>
-          <label class="modal-field">
-            <span class="field-label">从已有活动复制配置</span>
-            <select v-model="createDialog.copyFrom" class="ipt">
-              <option value="">不复制（空白配置）</option>
-              <option v-for="a in activities" :key="a.id" :value="a.id">
-                {{ a.name || a.id }} ({{ a.id }})
-              </option>
-            </select>
-            <span class="field-tip">将复制所选活动的全部配置（主题、模块、文案等），创建后可继续编辑</span>
-          </label>
-        </div>
-        <div class="modal-foot">
-          <button class="btn ghost" :disabled="createDialog.submitting" @click="closeCreateDialog">取消</button>
-          <button class="btn primary" :disabled="createDialog.submitting || !createDialog.id" @click="confirmCreate">
-            {{ createDialog.submitting ? '创建中...' : '创建' }}
-          </button>
-        </div>
-      </div>
     </div>
   </div>
 </template>

@@ -205,7 +205,7 @@ watch(locale, (lang) => {
         class="card m-20px"
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
-        <div class="card-title mb-14px color-[--third-color] text-14px flex justify-between content-center items-center">
+        <div class="card-title mb-8px color-[--third-color] text-14px flex justify-between content-center items-center">
           <span class="inline-flex items-center gap-2px">
             <span v-if="m.icon" class="module-icon" v-html="m.icon" />
             <span>{{ m.title }}</span>
@@ -227,7 +227,7 @@ watch(locale, (lang) => {
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
         <div class="rank">
-          <div class="card-title  mb-14px color-[--third-color] text-14px flex justify-between items-center">
+          <div class="card-title  mb-8px color-[--third-color] text-14px flex justify-between items-center">
             <span class="inline-flex items-center gap-2px">
               <span v-if="m.icon" class="module-icon" v-html="m.icon"></span>
               <span>{{ m.title || $t('ranking') }}</span>
@@ -288,7 +288,7 @@ watch(locale, (lang) => {
         class="card m-20px relative"
         style="padding-left: calc(15% / 375 * 100); padding-right: calc(15% / 375 * 100);"
       >
-        <div v-if="m.title" class="card-title mb-14px color-[--third-color] text-14px inline-flex items-center gap-2px">
+        <div v-if="m.title" class="card-title mb-8px color-[--third-color] text-14px inline-flex items-center gap-2px">
           <span v-if="m.icon" class="module-icon" v-html="m.icon" />
           <span>{{ m.title }}</span>
         </div>

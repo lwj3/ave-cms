@@ -1,7 +1,7 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
-  history: createWebHashHistory(),
+  history: createWebHistory(),
   routes: [
     {
       path: '/',
@@ -9,9 +9,14 @@ const router = createRouter({
       component: () => import('~/views/index.vue'),
     },
     {
-      path: '/admin',
-      name: 'admin',
-      component: () => import('~/views/admin.vue'),
+      path: '/list',
+      name: 'list',
+      component: () => import('~/views/list.vue'),
+    },
+    {
+      path: '/edit/:id',
+      name: 'edit',
+      component: () => import('~/views/editor.vue'),
     },
   ],
 })
