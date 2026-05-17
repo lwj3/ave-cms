@@ -1,18 +1,356 @@
-# Vue 3 + TypeScript + Vite
+# AVE 活动配置后台 · 项目说明 & 运营使用文档
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+> 本文档分两部分：
+> - **第一部分** 项目与技术栈介绍
+> - **第二部分** 运营使用手册
 
-## Recommended IDE Setup
+---
 
-- [VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
+## 第一部分：项目介绍
 
-## Type Support For `.vue` Imports in TS
+### 1. 项目概述
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) to make the TypeScript language service aware of `.vue` types.
+**AVE 活动落地页配置后台**：一套面向运营的"低代码"活动页配置系统。运营在后台填写表单即可生成、发布、修改一个独立的活动落地页，全程无需开发介入。
 
-If the standalone TypeScript plugin doesn't feel fast enough to you, Volar has also implemented a [Take Over Mode](https://github.com/johnsoncodehk/volar/discussions/471#discussioncomment-1361669) that is more performant. You can enable it by the following steps:
+每个活动拥有独立 URL：
+```
+https://你的域名/?activity=活动ID&lang=zh-cn   （中文版）
+https://你的域名/?activity=活动ID&lang=en      （英文版）
+```
 
-1. Disable the built-in TypeScript Extension
-   1. Run `Extensions: Show Built-in Extensions` from VSCode's command palette
-   2. Find `TypeScript and JavaScript Language Features`, right click and select `Disable (Workspace)`
-2. Reload the VSCode window by running `Developer: Reload Window` from the command palette.
+### 2. 系统组成
+
+| 模块 | 路径 | 职责 |
+| --- | --- | --- |
+| 用户侧落地页 | `src/views/index.vue` | C 端用户访问的活动页面 |
+| 后台活动列表 | `src/views/list.vue` | 登录、活动列表、新建/删除入口 |
+| 后台编辑页 | `src/views/editor.vue` | 表单编辑 + 实时手机预览 |
+| 配置 Store | `src/stores/config.ts` | 拉取活动配置、Meta HTML 注入 |
+| Node 后端 | `server/src` | 鉴权、配置 CRUD、图片上传、数据持久化 |
+
+### 3. 前端技术栈
+
+- **构建工具**：Vite 4
+- **框架**：Vue 3.5（`<script setup>` + Composition API）+ TypeScript 5
+- **路由**：Vue Router 4（hash / history 双模式自适应）
+- **状态**：Pinia 2
+- **国际化**：vue-i18n 9（zh-cn / en）
+- **样式**：UnoCSS 0.53（含 presetIcons 字体图标）+ SCSS
+- **移动端**：amfe-flexible + postcss-pxtorem（rem 自适应）
+- **UI**：Vant 4
+- **HTTP**：Axios
+- **三方能力**：CallApp（唤端）、@solana/web3.js、ethers、html2canvas、qrcode、echarts 等
+
+### 4. 后端技术栈
+
+- Node.js + Express 4（CommonJS）
+- MySQL 8（mysql2）
+- 鉴权：JWT（jsonwebtoken）+ bcryptjs
+- 文件上传：multer（落到 `server/uploads`）
+- 进程管理：PM2（`ecosystem.config.js`）
+- 配置：dotenv
+
+### 5. 目录结构（核心）
+
+```
+ave_520metya/
+├─ src/
+│  ├─ views/               # 三个核心页面
+│  │  ├─ index.vue         # C 端落地页
+│  │  ├─ list.vue          # 后台活动列表
+│  │  └─ editor.vue        # 后台编辑页
+│  ├─ api/                 # 接口封装（admin / index）
+│  ├─ stores/              # Pinia Store（含 config 注入）
+│  ├─ router/              # 路由（list、edit/:id）
+│  ├─ lang/                # i18n 词条
+│  ├─ utils/               # 工具：asset url、剪贴板、唤端等
+│  └─ assets/images/       # 静态图片
+├─ server/                 # Node 后端
+│  ├─ src/                 # 路由 / 控制器 / 模型
+│  ├─ uploads/             # 上传图片落盘目录
+│  └─ ecosystem.config.js  # PM2 配置
+├─ public/                 # 公共静态
+├─ vite.config.ts          # Vite 构建配置
+├─ unocss.config.ts        # UnoCSS 配置（含字体图标）
+└─ deploy.sh / test*.sh    # 部署 / 测试脚本
+```
+
+### 6. 核心数据模型（活动配置）
+
+```jsonc
+{
+  "theme": { "primary": "#F49308", "bg": "#111", "cardBg": "#111", "thirdColor": "#818e9d", "borderColor": "#383e46", "mainColor": "#fff" },
+  "site": { "title": { "zh-cn": "...", "en": "..." } },
+  "banner": { "image": { "zh-cn": "...", "en": "..." } },
+  "share": { "text": { "zh-cn": "...", "en": "..." } },
+  "cta": { "join": { "token": "", "chain": "", "name": "", "fallback": "" } },
+  "meta": { "html": "<meta ... />" },
+  "modules": {
+    "list": [
+      { "id": "...", "type": "rich", "icon": "<svg/>", "i18n": { "zh-cn": { "title": "", "content_html": "", "badge": "" }, "en": {} } },
+      { "id": "...", "type": "ranking", "api_url": "...", "max_count": 10, "i18n": {} },
+      { "id": "...", "type": "contact", "items": [{ "type": "x|telegram|website", "name": "", "url": "", "logo": "" }], "i18n": {} }
+    ]
+  }
+}
+```
+
+### 7. 启动 & 部署
+
+```bash
+# 前端
+pnpm install
+pnpm dev          # 开发
+pnpm build        # 打包到 dist
+
+# 后端
+cd server
+pnpm install
+pnpm init-db      # 首次：建库建表
+pnpm start        # 直接启动
+pnpm pm2:start    # PM2 守护
+```
+
+---
+
+## 第二部分：运营使用手册
+
+> 按"步骤"操作即可完成全部日常工作。
+> 🔵 标记的是建议留意的小贴士，⚠️ 是务必注意的事项。
+
+### 一、系统能做什么
+
+- ✅ 新建一个活动（独立访问 URL）
+- ✅ 配置标题、主题色、头图、分享文案、CTA
+- ✅ 编辑活动正文（图文 / 实时排行 / 联系我们 三种模块）
+- ✅ 中文 / 英文 双语并排填写
+- ✅ 实时手机样机预览，所见即所得
+- ✅ 一键保存上线
+
+### 二、登录后台
+
+1. 打开后台地址（如 `https://你的域名/list`，由技术同事提供）。
+2. 输入账号、密码 → 点击 **登录**。
+3. 进入"活动列表"页。
+
+🔵 登录态保存在浏览器，下次免登录；右上角 **退出** 可注销。
+
+### 三、活动列表页
+
+| 元素 | 说明 |
+| --- | --- |
+| 卡片标题 | 活动名称（"默认"标签的活动不可删除，是兜底） |
+| Id | 活动唯一标识，会出现在 URL 的 `?activity=xxx` |
+| 创建于 | 创建时间 |
+| **编辑** | 进入编辑页 |
+| **删除** | 删除该活动（默认活动除外） |
+| **预览中文 / 预览英文** | 用真实页面新开窗口验证 |
+
+右上角：**+ 新建活动** / **刷新** / **退出**。
+
+### 四、新建活动
+
+1. 列表页右上 **+ 新建活动**。
+2. 填写：
+   | 字段 | 必填 | 说明 |
+   | --- | --- | --- |
+   | **活动 ID** | ✅ | 字母 / 数字 / `_` / `-`，1~64 字符，**创建后不可修改**，会出现在 URL 中（如 `summer2026`） |
+   | **活动名称** | 否 | 列表中显示的中文名，留空与 ID 同 |
+   | **从已有活动复制配置** | 否 | **强烈建议选"默认"作为模板**，省去从零搭建 |
+3. 点击 **创建** → 自动跳转编辑页。
+
+🔵 ID 建议英文小写 + 短横线，如 `metadoge-2026`。
+⚠️ ID 创建后不能再改，命名要慎重。
+
+### 五、编辑活动
+
+顶部：**← 返回**、**编辑活动：xxx**、**预览中文/英文版**、**删除活动**、**刷新**、**保存全部**、**退出**。
+
+下方两个 Tab：**活动信息** / **活动内容**。
+
+#### Tab 1：活动信息
+
+##### ① 活动标题
+中英两栏并排。显示在浏览器标签 / 分享卡片标题。
+
+##### ② 主题色（6 个）
+| 色板 | 作用 |
+| --- | --- |
+| 主色 | 按钮、徽章、强调色 |
+| 背景 | 页面底色 |
+| 卡片背景 | 模块卡片底色 |
+| 辅文字 | 副标题、说明文字 |
+| 边框 | 描边、分隔线 |
+| 主文字 | 正文文字 |
+
+填法：点色块取色 / 直接填色值（如 `#F49308`）。右侧预览实时跟随。
+
+##### ③ 头图
+中英各一张。两种填法：
+- 直接粘贴图片 URL
+- 点 **选择文件** 上传本地图（自动得到 URL）
+
+🔵 推荐：宽 750~1500px，比例 16:9 或 2:1，文件 < 500KB。
+
+##### ④ 分享文案
+用户点页面"分享"按钮时复制到剪贴板的文字。支持两个**占位符**（系统自动替换）：
+
+- `{name}` → 替换为下方 CTA "显示名"
+- `{url}` → 替换为带语言参数的活动链接
+
+示例：
+```
+[ 活动 ]
+AVE x {name} 交易冲榜赛
+
+[ 链接 ]
+{url}
+```
+
+##### ⑤ 立即报名（CTA）
+| 字段 | 说明 |
+| --- | --- |
+| token | 代币合约地址（项目方提供） |
+| chain | 链名（`bsc` / `eth` / `solana` 等） |
+| 显示名 | 项目方名，会被 `{name}` 引用 |
+| fallback URL | APP 调起失败时跳转的备用链接 |
+
+🔵 token / chain / fallback 由项目方或技术同事提供，运营粘贴即可。
+
+##### ⑥ 页面 Meta（HTML）
+> ⚠️ 不熟悉 HTML 可保持空白。
+
+用于 SEO 与社交分享卡片。常用片段：
+```html
+<meta name="description" content="活动一句话简介" />
+<meta property="og:title" content="活动标题" />
+<meta property="og:image" content="https://你的图片URL" />
+<meta property="twitter:card" content="summary_large_image" />
+```
+
+#### Tab 2：活动内容（模块管理）
+
+正文由若干"模块"按顺序拼接，三种类型：
+
+| 模块 | 用途 |
+| --- | --- |
+| **富文本** | 任意图文（活动规则、奖励、FAQ…） |
+| **实时排行** | 调用接口拉取实时排行榜 |
+| **联系我们** | X / Telegram / 官网 链接组 |
+
+##### 通用操作（每个模块卡右上角）
+- 类型下拉框：切换类型（一般创建时选好不再改）
+- ↑ ↓：调整顺序
+- 删除：移除整个模块（带确认）
+
+右上角全局：**+ 富文本模块** / **+ 实时排行** / **+ 联系我们**。
+
+##### 通用字段
+- **title**：模块标题（中英并排）
+- **Icon (SVG 代码)**：标题前小图标，可留空。会写 `<svg>...</svg>` 的可粘贴；不会就留空。
+
+##### 模块 A：富文本
+- **badge**：标题右徽章（如"瓜分 200U"），可留空
+- **content (HTML / 富文本)**：正文，支持 HTML：
+  - 换行 `<br>`
+  - 段落 `<p>...</p>`
+  - 链接 `<a href="url">文字</a>`
+  - 加粗 `<strong>...</strong>`
+
+**插图**：每个 content 框下有 **插入图片**，选本地图后系统自动上传并把 `<img src="..." />` 追加到末尾，可剪切粘贴到合适位置。中英文各自独立编辑。
+
+##### 模块 B：实时排行
+| 字段 | 说明 |
+| --- | --- |
+| 接口地址（api_url） | 排行榜 API（技术同事提供） |
+| 最大显示条数（max_count） | 前 N 条；`0` 或留空表示不限制 |
+
+🔵 排行数据是页面打开时实时拉取的，无需运营干预。
+
+##### 模块 C：联系我们
+每条独立选类型：
+
+| 类型 | 展示 | 需要填 |
+| --- | --- | --- |
+| X (Twitter) | 图标 + 名称（横向胶囊） | 名称 + URL |
+| Telegram | 图标 + 名称 | 名称 + URL |
+| 官网 | 圆形 Logo（无文字） | URL + Logo（可上传或填 URL） |
+
+操作：**+ 添加链接** 增加；右侧 **×** 删除。建议把官网放第一位。
+
+### 六、实时预览面板
+
+右侧手机样机：
+- **zh-cn / en** 切换：预览不同语言（不影响编辑语言）
+- 表单任何改动**立即**反映到预览
+- 底部"分享文案预览"可展开查看占位符替换后的真实文案
+- **隐藏预览 »** 可临时收起，给编辑区更多空间
+
+🔵 预览样式与上线页面**完全一致**。
+🔵 排行榜真实数据需在真实页面才能拉取，预览中显示占位符。
+
+### 七、保存与上线
+
+1. 编辑完成后点右上 **保存全部**。
+2. 看到"已保存（活动：xxx）"即生效。
+3. 立即在新窗口打开 **预览中文/英文版** 验证。
+
+⚠️ 切换 Tab、移动模块、修改文字 **不会自动保存**，必须手动点"保存全部"。
+⚠️ 没保存就刷新或返回，未保存的更改会丢失。
+🔵 保存后立刻全网生效。
+
+### 八、删除活动
+
+两种入口：
+1. 列表页卡片底部 **删除**
+2. 编辑页右上角 **删除活动**
+
+⚠️ 不可恢复，会清除所有配置。
+⚠️ 名为 `default` 的"默认活动"无法删除（兜底配置）。
+
+### 九、常用操作速查表
+
+| 想做的事 | 操作路径 |
+| --- | --- |
+| 新建活动 | 列表页 → +新建活动 → 选默认作模板 |
+| 改活动标题 | 编辑页 → 活动信息 → 活动标题 |
+| 改主色 / 背景 | 编辑页 → 活动信息 → 主题色 |
+| 换头图 | 编辑页 → 活动信息 → 头图 → 上传 |
+| 改 CTA 跳转 | 编辑页 → 活动信息 → 立即报名（CTA） |
+| 加奖励说明 | 编辑页 → 活动内容 → +富文本模块 |
+| 加排行榜 | 编辑页 → 活动内容 → +实时排行 → 填 api_url |
+| 改联系我们 | 编辑页 → 活动内容 → 联系我们 → +添加链接 |
+| 调整模块顺序 | 模块卡右上角 ↑ / ↓ |
+| 切换中英文预览 | 右侧预览面板 zh-cn / en |
+| 上线发布 | 保存全部 → 预览验证 |
+| 复制活动 | 新建时"从已有活动复制配置"选源活动 |
+
+### 十、常见问题 FAQ
+
+**Q1：保存提示"Unauthorized"或"Token 失效"？**
+登录态过期，**退出** 后重新登录。建议长时间编辑前先保存一次。
+
+**Q2：上传图片失败？**
+检查图片大小（建议 < 2MB）、格式（jpg/png/webp）；网络不稳定可重试。
+
+**Q3：填了内容但预览没反应？**
+F5 刷新页面重新加载最新配置即可。
+
+**Q4：分享文案里 `{name}` 没替换？**
+检查 CTA 区"显示名"是否填了。`{name}` 取的就是这个字段。
+
+**Q5：英文版页面没内容？**
+英文字段未填时会回落到中文。要让英文版独立显示英文，必须把对应英文字段（标题 / 头图 / 模块 title 与 content）都填上。
+
+**Q6：保存后真实页面没更新？**
+可能是浏览器缓存，强制刷新（Mac `Cmd+Shift+R` / Win `Ctrl+F5`）；或在隐身窗口打开验证。
+
+**Q7：误删了活动怎么办？**
+删除是不可恢复的。请联系技术同事从数据库备份恢复（如有备份）。
+
+**Q8：手机端编辑可以吗？**
+可以。后台已做移动端适配（≤768px / ≤480px 两档断点），手机浏览器即可完成日常编辑。但富文本 / Meta HTML 等需要长文本输入的字段，仍建议在 PC 完成。
+
+---
+
+如有本文档未覆盖的问题，请联系技术对接同事。
