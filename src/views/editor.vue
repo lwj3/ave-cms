@@ -494,7 +494,7 @@ onMounted(async () => {
     <div class="admin-main">
       <header class="topbar">
         <div class="flex items-center gap-8px">
-          <button class="btn" @click="backToList">← 返回列表</button>
+          <button class="btn" @click="backToList">← 返回</button>
           <span class="title">编辑活动：{{ currentActivityName }}
             <a :href="`/?activity=${currentActivity}&lang=zh-cn`">
               <small class="act-id-inline">预览中文版</small>
@@ -863,7 +863,7 @@ onMounted(async () => {
   min-height: 100vh;
   color: #e6e6e6;
   background:#000 url('~/assets/images/bg.jpg') left top no-repeat fixed;
-  background-size: 100%;
+  background-size: cover;
   font-size: 14px;
   width: 100%;
 }
@@ -1654,6 +1654,132 @@ input[type=file] {
 
   @media (max-width: 768px) {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 768px) {
+  .admin-page{
+    background: #000;
+  }
+  .admin-main {
+    margin: 0;
+    padding: 14px 12px;
+  }
+
+  .topbar {
+    padding: 8px 0;
+    gap: 8px;
+
+    .title {
+      font-size: 15px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .act-id-inline { font-size: 12px; margin-left: 0; }
+    .actions { flex-wrap: wrap; gap: 6px; }
+  }
+
+  .tabs {
+    gap: 6px;
+    padding: 10px 0;
+    flex-wrap: wrap;
+
+    span { font-size: 14px; padding: 5px 10px; }
+  }
+
+  .panel {
+    padding: 12px 14px;
+
+    h3 { font-size: 14px; margin: 18px 0 8px; }
+    h3:first-child { margin-top: 6px; }
+  }
+
+  .module-card {
+    padding: 12px;
+  }
+
+  .module-head {
+    h3 { font-size: 13px; }
+    > div {
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .row {
+    .flex-1 { flex: 1 1 100%; }
+    .thumb { height: 36px; }
+  }
+
+  .preview-pane {
+    padding: 10px;
+  }
+
+  .phone-frame {
+    max-width: 100%;
+    border-width: 6px;
+    border-radius: 20px;
+  }
+
+  .phone-body {
+    height: 520px !important;
+  }
+
+  .pv-contact-grid {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+  }
+
+  .contact-item-row {
+    padding: 8px 10px;
+  }
+
+  textarea.ipt { font-size: 12px; }
+  .ipt { padding: 9px 10px; }
+  .btn { padding: 9px 10px; font-size: 12px; }
+}
+
+@media (max-width: 480px) {
+  .admin-main {
+    padding: 10px 8px;
+  }
+
+  .topbar {
+    .title { font-size: 13px; }
+  }
+
+  .tabs span { font-size: 13px; padding: 4px 8px; }
+
+  .panel { padding: 10px 12px; }
+
+  .module-card { padding: 10px; }
+
+  .module-head h3 { font-size: 12px; .order-badge { padding: 2px 6px; font-size: 11px; } }
+
+  .pv-contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .phone-body { height: 460px !important; }
+
+  .pv-card { margin: 10px; padding: 14px 12px; }
+
+  .sm { padding: 6px 10px !important; font-size: 12px !important; }
+
+  /* 联系链接编辑：窄屏让 select / 输入框各占一行，避免挤压 */
+  .contact-item-row {
+    .ipt.sm[style*="flex:1"], .ipt.sm[style*="flex:2"] {
+      flex: 1 1 100% !important;
+      min-width: 0 !important;
+    }
   }
 }
 </style>

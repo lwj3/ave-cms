@@ -242,7 +242,7 @@ onMounted(async () => {
   min-height: 100vh;
   color: #e6e6e6;
   background: #000 url('~/assets/images/bg.jpg') left top no-repeat fixed;
-  background-size: 100%;
+  background-size: cover;
   font-size: 14px;
   width: 100%;
 }
@@ -481,5 +481,73 @@ onMounted(async () => {
   padding: 12px 18px 16px;
   border-top: 1px solid #2a2f37;
   background: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== 移动端适配 ===== */
+@media (max-width: 768px) {
+  .admin-page{
+    background: #000;
+  }
+  .admin-main {
+    margin: 0;
+    padding: 16px 12px;
+  }
+
+  .topbar {
+    padding: 8px 0;
+    gap: 8px;
+
+    .title { font-size: 16px; }
+    .actions { flex-wrap: wrap; gap: 6px; }
+  }
+
+  .act-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .act-card {
+    padding: 14px;
+
+    .act-name { font-size: 15px; }
+    .act-ops {
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+  }
+
+  .login-box {
+    padding: 28px 20px;
+    width: calc(100vw - 24px);
+
+    .t-title { font-size: 20px; margin-bottom: 18px; }
+    .form { gap: 14px; }
+  }
+
+  .modal {
+    max-width: calc(100vw - 24px);
+  }
+
+  .modal-head { padding: 12px 14px; font-size: 14px; }
+  .modal-body { padding: 14px; gap: 12px; }
+  .modal-foot { padding: 10px 14px 14px; }
+}
+
+@media (max-width: 480px) {
+  .admin-main {
+    padding: 12px 10px;
+  }
+
+  .topbar {
+    .title { font-size: 14px; }
+  }
+
+  .act-card .act-ops {
+    .btn { flex: 1 1 calc(50% - 3px); text-align: center; }
+  }
+
+  .sm { padding: 6px 10px !important; }
 }
 </style>
